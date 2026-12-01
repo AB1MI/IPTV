@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T20:00:20.246Z",
+  "generatedAt": "2026-12-01T20:25:19.624Z",
   "overallStatus": "operational",
   "uptimePercent": 100,
   "endpoints": [
@@ -8,40 +8,40 @@
       "name": "GitHub Pages Home (/)",
       "url": "https://girlsab.github.io/LivefyIPTV/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 226
+      "httpCode": 404,
+      "latencyMs": 133
     },
     {
       "id": "gh_web",
       "name": "GitHub Pages WEB (/WEB)",
       "url": "https://girlsab.github.io/LivefyIPTV/WEB/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 163
+      "httpCode": 404,
+      "latencyMs": 93
     },
     {
       "id": "gh_apps",
       "name": "GitHub Pages APPs (/APPs)",
       "url": "https://girlsab.github.io/LivefyIPTV/APPs/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 272
+      "httpCode": 404,
+      "latencyMs": 84
     },
     {
       "id": "gh_roadmap",
       "name": "GitHub Pages RoadMap (/RoadMap)",
       "url": "https://girlsab.github.io/LivefyIPTV/RoadMap/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 166
+      "httpCode": 404,
+      "latencyMs": 120
     },
     {
       "id": "gh_status",
       "name": "GitHub Pages Status (/Status)",
       "url": "https://girlsab.github.io/LivefyIPTV/Status/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 171
+      "httpCode": 404,
+      "latencyMs": 122
     },
     {
       "id": "fb_home",
@@ -49,7 +49,7 @@
       "url": "https://livefyiptv.web.app/",
       "status": "up",
       "httpCode": 404,
-      "latencyMs": 165
+      "latencyMs": 152
     },
     {
       "id": "gh_api",
@@ -57,7 +57,7 @@
       "url": "https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases?per_page=1",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 437
+      "latencyMs": 218
     },
     {
       "id": "hls_proxy",
@@ -65,19 +65,19 @@
       "url": "https://white-meadow-5b0f.sksuruj345.workers.dev/",
       "status": "up",
       "httpCode": 400,
-      "latencyMs": 171
+      "latencyMs": 176
     }
   ],
   "github": {
     "latestTag": "v1.1.02",
-    "totalReleaseDownloads": 26,
+    "totalReleaseDownloads": 0,
     "perPlatformDownloads": {
-      "android": 6,
-      "windows": 6,
-      "macos": 4,
-      "linux": 4,
-      "ios": 2,
-      "web": 4
+      "android": 0,
+      "windows": 0,
+      "macos": 0,
+      "linux": 0,
+      "ios": 0,
+      "web": 0
     }
   },
   "history": [
@@ -109,6 +109,13 @@
       "timestamp": "2026-12-01T20:00:20.246Z",
       "status": "up",
       "avgLatencyMs": 221,
+      "upCount": 8,
+      "totalCount": 8
+    },
+    {
+      "timestamp": "2026-12-01T20:25:19.624Z",
+      "status": "up",
+      "avgLatencyMs": 137,
       "upCount": 8,
       "totalCount": 8
     }
