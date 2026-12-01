@@ -335,15 +335,7 @@ jobs:
           mkdir -p ios/Resources/www
           cp -r public/. ios/Resources/www/
           if [ -n "$FIREBASE_WEB_API_KEY" ]; then
-            python3 -c '
-import json, os
-with open("public/firebase-config.example.json", "r", encoding="utf-8") as f:
-    cfg = json.load(f)
-cfg["apiKey"] = os.environ["FIREBASE_WEB_API_KEY"]
-with open("ios/Resources/www/firebase-config.json", "w", encoding="utf-8") as f:
-    json.dump(cfg, f, indent=2)
-    f.write("\n")
-'
+            python3 -c 'import json, os; cfg = json.load(open("public/firebase-config.example.json", encoding="utf-8")); cfg["apiKey"] = os.environ["FIREBASE_WEB_API_KEY"]; open("ios/Resources/www/firebase-config.json", "w", encoding="utf-8").write(json.dumps(cfg, indent=2) + "\n")'
           fi
 
       - name: Generate Xcode project & build unsigned iOS app
