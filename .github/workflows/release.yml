@@ -20,36 +20,6 @@ on:
         required: false
         type: boolean
         default: false
-      build_web:
-        description: "Build & release Web Suite (.zip)"
-        required: false
-        type: boolean
-        default: true
-      build_android:
-        description: "Build & release Android APK (.apk)"
-        required: false
-        type: boolean
-        default: true
-      build_windows:
-        description: "Build & release Windows Desktop (.exe)"
-        required: false
-        type: boolean
-        default: true
-      build_macos:
-        description: "Build & release macOS Desktop (.dmg / .zip)"
-        required: false
-        type: boolean
-        default: true
-      build_linux:
-        description: "Build & release Linux Desktop (.AppImage / .deb)"
-        required: false
-        type: boolean
-        default: true
-      build_ios:
-        description: "Build & release iOS IPA (.ipa)"
-        required: false
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -63,8 +33,6 @@ jobs:
       semver: ${{ steps.resolve.outputs.semver }}
       title: ${{ steps.resolve.outputs.title }}
       prerelease: ${{ steps.resolve.outputs.prerelease }}
-      desktop_matrix: ${{ steps.resolve.outputs.desktop_matrix }}
-      has_desktop: ${{ steps.resolve.outputs.has_desktop }}
     steps:
       - name: Checkout repository tags
         uses: actions/checkout@v4
@@ -76,16 +44,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Resolve version, tag & selected desktop matrix
+      - name: Resolve version & tag
         id: resolve
         env:
           INPUT_TAG_NAME: ${{ github.event.inputs.tag_name }}
           INPUT_RELEASE_NAME: ${{ github.event.inputs.release_name }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
-          BUILD_WINDOWS: ${{ inputs.build_windows }}
-          BUILD_MACOS: ${{ inputs.build_macos }}
-          BUILD_LINUX: ${{ inputs.build_linux }}
         shell: bash
         run: |
           META_JSON=$(node .github/scripts/resolve-version.js)
@@ -98,31 +63,10 @@ jobs:
           else
             PRERELEASE="false"
           fi
-
-          DESKTOP_INFO=$(node -e "
-            const isDispatch = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
-            const all = [
-              { key: 'BUILD_WINDOWS', label: 'Windows', os: 'windows-latest', script: 'build:win' },
-              { key: 'BUILD_MACOS', label: 'macOS', os: 'macos-latest', script: 'build:mac' },
-              { key: 'BUILD_LINUX', label: 'Linux', os: 'ubuntu-latest', script: 'build:linux' }
-            ];
-            const selected = all
-              .filter(item => !isDispatch || process.env[item.key] === 'true')
-              .map(({ label, os, script }) => ({ label, os, script }));
-            const hasDesktop = selected.length > 0;
-            const matrix = hasDesktop ? selected : [{ label: 'skip', os: 'ubuntu-latest', script: 'skip' }];
-            console.log(JSON.stringify({ hasDesktop, matrix }));
-          ")
-
-          HAS_DESKTOP=$(node -e "console.log(JSON.parse(process.argv[1]).hasDesktop)" "$DESKTOP_INFO")
-          DESKTOP_MATRIX=$(node -e "console.log(JSON.stringify(JSON.parse(process.argv[1]).matrix))" "$DESKTOP_INFO")
-
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "semver=${SEMVER}" >> "$GITHUB_OUTPUT"
           echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
-          echo "has_desktop=${HAS_DESKTOP}" >> "$GITHUB_OUTPUT"
-          echo "desktop_matrix=${DESKTOP_MATRIX}" >> "$GITHUB_OUTPUT"
 
       - name: Prepare dynamic release notes
         shell: bash
@@ -142,7 +86,6 @@ jobs:
   build-web:
     name: Build & Release Web Suite
     needs: meta
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_web }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -176,7 +119,6 @@ jobs:
   build-android:
     name: Build & Release Android APK
     needs: meta
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_android }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -248,11 +190,19 @@ jobs:
   build-desktop:
     name: Build & Release Desktop (${{ matrix.label }})
     needs: meta
-    if: ${{ needs.meta.outputs.has_desktop == 'true' }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.meta.outputs.desktop_matrix) }}
+        include:
+          - label: Windows
+            os: windows-latest
+            script: build:win
+          - label: macOS
+            os: macos-latest
+            script: build:mac
+          - label: Linux
+            os: ubuntu-latest
+            script: build:linux
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
@@ -317,7 +267,6 @@ jobs:
   build-ios:
     name: Build & Release iOS App (iPhone / iPad)
     needs: meta
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_ios }}
     runs-on: macos-latest
     steps:
       - name: Checkout repository
