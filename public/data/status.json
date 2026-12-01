@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T20:25:19.624Z",
+  "generatedAt": "2026-12-01T20:44:32.407Z",
   "overallStatus": "operational",
   "uptimePercent": 100,
   "endpoints": [
@@ -8,40 +8,40 @@
       "name": "GitHub Pages Home (/)",
       "url": "https://girlsab.github.io/LivefyIPTV/",
       "status": "up",
-      "httpCode": 404,
-      "latencyMs": 133
+      "httpCode": 200,
+      "latencyMs": 232
     },
     {
       "id": "gh_web",
       "name": "GitHub Pages WEB (/WEB)",
       "url": "https://girlsab.github.io/LivefyIPTV/WEB/",
       "status": "up",
-      "httpCode": 404,
-      "latencyMs": 93
+      "httpCode": 200,
+      "latencyMs": 195
     },
     {
       "id": "gh_apps",
       "name": "GitHub Pages APPs (/APPs)",
       "url": "https://girlsab.github.io/LivefyIPTV/APPs/",
       "status": "up",
-      "httpCode": 404,
-      "latencyMs": 84
+      "httpCode": 200,
+      "latencyMs": 125
     },
     {
       "id": "gh_roadmap",
       "name": "GitHub Pages RoadMap (/RoadMap)",
       "url": "https://girlsab.github.io/LivefyIPTV/RoadMap/",
       "status": "up",
-      "httpCode": 404,
-      "latencyMs": 120
+      "httpCode": 200,
+      "latencyMs": 140
     },
     {
       "id": "gh_status",
       "name": "GitHub Pages Status (/Status)",
       "url": "https://girlsab.github.io/LivefyIPTV/Status/",
       "status": "up",
-      "httpCode": 404,
-      "latencyMs": 122
+      "httpCode": 200,
+      "latencyMs": 297
     },
     {
       "id": "fb_home",
@@ -49,15 +49,15 @@
       "url": "https://livefyiptv.web.app/",
       "status": "up",
       "httpCode": 404,
-      "latencyMs": 152
+      "latencyMs": 77
     },
     {
       "id": "gh_api",
       "name": "GitHub Releases API",
       "url": "https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases?per_page=1",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 218
+      "httpCode": 403,
+      "latencyMs": 64
     },
     {
       "id": "hls_proxy",
@@ -65,7 +65,7 @@
       "url": "https://white-meadow-5b0f.sksuruj345.workers.dev/",
       "status": "up",
       "httpCode": 400,
-      "latencyMs": 176
+      "latencyMs": 119
     }
   ],
   "github": {
@@ -116,6 +116,13 @@
       "timestamp": "2026-12-01T20:25:19.624Z",
       "status": "up",
       "avgLatencyMs": 137,
+      "upCount": 8,
+      "totalCount": 8
+    },
+    {
+      "timestamp": "2026-12-01T20:44:32.406Z",
+      "status": "up",
+      "avgLatencyMs": 156,
       "upCount": 8,
       "totalCount": 8
     }
