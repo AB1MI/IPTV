@@ -1,3 +1,4 @@
+# Progressive Multi-Platform Release Workflow (authored & maintained with @ABsUP)
 name: Create Multi-Platform GitHub Release
 
 on:
@@ -19,19 +20,51 @@ on:
         required: false
         type: boolean
         default: false
+      build_web:
+        description: "Build & release Web Suite (.zip)"
+        required: false
+        type: boolean
+        default: true
+      build_android:
+        description: "Build & release Android APK (.apk)"
+        required: false
+        type: boolean
+        default: true
+      build_windows:
+        description: "Build & release Windows Desktop (.exe)"
+        required: false
+        type: boolean
+        default: true
+      build_macos:
+        description: "Build & release macOS Desktop (.dmg / .zip)"
+        required: false
+        type: boolean
+        default: true
+      build_linux:
+        description: "Build & release Linux Desktop (.AppImage / .deb)"
+        required: false
+        type: boolean
+        default: true
+      build_ios:
+        description: "Build & release iOS IPA (.ipa)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
 
 jobs:
   meta:
-    name: Resolve Release Metadata
+    name: Resolve Version & Ensure Release
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
       semver: ${{ steps.resolve.outputs.semver }}
       title: ${{ steps.resolve.outputs.title }}
       prerelease: ${{ steps.resolve.outputs.prerelease }}
+      desktop_matrix: ${{ steps.resolve.outputs.desktop_matrix }}
+      has_desktop: ${{ steps.resolve.outputs.has_desktop }}
     steps:
       - name: Checkout repository tags
         uses: actions/checkout@v4
@@ -43,13 +76,16 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Resolve version & tag
+      - name: Resolve version, tag & selected desktop matrix
         id: resolve
         env:
           INPUT_TAG_NAME: ${{ github.event.inputs.tag_name }}
           INPUT_RELEASE_NAME: ${{ github.event.inputs.release_name }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+          BUILD_WINDOWS: ${{ inputs.build_windows }}
+          BUILD_MACOS: ${{ inputs.build_macos }}
+          BUILD_LINUX: ${{ inputs.build_linux }}
         shell: bash
         run: |
           META_JSON=$(node .github/scripts/resolve-version.js)
@@ -62,20 +98,57 @@ jobs:
           else
             PRERELEASE="false"
           fi
+
+          DESKTOP_INFO=$(node -e "
+            const isDispatch = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+            const all = [
+              { key: 'BUILD_WINDOWS', label: 'Windows', os: 'windows-latest', script: 'build:win' },
+              { key: 'BUILD_MACOS', label: 'macOS', os: 'macos-latest', script: 'build:mac' },
+              { key: 'BUILD_LINUX', label: 'Linux', os: 'ubuntu-latest', script: 'build:linux' }
+            ];
+            const selected = all
+              .filter(item => !isDispatch || process.env[item.key] === 'true')
+              .map(({ label, os, script }) => ({ label, os, script }));
+            const hasDesktop = selected.length > 0;
+            const matrix = hasDesktop ? selected : [{ label: 'skip', os: 'ubuntu-latest', script: 'skip' }];
+            console.log(JSON.stringify({ hasDesktop, matrix }));
+          ")
+
+          HAS_DESKTOP=$(node -e "console.log(JSON.parse(process.argv[1]).hasDesktop)" "$DESKTOP_INFO")
+          DESKTOP_MATRIX=$(node -e "console.log(JSON.stringify(JSON.parse(process.argv[1]).matrix))" "$DESKTOP_INFO")
+
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "semver=${SEMVER}" >> "$GITHUB_OUTPUT"
           echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
+          echo "has_desktop=${HAS_DESKTOP}" >> "$GITHUB_OUTPUT"
+          echo "desktop_matrix=${DESKTOP_MATRIX}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare dynamic release notes
+        shell: bash
+        run: |
+          TITLE="${{ steps.resolve.outputs.title }}"
+          sed "1s/^# .*/# ${TITLE}/" CHANGELOG.md > release-notes.md
+
+      - name: Create or ensure GitHub Release upfront
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.resolve.outputs.tag }}
+          name: ${{ steps.resolve.outputs.title }}
+          body_path: release-notes.md
+          prerelease: ${{ steps.resolve.outputs.prerelease == 'true' }}
+          generate_release_notes: true
 
   build-web:
-    name: Package Web Suite
+    name: Build & Release Web Suite
     needs: meta
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_web }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Zip Web Suite
+      - name: Package Web Suite
         env:
           FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         shell: bash
@@ -92,15 +165,18 @@ jobs:
           fi
           (cd staging && zip -r "../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-web.zip" .)
 
-      - name: Upload Web artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-web
-          path: dist/*.zip
+      - name: Immediately publish Web Suite to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.zip
 
   build-android:
-    name: Build Android APK
+    name: Build & Release Android APK
     needs: meta
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_android }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -161,28 +237,22 @@ jobs:
             cp app/build/outputs/apk/debug/app-debug.apk "dist/LivefyIPTV-${TAG}-android.apk"
           fi
 
-      - name: Upload Android APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-android
-          path: dist/*.apk
+      - name: Immediately publish Android APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.apk
 
   build-desktop:
-    name: Build Desktop (${{ matrix.label }})
+    name: Build & Release Desktop (${{ matrix.label }})
     needs: meta
+    if: ${{ needs.meta.outputs.has_desktop == 'true' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - label: Windows
-            os: windows-latest
-            script: build:win
-          - label: macOS
-            os: macos-latest
-            script: build:mac
-          - label: Linux
-            os: ubuntu-latest
-            script: build:linux
+        include: ${{ fromJSON(needs.meta.outputs.desktop_matrix) }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
@@ -231,21 +301,23 @@ jobs:
             fi
           done
 
-      - name: Upload ${{ matrix.label }} artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-desktop-${{ matrix.label }}
-          path: |
-            desktop/dist/*.exe
-            desktop/dist/*.dmg
-            desktop/dist/*.zip
-            desktop/dist/*.AppImage
+      - name: Immediately publish ${{ matrix.label }} installers to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" \
+            desktop/dist/*.exe \
+            desktop/dist/*.dmg \
+            desktop/dist/*.zip \
+            desktop/dist/*.AppImage \
             desktop/dist/*.deb
-          if-no-files-found: error
 
   build-ios:
-    name: Build iOS App (iPhone / iPad)
+    name: Build & Release iOS App (iPhone / iPad)
     needs: meta
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_ios }}
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -299,39 +371,47 @@ with open("ios/Resources/www/firebase-config.json", "w", encoding="utf-8") as f:
           cp -R ios/build/Release-iphoneos/LivefyIPTV.app ios/build/Payload/
           (cd ios/build && zip -r "../../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-ios-unsigned.ipa" Payload)
 
-      - name: Upload iOS IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-ios
-          path: dist/*.ipa
-
-  publish-release:
-    name: Publish Multi-Platform GitHub Release
-    needs: [meta, build-web, build-android, build-desktop, build-ios]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download all platform build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: release-artifacts
-          merge-multiple: true
-
-      - name: Prepare dynamic release notes & verify assets
+      - name: Immediately publish iOS IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          ls -lh release-artifacts
-          TITLE="${{ needs.meta.outputs.title }}"
-          sed "1s/^# .*/# ${TITLE}/" CHANGELOG.md > release-notes.md
+          shopt -s nullglob
+          bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.ipa
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.meta.outputs.tag }}
-          name: ${{ needs.meta.outputs.title }}
-          body_path: release-notes.md
-          prerelease: ${{ needs.meta.outputs.prerelease == 'true' }}
-          generate_release_notes: true
-          files: release-artifacts/*
+  release-summary:
+    name: Multi-Platform Release Summary
+    needs: [meta, build-web, build-android, build-desktop, build-ios]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write live release status summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.meta.outputs.tag }}
+          TITLE: ${{ needs.meta.outputs.title }}
+          RES_META: ${{ needs.meta.result }}
+          RES_WEB: ${{ needs.build-web.result }}
+          RES_ANDROID: ${{ needs.build-android.result }}
+          RES_DESKTOP: ${{ needs.build-desktop.result }}
+          RES_IOS: ${{ needs.build-ios.result }}
+        shell: bash
+        run: |
+          {
+            echo "## ${TITLE:-Multi-Platform Release} (\`${TAG:-n/a}\`)"
+            echo ""
+            echo "| Platform Job | Status |"
+            echo "| --- | --- |"
+            echo "| Release Setup (\`meta\`) | \`${RES_META}\` |"
+            echo "| Web Suite (\`build-web\`) | \`${RES_WEB}\` |"
+            echo "| Android APK (\`build-android\`) | \`${RES_ANDROID}\` |"
+            echo "| Desktop Matrix (\`build-desktop\`) | \`${RES_DESKTOP}\` |"
+            echo "| iOS IPA (\`build-ios\`) | \`${RES_IOS}\` |"
+            echo ""
+            if [ -n "$TAG" ]; then
+              echo "Release URL: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+              echo ""
+              echo "### Published Release Assets"
+              gh release view "$TAG" --json assets --jq '.assets[] | "- `" + .name + "` (" + ((.size / 1048576 * 100 | round) / 100 | tostring) + " MB)"' || true
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
