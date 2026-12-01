@@ -1,0 +1,1041 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.CloudSync
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import com.example.data.M3uRepository
+import com.example.model.AiSearchUiState
+import com.example.model.Channel
+import com.example.model.ChannelCategory
+import com.example.model.CustomPlaylist
+import com.example.model.PlaybackPosition
+import com.example.model.SortMode
+import com.example.ui.FavoritesSyncUiState
+import com.example.ui.theme.BroadcastCrimson
+import com.example.ui.theme.CardBorder
+import com.example.ui.theme.CardSlate
+import com.example.ui.theme.CardSlateActive
+import com.example.ui.theme.ElectricCyan
+import com.example.ui.theme.ElevatedSlate
+import com.example.ui.theme.LiveEmerald
+import com.example.ui.theme.StarGold
+import com.example.ui.theme.TextDim
+import com.example.ui.theme.TextMuted
+
+@Composable
+fun ChannelBrowserPanel(
+    channels: List<Channel>,
+    currentChannel: Channel?,
+    selectedCategory: ChannelCategory,
+    activeCustomPlaylistId: String?,
+    customPlaylists: List<CustomPlaylist>,
+    recentChannels: List<Channel>,
+    favorites: List<String>,
+    favoritesSyncStatus: FavoritesSyncUiState,
+    playbackPositions: Map<String, PlaybackPosition>,
+    searchQuery: String,
+    sortMode: SortMode,
+    isLoadingCatalog: Boolean,
+    isLoadingMovies: Boolean,
+    aiSearchState: AiSearchUiState,
+    onSearchQueryChange: (String) -> Unit,
+    onRunAiSearch: () -> Unit,
+    onDismissAiSearch: () -> Unit,
+    onSelectCategory: (ChannelCategory) -> Unit,
+    onSelectCustomPlaylist: (CustomPlaylist) -> Unit,
+    onDeleteCustomPlaylist: (String) -> Unit,
+    onSelectChannel: (Channel) -> Unit,
+    onToggleFavorite: (Channel) -> Unit,
+    isSigningIn: Boolean = false,
+    onSignInClick: () -> Unit,
+    onCycleSort: () -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val uriHandler = LocalUriHandler.current
+    val isMovieGrid = selectedCategory == ChannelCategory.MOVIES && activeCustomPlaylistId == null
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(ElevatedSlate)
+    ) {
+        // Search Bar + Gemini 3.1 Flash Lite AI Find CTA
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 10.dp)
+        ) {
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = onSearchQueryChange,
+                placeholder = {
+                    Text(
+                        text = "Search channels, sports, news, or movies...",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search",
+                        tint = TextMuted
+                    )
+                },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { onSearchQueryChange("") }) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Clear search",
+                                tint = TextMuted
+                            )
+                        }
+                    }
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { onRunAiSearch() }),
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = CardSlate,
+                    unfocusedContainerColor = CardSlate,
+                    focusedBorderColor = ElectricCyan,
+                    unfocusedBorderColor = CardBorder,
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("channel_search_input")
+            )
+
+            Button(
+                onClick = onRunAiSearch,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ElectricCyan.copy(alpha = 0.16f),
+                    contentColor = ElectricCyan
+                ),
+                border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.45f)),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .height(52.dp)
+                    .testTag("ai_find_button")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.AutoAwesome,
+                    contentDescription = "AI Find channels",
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(5.dp))
+                Text(
+                    text = "AI Find",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
+        // AI Search Results Banner
+        AiSearchResultStrip(
+            aiSearchState = aiSearchState,
+            currentChannel = currentChannel,
+            onSelectChannel = onSelectChannel,
+            onRetry = onRunAiSearch,
+            onDismiss = onDismissAiSearch
+        )
+
+        // Custom Playlists Row (when user added M3U URLs)
+        if (customPlaylists.isNotEmpty()) {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(bottom = 6.dp)
+            ) {
+                items(customPlaylists, key = { it.id }) { pl ->
+                    val selected = activeCustomPlaylistId == pl.id
+                    Surface(
+                        color = if (selected) BroadcastCrimson.copy(alpha = 0.22f) else CardSlate,
+                        shape = RoundedCornerShape(10.dp),
+                        border = BorderStroke(1.dp, if (selected) BroadcastCrimson else CardBorder),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onSelectCustomPlaylist(pl) }
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.PlaylistPlay,
+                                contentDescription = null,
+                                tint = if (selected) BroadcastCrimson else ElectricCyan,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = pl.name,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.White,
+                                maxLines = 1
+                            )
+                            IconButton(
+                                onClick = { onDeleteCustomPlaylist(pl.id) },
+                                modifier = Modifier.size(28.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.DeleteOutline,
+                                    contentDescription = "Delete playlist ${pl.name}",
+                                    tint = TextMuted,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Recently Watched Strip
+        if (recentChannels.isNotEmpty() && searchQuery.isBlank()) {
+            Column(modifier = Modifier.padding(bottom = 6.dp)) {
+                Text(
+                    text = "RECENTLY WATCHED",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextDim,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
+                )
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(recentChannels, key = { "recent_${it.id}" }) { ch ->
+                        val isPlaying = currentChannel?.streamUrl == ch.streamUrl
+                        Surface(
+                            color = if (isPlaying) CardSlateActive else CardSlate,
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, if (isPlaying) BroadcastCrimson else CardBorder),
+                            modifier = Modifier
+                                .width(136.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable { onSelectChannel(ch) }
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(6.dp)
+                            ) {
+                                AsyncImage(
+                                    model = ch.logoUrl,
+                                    contentDescription = ch.name,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .size(26.dp)
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(Color.White.copy(alpha = 0.06f))
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = ch.name,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Category Chips + Sort + Refresh Toolbar
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 6.dp)
+        ) {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                items(ChannelCategory.entries) { cat ->
+                    val isSelected = selectedCategory == cat && activeCustomPlaylistId == null
+                    FilterChip(
+                        selected = isSelected,
+                        onClick = { onSelectCategory(cat) },
+                        label = {
+                            Text(
+                                text = cat.label,
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        },
+                        leadingIcon = when (cat) {
+                            ChannelCategory.LIVE -> {
+                                {
+                                    Icon(
+                                        Icons.Default.LiveTv,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                }
+                            }
+                            ChannelCategory.MOVIES -> {
+                                {
+                                    Icon(
+                                        Icons.Default.Movie,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                }
+                            }
+                            ChannelCategory.FAVORITES -> {
+                                {
+                                    Icon(
+                                        Icons.Default.Favorite,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                }
+                            }
+                            else -> null
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = CardSlate,
+                            labelColor = TextMuted,
+                            iconColor = TextMuted,
+                            selectedContainerColor = BroadcastCrimson,
+                            selectedLabelColor = Color.White,
+                            selectedLeadingIconColor = Color.White
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = isSelected,
+                            borderColor = CardBorder,
+                            selectedBorderColor = BroadcastCrimson
+                        ),
+                        modifier = Modifier.testTag("category_${cat.key}")
+                    )
+                }
+            }
+
+            IconButton(
+                onClick = onCycleSort,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("sort_button")
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.Sort,
+                    contentDescription = "Sort ${sortMode.label}",
+                    tint = if (sortMode == SortMode.DEFAULT) TextMuted else ElectricCyan
+                )
+            }
+            IconButton(
+                onClick = onRefresh,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("refresh_channels_button")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = "Refresh playlists",
+                    tint = TextMuted
+                )
+            }
+        }
+
+        if (selectedCategory == ChannelCategory.FAVORITES && activeCustomPlaylistId == null) {
+            FavoritesSyncStatusBanner(
+                favoritesSyncStatus = favoritesSyncStatus,
+                isSigningIn = isSigningIn,
+                onSignInClick = onSignInClick
+            )
+        }
+
+        // Channel / Movie Grid
+        when {
+            isLoadingCatalog || (isMovieGrid && isLoadingMovies && channels.isEmpty()) -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        CircularProgressIndicator(color = BroadcastCrimson)
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = if (isMovieGrid) "Loading Movies & Posters..." else "Loading Live Channels...",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextMuted
+                        )
+                    }
+                }
+            }
+
+            channels.isEmpty() -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "No channels matched your current filter.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextMuted,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+
+            else -> {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(minSize = if (isMovieGrid) 122.dp else 108.dp),
+                    contentPadding = PaddingValues(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag("channel_grid")
+                ) {
+                    itemsIndexed(
+                        items = channels,
+                        key = { idx, ch -> "${idx}_${ch.id}" }
+                    ) { idx, channel ->
+                        val isActive = currentChannel?.streamUrl == channel.streamUrl
+                        val isFav = favorites.any { it.equals(channel.name, ignoreCase = true) }
+                        val savedPos = playbackPositions[channel.streamUrl]
+
+                        if (isMovieGrid || channel.isMovie) {
+                            MoviePosterCard(
+                                channel = channel,
+                                isActive = isActive,
+                                isFavorite = isFav,
+                                playbackPosition = savedPos,
+                                onSelect = { onSelectChannel(channel) },
+                                onToggleFavorite = { onToggleFavorite(channel) }
+                            )
+                        } else {
+                            LiveChannelCard(
+                                index = idx + 1,
+                                channel = channel,
+                                isActive = isActive,
+                                isFavorite = isFav,
+                                onSelect = { onSelectChannel(channel) },
+                                onToggleFavorite = { onToggleFavorite(channel) }
+                            )
+                        }
+                    }
+
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        Surface(
+                            color = Color(0xFF0A2438),
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.25f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 6.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { uriHandler.openUri("https://t.me/s/ABWEBS") }
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = Color.White
+                                    )
+                                    Text(
+                                        text = "Join 💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️ on Telegram for playlist updates",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = TextMuted
+                                    )
+                                }
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                    contentDescription = "Open Telegram",
+                                    tint = ElectricCyan
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FavoritesSyncStatusBanner(
+    favoritesSyncStatus: FavoritesSyncUiState,
+    isSigningIn: Boolean,
+    onSignInClick: () -> Unit
+) {
+    val (bgColor, borderColor, accentColor, label) = when (favoritesSyncStatus) {
+        is FavoritesSyncUiState.SignedOut -> Quadruple(
+            ElectricCyan.copy(alpha = 0.10f),
+            ElectricCyan.copy(alpha = 0.35f),
+            ElectricCyan,
+            "Guest mode • Sign in with Google to sync Favorites across devices"
+        )
+        is FavoritesSyncUiState.Synced -> Quadruple(
+            LiveEmerald.copy(alpha = 0.12f),
+            LiveEmerald.copy(alpha = 0.35f),
+            LiveEmerald,
+            "Cloud Synced (${favoritesSyncStatus.items.size}) • Persisted across devices"
+        )
+        is FavoritesSyncUiState.Loading -> Quadruple(
+            ElectricCyan.copy(alpha = 0.10f),
+            ElectricCyan.copy(alpha = 0.32f),
+            ElectricCyan,
+            "Syncing favorites with Cloud Firestore..."
+        )
+        is FavoritesSyncUiState.Error -> Quadruple(
+            BroadcastCrimson.copy(alpha = 0.14f),
+            BroadcastCrimson.copy(alpha = 0.4f),
+            BroadcastCrimson,
+            "Sync error: ${favoritesSyncStatus.message}"
+        )
+    }
+
+    Surface(
+        color = bgColor,
+        shape = RoundedCornerShape(10.dp),
+        border = BorderStroke(1.dp, borderColor),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp)
+            .padding(bottom = 8.dp)
+            .testTag("favorites_sync_banner")
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        ) {
+            when (favoritesSyncStatus) {
+                is FavoritesSyncUiState.SignedOut -> {
+                    Icon(
+                        imageVector = Icons.Default.CloudSync,
+                        contentDescription = "Guest mode",
+                        tint = accentColor,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+                is FavoritesSyncUiState.Loading -> {
+                    CircularProgressIndicator(
+                        color = accentColor,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(15.dp)
+                    )
+                }
+                is FavoritesSyncUiState.Synced -> {
+                    Icon(
+                        imageVector = Icons.Default.CloudDone,
+                        contentDescription = "Cloud synced",
+                        tint = accentColor,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+                is FavoritesSyncUiState.Error -> {
+                    Icon(
+                        imageVector = Icons.Default.CloudOff,
+                        contentDescription = "Sync error",
+                        tint = accentColor,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            if (favoritesSyncStatus is FavoritesSyncUiState.SignedOut || favoritesSyncStatus is FavoritesSyncUiState.Error) {
+                Button(
+                    onClick = onSignInClick,
+                    enabled = !isSigningIn,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = ElectricCyan,
+                        contentColor = Color(0xFF04101C)
+                    ),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    shape = RoundedCornerShape(999.dp),
+                    modifier = Modifier.testTag("favorites_sign_in_button")
+                ) {
+                    if (isSigningIn) {
+                        CircularProgressIndicator(
+                            color = Color(0xFF04101C),
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    } else {
+                        Text(
+                            text = if (favoritesSyncStatus is FavoritesSyncUiState.Error) "Retry" else "Sign In",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class Quadruple<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
+
+@Composable
+private fun AiSearchResultStrip(
+    aiSearchState: AiSearchUiState,
+    currentChannel: Channel?,
+    onSelectChannel: (Channel) -> Unit,
+    onRetry: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    if (aiSearchState is AiSearchUiState.Idle) return
+
+    Surface(
+        color = CardSlate,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.4f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp)
+            .padding(bottom = 8.dp)
+    ) {
+        Column(modifier = Modifier.padding(10.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.AutoAwesome,
+                        contentDescription = null,
+                        tint = ElectricCyan,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "AI Channel Finder",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = ElectricCyan
+                    )
+                }
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.size(28.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Dismiss AI search",
+                        tint = TextMuted,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+
+            when (aiSearchState) {
+                is AiSearchUiState.Loading -> {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(vertical = 6.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp),
+                            strokeWidth = 2.dp,
+                            color = ElectricCyan
+                        )
+                        Text(
+                            text = "Matching channels across live feeds & movies...",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
+                    }
+                }
+
+                is AiSearchUiState.Error -> {
+                    Column(modifier = Modifier.padding(top = 4.dp)) {
+                        Text(
+                            text = aiSearchState.message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = BroadcastCrimson
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Button(
+                            onClick = onRetry,
+                            colors = ButtonDefaults.buttonColors(containerColor = BroadcastCrimson),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                        ) {
+                            Text("Retry AI Search", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+
+                is AiSearchUiState.Results -> {
+                    Text(
+                        text = aiSearchState.summary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color.White,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 6.dp)
+                    )
+                    if (aiSearchState.matchedChannels.isEmpty()) {
+                        Text(
+                            text = "No exact catalog match found. Try another sport, language, or title.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
+                    } else {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(aiSearchState.matchedChannels, key = { "ai_${it.id}" }) { ch ->
+                                val isActive = currentChannel?.streamUrl == ch.streamUrl
+                                Surface(
+                                    color = if (isActive) BroadcastCrimson.copy(alpha = 0.25f) else ElevatedSlate,
+                                    shape = RoundedCornerShape(10.dp),
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (isActive) BroadcastCrimson else ElectricCyan.copy(alpha = 0.35f)
+                                    ),
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .clickable { onSelectChannel(ch) }
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                                    ) {
+                                        AsyncImage(
+                                            model = ch.logoUrl,
+                                            contentDescription = ch.name,
+                                            modifier = Modifier
+                                                .size(22.dp)
+                                                .clip(CircleShape)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(
+                                            text = ch.name,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = Color.White,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                AiSearchUiState.Idle -> Unit
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiveChannelCard(
+    index: Int,
+    channel: Channel,
+    isActive: Boolean,
+    isFavorite: Boolean,
+    onSelect: () -> Unit,
+    onToggleFavorite: () -> Unit
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val borderColor = when {
+        isActive -> BroadcastCrimson
+        isFocused -> ElectricCyan
+        else -> CardBorder
+    }
+
+    Surface(
+        color = if (isActive) CardSlateActive else CardSlate,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(if (isActive || isFocused) 1.5.dp else 1.dp, borderColor),
+        modifier = Modifier
+            .fillMaxWidth()
+            .onFocusChanged { isFocused = it.isFocused }
+            .focusable()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onSelect)
+            .testTag("channel_card_${channel.id}")
+    ) {
+        Box(modifier = Modifier.padding(8.dp)) {
+            Text(
+                text = "#$index",
+                style = MaterialTheme.typography.labelSmall,
+                color = if (isActive) BroadcastCrimson else TextDim,
+                modifier = Modifier.align(Alignment.TopStart)
+            )
+            IconButton(
+                onClick = onToggleFavorite,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .size(32.dp)
+            ) {
+                Icon(
+                    imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    contentDescription = if (isFavorite) "Remove favorite" else "Add favorite",
+                    tint = if (isFavorite) BroadcastCrimson else TextDim,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp, bottom = 2.dp)
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color.White.copy(alpha = 0.06f))
+                ) {
+                    AsyncImage(
+                        model = channel.logoUrl.ifBlank { M3uRepository.DEFAULT_CHANNEL_LOGO },
+                        contentDescription = channel.name,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .padding(2.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = channel.name,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White,
+                    maxLines = 2,
+                    minLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = channel.group,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextDim,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MoviePosterCard(
+    channel: Channel,
+    isActive: Boolean,
+    isFavorite: Boolean,
+    playbackPosition: PlaybackPosition?,
+    onSelect: () -> Unit,
+    onToggleFavorite: () -> Unit
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val borderColor = when {
+        isActive -> BroadcastCrimson
+        isFocused -> ElectricCyan
+        else -> CardBorder
+    }
+
+    Surface(
+        color = if (isActive) CardSlateActive else CardSlate,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(if (isActive || isFocused) 1.5.dp else 1.dp, borderColor),
+        modifier = Modifier
+            .fillMaxWidth()
+            .onFocusChanged { isFocused = it.isFocused }
+            .focusable()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onSelect)
+            .testTag("movie_card_${channel.id}")
+    ) {
+        Column {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(2f / 3f)
+                    .background(Color(0xFF0A0F1A))
+            ) {
+                AsyncImage(
+                    model = channel.logoUrl.ifBlank { M3uRepository.DEFAULT_MOVIE_POSTER },
+                    contentDescription = channel.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                if (channel.tmdbYear.isNotBlank()) {
+                    Surface(
+                        color = Color.Black.copy(alpha = 0.72f),
+                        shape = RoundedCornerShape(4.dp),
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(6.dp)
+                    ) {
+                        Text(
+                            text = channel.tmdbYear,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White,
+                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+                if (channel.tmdbRating.isNotBlank()) {
+                    Surface(
+                        color = Color.Black.copy(alpha = 0.72f),
+                        shape = RoundedCornerShape(4.dp),
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(6.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Star,
+                                contentDescription = null,
+                                tint = StarGold,
+                                modifier = Modifier.size(11.dp)
+                            )
+                            Spacer(modifier = Modifier.width(2.dp))
+                            Text(
+                                text = channel.tmdbRating,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = StarGold
+                            )
+                        }
+                    }
+                }
+                IconButton(
+                    onClick = onToggleFavorite,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .size(34.dp)
+                ) {
+                    Icon(
+                        imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                        contentDescription = "Favorite movie",
+                        tint = if (isFavorite) BroadcastCrimson else Color.White,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+
+                if (playbackPosition != null && playbackPosition.durationMs > 0L) {
+                    val progress = (playbackPosition.positionMs.toFloat() / playbackPosition.durationMs.toFloat())
+                        .coerceIn(0f, 1f)
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        color = BroadcastCrimson,
+                        trackColor = Color.White.copy(alpha = 0.2f),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(3.dp)
+                            .align(Alignment.BottomCenter)
+                    )
+                }
+            }
+            Text(
+                text = channel.name,
+                style = MaterialTheme.typography.labelMedium,
+                color = Color.White,
+                maxLines = 2,
+                minLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+            )
+        }
+    }
+}

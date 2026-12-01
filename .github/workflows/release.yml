@@ -1,0 +1,300 @@
+name: Create Multi-Platform GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag ('auto' -> v1.1.01, v1.1.02 ... v1.1.09, v1.2.0)"
+        required: true
+        default: "auto"
+      release_name:
+        description: "Release title ('auto' uses Livefy IPTV <tag>)"
+        required: true
+        default: "auto"
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  meta:
+    name: Resolve Release Metadata
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      semver: ${{ steps.resolve.outputs.semver }}
+      title: ${{ steps.resolve.outputs.title }}
+      prerelease: ${{ steps.resolve.outputs.prerelease }}
+    steps:
+      - name: Checkout repository tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Resolve version & tag
+        id: resolve
+        env:
+          INPUT_TAG_NAME: ${{ github.event.inputs.tag_name }}
+          INPUT_RELEASE_NAME: ${{ github.event.inputs.release_name }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          META_JSON=$(node .github/scripts/resolve-version.js)
+          echo "Resolved metadata: $META_JSON"
+          TAG=$(node -e "console.log(JSON.parse(process.argv[1]).tag)" "$META_JSON")
+          SEMVER=$(node -e "console.log(JSON.parse(process.argv[1]).semver)" "$META_JSON")
+          TITLE=$(node -e "console.log(JSON.parse(process.argv[1]).title)" "$META_JSON")
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PRERELEASE="${{ github.event.inputs.prerelease }}"
+          else
+            PRERELEASE="false"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "semver=${SEMVER}" >> "$GITHUB_OUTPUT"
+          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
+          echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
+
+  build-web:
+    name: Package Web Suite
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Zip Web Suite
+        shell: bash
+        run: |
+          mkdir -p dist staging
+          cp -r public/. staging/
+          (cd staging && zip -r "../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-web.zip" .)
+
+      - name: Upload Web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-web
+          path: dist/*.zip
+
+  build-android:
+    name: Build Android APK
+    needs: meta
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+
+      - name: Prepare Android signing keystores & optional Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        shell: bash
+        run: |
+          if [ ! -s debug.keystore ]; then
+            if [ -s debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore || true
+            fi
+            if [ ! -s debug.keystore ]; then
+              keytool -genkeypair -v -keystore debug.keystore \
+                -storepass android -alias androiddebugkey -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
+          if [ ! -s app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s\n' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            elif [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > app/google-services.json
+            fi
+          fi
+
+      - name: Build Android APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        shell: bash
+        run: |
+          mkdir -p dist
+          TAG="${{ needs.meta.outputs.tag }}"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
+            gradle :app:assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk "dist/LivefyIPTV-${TAG}-android.apk"
+          else
+            gradle :app:assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "dist/LivefyIPTV-${TAG}-android.apk"
+          fi
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-android
+          path: dist/*.apk
+
+  build-desktop:
+    name: Build Desktop (${{ matrix.label }})
+    needs: meta
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Windows
+            os: windows-latest
+            script: build:win
+          - label: macOS
+            os: macos-latest
+            script: build:mac
+          - label: Linux
+            os: ubuntu-latest
+            script: build:linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Desktop dependencies
+        working-directory: desktop
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund
+          npm version "${{ needs.meta.outputs.semver }}" --no-git-tag-version --allow-same-version
+
+      - name: Build ${{ matrix.label }} installers
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        shell: bash
+        run: |
+          npm run ${{ matrix.script }}
+          TAG="${{ needs.meta.outputs.tag }}"
+          SEMVER="${{ needs.meta.outputs.semver }}"
+          for f in dist/LivefyIPTV-"${SEMVER}"-*; do
+            [ -e "$f" ] || continue
+            newname="${f/LivefyIPTV-${SEMVER}-/LivefyIPTV-${TAG}-}"
+            if [ "$f" != "$newname" ]; then
+              mv "$f" "$newname"
+            fi
+          done
+
+      - name: Upload ${{ matrix.label }} artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-desktop-${{ matrix.label }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          if-no-files-found: error
+
+  build-ios:
+    name: Build iOS App (iPhone / iPad)
+    needs: meta
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        shell: bash
+        run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+
+      - name: Stage Web Bundle for iOS
+        shell: bash
+        run: |
+          mkdir -p ios/Resources/www
+          cp -r public/. ios/Resources/www/
+
+      - name: Generate Xcode project & build unsigned iOS app
+        working-directory: ios
+        shell: bash
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project LivefyIPTV.xcodeproj \
+            -scheme LivefyIPTV \
+            -sdk iphoneos \
+            -configuration Release \
+            MARKETING_VERSION="${{ needs.meta.outputs.semver }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
+            build
+
+      - name: Package IPA bundle
+        shell: bash
+        run: |
+          mkdir -p dist ios/build/Payload
+          cp -R ios/build/Release-iphoneos/LivefyIPTV.app ios/build/Payload/
+          (cd ios/build && zip -r "../../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-ios-unsigned.ipa" Payload)
+
+      - name: Upload iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-ios
+          path: dist/*.ipa
+
+  publish-release:
+    name: Publish Multi-Platform GitHub Release
+    needs: [meta, build-web, build-android, build-desktop, build-ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all platform build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+
+      - name: Prepare dynamic release notes & verify assets
+        shell: bash
+        run: |
+          ls -lh release-artifacts
+          TITLE="${{ needs.meta.outputs.title }}"
+          sed "1s/^# .*/# ${TITLE}/" CHANGELOG.md > release-notes.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.meta.outputs.tag }}
+          name: ${{ needs.meta.outputs.title }}
+          body_path: release-notes.md
+          prerelease: ${{ needs.meta.outputs.prerelease == 'true' }}
+          generate_release_notes: true
+          files: release-artifacts/*

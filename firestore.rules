@@ -1,0 +1,184 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidFavoriteChannel(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.channelName is string &&
+             data.channelName.size() >= 1 &&
+             data.channelName.size() <= 160 &&
+             data.streamUrl is string &&
+             data.streamUrl.size() >= 8 &&
+             data.streamUrl.size() <= 600 &&
+             data.streamUrl.matches('^https?://.*') &&
+             (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 600)) &&
+             data.group is string &&
+             data.group.size() >= 1 &&
+             data.group.size() <= 80 &&
+             data.mediaType is string &&
+             data.mediaType in ['live', 'movie'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidUserRegistration(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             (!('platform' in data) || (data.platform is string && data.platform in ['web', 'android', 'windows', 'macos', 'linux', 'ios'])) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.lastSeenAt is timestamp &&
+             data.lastSeenAt <= request.time;
+    }
+
+    function isUnitInitCounter(val) {
+      return val is int && val >= 0 && val <= 1;
+    }
+
+    function isUnitIncrementCounter(newVal, oldVal) {
+      return newVal is int &&
+             oldVal is int &&
+             newVal >= oldVal &&
+             newVal <= oldVal + 1;
+    }
+
+    function isValidPublicMetricsCreate(data) {
+      return data.keys().hasAll([
+               'totalUsers', 'guestUsers', 'signedInUsers',
+               'totalDownloads', 'androidDownloads', 'windowsDownloads',
+               'macosDownloads', 'linuxDownloads', 'iosDownloads', 'webDownloads',
+               'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'totalUsers', 'guestUsers', 'signedInUsers',
+               'totalDownloads', 'androidDownloads', 'windowsDownloads',
+               'macosDownloads', 'linuxDownloads', 'iosDownloads', 'webDownloads',
+               'updatedAt'
+             ]) &&
+             isUnitInitCounter(data.totalUsers) &&
+             isUnitInitCounter(data.guestUsers) &&
+             isUnitInitCounter(data.signedInUsers) &&
+             isUnitInitCounter(data.totalDownloads) &&
+             isUnitInitCounter(data.androidDownloads) &&
+             isUnitInitCounter(data.windowsDownloads) &&
+             isUnitInitCounter(data.macosDownloads) &&
+             isUnitInitCounter(data.linuxDownloads) &&
+             isUnitInitCounter(data.iosDownloads) &&
+             isUnitInitCounter(data.webDownloads) &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidPublicMetricsUpdate(inData, exData) {
+      return inData.keys().hasAll([
+               'totalUsers', 'guestUsers', 'signedInUsers',
+               'totalDownloads', 'androidDownloads', 'windowsDownloads',
+               'macosDownloads', 'linuxDownloads', 'iosDownloads', 'webDownloads',
+               'updatedAt'
+             ]) &&
+             inData.keys().hasOnly([
+               'totalUsers', 'guestUsers', 'signedInUsers',
+               'totalDownloads', 'androidDownloads', 'windowsDownloads',
+               'macosDownloads', 'linuxDownloads', 'iosDownloads', 'webDownloads',
+               'updatedAt'
+             ]) &&
+             inData.diff(exData).affectedKeys().hasOnly([
+               'totalUsers', 'guestUsers', 'signedInUsers',
+               'totalDownloads', 'androidDownloads', 'windowsDownloads',
+               'macosDownloads', 'linuxDownloads', 'iosDownloads', 'webDownloads',
+               'updatedAt'
+             ]) &&
+             isUnitIncrementCounter(inData.totalUsers, exData.totalUsers) &&
+             isUnitIncrementCounter(inData.guestUsers, exData.guestUsers) &&
+             isUnitIncrementCounter(inData.signedInUsers, exData.signedInUsers) &&
+             isUnitIncrementCounter(inData.totalDownloads, exData.totalDownloads) &&
+             isUnitIncrementCounter(inData.androidDownloads, exData.androidDownloads) &&
+             isUnitIncrementCounter(inData.windowsDownloads, exData.windowsDownloads) &&
+             isUnitIncrementCounter(inData.macosDownloads, exData.macosDownloads) &&
+             isUnitIncrementCounter(inData.linuxDownloads, exData.linuxDownloads) &&
+             isUnitIncrementCounter(inData.iosDownloads, exData.iosDownloads) &&
+             isUnitIncrementCounter(inData.webDownloads, exData.webDownloads) &&
+             inData.updatedAt is timestamp &&
+             inData.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       incoming().keys().hasAll(['userId', 'createdAt', 'lastSeenAt']) &&
+                       incoming().keys().hasOnly(['userId', 'platform', 'createdAt', 'lastSeenAt']) &&
+                       isValidUserRegistration(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidUserRegistration(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['platform', 'lastSeenAt']);
+
+      allow delete: if false;
+    }
+
+    match /users/{userId}/favorites/{favoriteId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(favoriteId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(favoriteId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'channelName', 'streamUrl', 'group', 'mediaType', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'channelName', 'streamUrl', 'logoUrl', 'group', 'mediaType', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidFavoriteChannel(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(favoriteId) &&
+                       isValidFavoriteChannel(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'channelName', 'streamUrl', 'logoUrl', 'group', 'mediaType', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(favoriteId);
+    }
+
+    match /public_metrics/{metricId} {
+      allow get: if metricId == 'live';
+      allow list: if false;
+      allow create: if metricId == 'live' && isValidPublicMetricsCreate(incoming());
+      allow update: if metricId == 'live' && isValidPublicMetricsUpdate(incoming(), existing());
+      allow delete: if false;
+    }
+  }
+}

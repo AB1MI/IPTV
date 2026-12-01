@@ -1,0 +1,90 @@
+package com.example.model
+
+enum class AppExperienceMode {
+    NATIVE_PLAYER,
+    WEB_SUITE
+}
+
+enum class SortMode(val label: String) {
+    DEFAULT("Default"),
+    NAME_ASC("A-Z"),
+    NAME_DESC("Z-A")
+}
+
+enum class AspectFitMode(val label: String) {
+    FIT("Fit"),
+    ZOOM("Fill"),
+    STRETCH("Stretch")
+}
+
+enum class ChannelCategory(val key: String, val label: String) {
+    LIVE("live", "Live"),
+    MOVIES("movies", "Movies"),
+    SPORTS("Sports", "Sports"),
+    NEWS("News", "News"),
+    ENTERTAINMENT("Entertainment", "Entertainment"),
+    KIDS("Kids", "Kids"),
+    REGIONAL("Bangla", "Regional"),
+    FAVORITES("favorites", "Favorites")
+}
+
+data class Channel(
+    val id: String,
+    val name: String,
+    val logoUrl: String,
+    val streamUrl: String,
+    val group: String,
+    val isLive: Boolean,
+    val isMovie: Boolean,
+    val tmdbYear: String = "",
+    val tmdbRating: String = "",
+    val playlistId: String? = null,
+    val userAgent: String? = null,
+    val referrer: String? = null
+)
+
+data class CustomPlaylist(
+    val id: String,
+    val name: String,
+    val url: String,
+    val imageUrl: String = ""
+)
+
+data class PlaybackPosition(
+    val positionMs: Long,
+    val durationMs: Long
+)
+
+data class AppSettings(
+    val autoPlay: Boolean = true,
+    val autoSkipOnError: Boolean = false,
+    val lowDataMode: Boolean = false,
+    val showWatermark: Boolean = true,
+    val showClock: Boolean = false,
+    val parentalLockEnabled: Boolean = false,
+    val parentalPin: String = ""
+)
+
+data class AiChannelMatch(
+    val channelName: String,
+    val reason: String
+)
+
+sealed interface AiSearchUiState {
+    data object Idle : AiSearchUiState
+    data object Loading : AiSearchUiState
+    data class Results(
+        val query: String,
+        val summary: String,
+        val matchedChannels: List<Channel>
+    ) : AiSearchUiState
+    data class Error(val message: String) : AiSearchUiState
+}
+
+sealed interface VideoAnalysisUiState {
+    data object Idle : VideoAnalysisUiState
+    data object Loading : VideoAnalysisUiState
+    data class Streaming(val text: String) : VideoAnalysisUiState
+    data class Success(val text: String) : VideoAnalysisUiState
+    data class Error(val message: String) : VideoAnalysisUiState
+}

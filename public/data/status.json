@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-01T20:00:20.246Z",
+  "overallStatus": "operational",
+  "uptimePercent": 100,
+  "endpoints": [
+    {
+      "id": "gh_home",
+      "name": "GitHub Pages Home (/)",
+      "url": "https://girlsab.github.io/LivefyIPTV/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 226
+    },
+    {
+      "id": "gh_web",
+      "name": "GitHub Pages WEB (/WEB)",
+      "url": "https://girlsab.github.io/LivefyIPTV/WEB/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 163
+    },
+    {
+      "id": "gh_apps",
+      "name": "GitHub Pages APPs (/APPs)",
+      "url": "https://girlsab.github.io/LivefyIPTV/APPs/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 272
+    },
+    {
+      "id": "gh_roadmap",
+      "name": "GitHub Pages RoadMap (/RoadMap)",
+      "url": "https://girlsab.github.io/LivefyIPTV/RoadMap/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 166
+    },
+    {
+      "id": "gh_status",
+      "name": "GitHub Pages Status (/Status)",
+      "url": "https://girlsab.github.io/LivefyIPTV/Status/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 171
+    },
+    {
+      "id": "fb_home",
+      "name": "Firebase Hosting (livefyiptv.web.app)",
+      "url": "https://livefyiptv.web.app/",
+      "status": "up",
+      "httpCode": 404,
+      "latencyMs": 165
+    },
+    {
+      "id": "gh_api",
+      "name": "GitHub Releases API",
+      "url": "https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases?per_page=1",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 437
+    },
+    {
+      "id": "hls_proxy",
+      "name": "HLS Proxy Worker",
+      "url": "https://white-meadow-5b0f.sksuruj345.workers.dev/",
+      "status": "up",
+      "httpCode": 400,
+      "latencyMs": 171
+    }
+  ],
+  "github": {
+    "latestTag": "v1.1.02",
+    "totalReleaseDownloads": 26,
+    "perPlatformDownloads": {
+      "android": 6,
+      "windows": 6,
+      "macos": 4,
+      "linux": 4,
+      "ios": 2,
+      "web": 4
+    }
+  },
+  "history": [
+    {
+      "ts": "2026-12-01T15:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 154
+    },
+    {
+      "ts": "2026-12-01T16:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 149
+    },
+    {
+      "ts": "2026-12-01T17:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 152
+    },
+    {
+      "ts": "2026-12-01T18:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 152
+    },
+    {
+      "timestamp": "2026-12-01T20:00:20.246Z",
+      "status": "up",
+      "avgLatencyMs": 221,
+      "upCount": 8,
+      "totalCount": 8
+    }
+  ]
+}

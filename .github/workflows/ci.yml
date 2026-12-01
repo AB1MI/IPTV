@@ -1,0 +1,104 @@
+name: Automated Multi-Platform CI
+
+on:
+  pull_request:
+    branches:
+      - AB
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  web-desktop-ci:
+    name: Verify Web & Desktop App
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate Web & Desktop JavaScript
+        run: |
+          node --check public/app.js
+          node --check public/portal.js
+          node --check public/sw.js
+          node --check desktop/main.js
+          node --check desktop/preload.js
+          node --check desktop/scripts/copy-web.js
+          node --check .github/scripts/update-status.js
+
+      - name: Verify Electron Desktop Package
+        working-directory: desktop
+        run: |
+          npm install --no-audit --no-fund
+          npm run pack
+
+  android-ci:
+    name: Verify Android Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+
+      - name: Prepare debug keystore
+        run: |
+          if [ ! -s debug.keystore ]; then
+            if [ -s debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore || true
+            fi
+            if [ ! -s debug.keystore ]; then
+              keytool -genkeypair -v -keystore debug.keystore \
+                -storepass android -alias androiddebugkey -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
+
+      - name: Build Android Debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+  ios-ci:
+    name: Verify iOS (iPhone/iPad) Build
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+
+      - name: Stage Web Bundle for iOS
+        run: |
+          mkdir -p ios/Resources/www
+          cp -r public/. ios/Resources/www/
+
+      - name: Build Unsigned iOS App
+        working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project LivefyIPTV.xcodeproj \
+            -scheme LivefyIPTV \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
+            build

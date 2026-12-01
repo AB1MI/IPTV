@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="livefy-depth" content="0">
+  <meta name="theme-color" content="#080C14">
+  <title>Livefy IPTV — Multi-Platform Live TV, Sports &amp; Movies</title>
+  <link rel="canonical" href="https://livefyiptv.web.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://livefyiptv.web.app/">
+  <meta property="og:title" content="Livefy IPTV — Multi-Platform Live TV, Sports &amp; Movies">
+  <meta property="og:description" content="Ad-free Live TV, Sports, News &amp; Movies across Web, Android, Windows, macOS, Linux, and iOS with Google Cloud Sync.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+
+<header id="portalHeader"></header>
+
+<main class="portal-main">
+  <section class="hero-card">
+    <div>
+      <div class="eyebrow"><span class="pulse-dot"></span> Ad-Free Multi-Platform Streaming Suite</div>
+      <h1 class="hero-title">Stream <span class="accent">Live TV</span>, Sports &amp; Movies <span class="cyan">Everywhere</span></h1>
+      <p class="hero-desc">
+        Livefy IPTV delivers ultra-fast HLS &amp; FLV playback, smart resume, TV D-Pad navigation, and real-time Google Cloud Favorites synchronization across Android, Desktop, iOS, and Web.
+      </p>
+      <div class="cta-row">
+        <a href="WEB/" class="btn btn-primary" id="launchWebBtn"><i class="fas fa-play-circle"></i> Launch WEB Player</a>
+        <a href="APPs/" class="btn btn-cyan" id="exploreAppsBtn"><i class="fas fa-download"></i> Download APPs</a>
+        <a href="Status/" class="btn btn-ghost"><i class="fas fa-wave-square"></i> Service Status</a>
+        <a href="https://t.me/s/ABWEBS" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-telegram-plane" style="color:#2aabee"></i> 💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️</a>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="panel-card" style="background:rgba(8,12,20,0.85);">
+        <div class="card-top-row">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="assets/icon-192.png" alt="Livefy IPTV" style="width:42px;height:42px;border-radius:12px;">
+            <div>
+              <div style="font-weight:800;font-size:15px;">Livefy Portal Endpoints</div>
+              <div style="font-size:12px;color:var(--text-muted);" id="homeReleaseTag">Loading release info...</div>
+            </div>
+          </div>
+          <span class="status-tag up" id="homeHealthPill">ONLINE</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+          <a href="WEB/" class="endpoint-row" style="padding:10px 12px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;">/WEB Player</div>
+              <div style="font-size:11px;color:var(--text-muted);">Stream in browser</div>
+            </div>
+            <i class="fas fa-arrow-right" style="color:var(--accent)"></i>
+          </a>
+          <a href="APPs/" class="endpoint-row" style="padding:10px 12px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;">/APPs Hub</div>
+              <div style="font-size:11px;color:var(--text-muted);">6 Platform builds</div>
+            </div>
+            <i class="fas fa-arrow-right" style="color:var(--cyan)"></i>
+          </a>
+          <a href="RoadMap/" class="endpoint-row" style="padding:10px 12px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;">/RoadMap</div>
+              <div style="font-size:11px;color:var(--text-muted);">Version timeline</div>
+            </div>
+            <i class="fas fa-arrow-right" style="color:var(--amber)"></i>
+          </a>
+          <a href="Status/" class="endpoint-row" style="padding:10px 12px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;">/Status</div>
+              <div style="font-size:11px;color:var(--text-muted);">Uptime &amp; metrics</div>
+            </div>
+            <i class="fas fa-arrow-right" style="color:var(--live)"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Telemetry Strip -->
+  <section aria-label="Live Telemetry">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total App Downloads <i class="fas fa-download" style="color:var(--cyan)"></i></div>
+        <div class="kpi-value" id="homeTotalDownloads">--</div>
+        <div class="kpi-sub">Combined GitHub Releases &amp; live portal clicks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Users <i class="fas fa-users" style="color:var(--live)"></i></div>
+        <div class="kpi-value" id="homeTotalUsers">--</div>
+        <div class="kpi-sub"><span id="homeSignedInUsers">--</span> cloud-synced &bull; <span id="homeGuestUsers">--</span> guests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Platform Uptime <i class="fas fa-heartbeat" style="color:var(--live)"></i></div>
+        <div class="kpi-value" id="homeUptimePct">100%</div>
+        <div class="kpi-sub" id="homeUptimeSub">Monitored via GitHub Actions &amp; live probes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Latest Release <i class="fas fa-tag" style="color:var(--amber)"></i></div>
+        <div class="kpi-value" id="homeLatestTag">v1.1.02</div>
+        <div class="kpi-sub">Android, Windows, macOS, Linux, iOS &amp; Web</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portal Highlights -->
+  <section>
+    <div class="section-head" style="margin-bottom:16px;">
+      <div>
+        <h2 class="section-title">Explore the Livefy Ecosystem</h2>
+        <p class="section-sub">Every device supported from one unified codebase with instant Google Cloud Favorites sync.</p>
+      </div>
+      <a href="APPs/" class="btn btn-cyan"><i class="fas fa-th-large"></i> View All Downloads</a>
+    </div>
+
+    <div class="cards-grid">
+      <a href="WEB/" class="panel-card">
+        <div class="card-top-row">
+          <div class="device-icon"><i class="fas fa-play"></i></div>
+          <span class="count-pill">/WEB</span>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">WEB Streaming App</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);">Zero-install PWA player with HLS.js, FLV.js, Picture-in-Picture, Sleep Timer, Parental PIN Lock, and keyboard/TV shortcuts.</p>
+        </div>
+      </a>
+
+      <a href="APPs/" class="panel-card">
+        <div class="card-top-row">
+          <div class="device-icon"><i class="fas fa-laptop-code"></i></div>
+          <span class="count-pill" id="homeDeviceCountPill">6 Platforms</span>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">Device Apps &amp; Download Stats</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);">Download Android APK/AAB, Windows EXE, macOS DMG, Linux AppImage/DEB, iOS project bundle, and track per-device downloads live.</p>
+        </div>
+      </a>
+
+      <a href="RoadMap/" class="panel-card">
+        <div class="card-top-row">
+          <div class="device-icon"><i class="fas fa-road"></i></div>
+          <span class="count-pill">v1.0 &ndash; v1.3</span>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">Product RoadMap</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);">Follow shipped milestones, active cloud &amp; AI features in progress, and upcoming Smart TV / EPG upgrades.</p>
+        </div>
+      </a>
+
+      <a href="Status/" class="panel-card">
+        <div class="card-top-row">
+          <div class="device-icon"><i class="fas fa-chart-line"></i></div>
+          <span class="count-pill">Live Probe</span>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:6px;">Status &amp; Analytics</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);">Inspect 90-check uptime history, downtime events, real-time browser probe latency, total/guest user counts, and device downloads.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Primary Author & Contributor Spotlight -->
+  <section>
+    <div class="contributor-card">
+      <div class="contributor-profile">
+        <img id="abSupAvatar" class="contributor-avatar" src="https://github.com/ABsUP.png" alt="@ABsUP avatar">
+        <div>
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--cyan);">Primary Author &amp; Core Contributor</div>
+          <h2 style="font-size:22px;font-weight:800;margin-top:2px;">@ABsUP <span id="abSupCommitBadge" style="font-size:12px;color:var(--live);font-weight:700;"></span></h2>
+          <p id="abSupBio" style="font-size:13.5px;color:var(--text-muted);max-width:58ch;margin-top:4px;">
+            Credited as primary author across automated builds, releases, and portal updates for Livefy IPTV.
+          </p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://github.com/ABsUP" target="_blank" rel="noopener noreferrer" class="btn btn-cyan"><i class="fab fa-github"></i> @ABsUP on GitHub</a>
+        <a href="https://t.me/s/ABWEBS" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fab fa-telegram-plane" style="color:#2aabee"></i> 💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="portalFooter"></footer>
+
+<script src="portal.js"></script>
+<script>
+  (async function initHomePortal() {
+    const P = window.LivefyPortal;
+    P.mountPortalChrome('home');
+    P.registerGuestVisitOnce();
+
+    if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    }
+
+    const [ghSummary, statusFeed, abSup] = await Promise.all([
+      P.fetchGitHubReleasesSummary(),
+      P.fetchStatusFeed(),
+      P.fetchAbSupProfile(),
+    ]);
+
+    document.getElementById('homeLatestTag').textContent = ghSummary.latestTag || 'v1.1.02';
+    document.getElementById('homeReleaseTag').textContent = `Latest release: ${ghSummary.latestTag || 'v1.1.02'}`;
+
+    if (statusFeed && typeof statusFeed.uptimePercent === 'number') {
+      document.getElementById('homeUptimePct').textContent = `${statusFeed.uptimePercent.toFixed(2)}%`;
+      document.getElementById('homeHealthPill').textContent =
+        statusFeed.overallStatus === 'down' ? 'DEGRADED' : 'ONLINE';
+    }
+
+    if (abSup) {
+      document.getElementById('abSupAvatar').src = abSup.avatarUrl;
+      if (abSup.bio) document.getElementById('abSupBio').textContent = abSup.bio;
+      if (abSup.contributions) {
+        document.getElementById('abSupCommitBadge').textContent = `(${P.formatNumber(abSup.contributions)} commits)`;
+      }
+    }
+
+    P.subscribeLiveMetrics((fsMetrics) => {
+      const combined = P.mergeCombinedMetrics(fsMetrics, ghSummary, statusFeed);
+      document.getElementById('homeTotalDownloads').textContent = P.formatNumber(combined.totalDownloads);
+      document.getElementById('homeTotalUsers').textContent = P.formatNumber(combined.totalUsers);
+      document.getElementById('homeGuestUsers').textContent = P.formatNumber(combined.guestUsers);
+      document.getElementById('homeSignedInUsers').textContent = P.formatNumber(combined.signedInUsers);
+    });
+  })();
+</script>
+</body>
+</html>

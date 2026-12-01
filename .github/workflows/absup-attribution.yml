@@ -1,0 +1,73 @@
+name: ABsUP Primary Author Attribution
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - AB
+      - main
+      - master
+    paths-ignore:
+      - "public/data/status.json"
+      - "AUTHORS.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "ci-auto-commit-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  credit-absup:
+    if: github.event_name == 'workflow_dispatch' || (github.event.head_commit.author.name != 'ABsUP' && !contains(github.event.head_commit.message, '[skip ci]'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync AUTHORS.md attributed to @ABsUP
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TARGET_BRANCH="${GITHUB_REF_NAME:-AB}"
+          export TARGET_BRANCH
+          ABSUP_EMAIL=$(node -e "
+            const headers = { 'User-Agent': 'LivefyIPTV-CI' };
+            if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+            fetch('https://api.github.com/users/ABsUP', { headers })
+              .then(r => r.ok ? r.json() : null)
+              .then(u => console.log(u && u.id ? (u.id + '+ABsUP@users.noreply.github.com') : 'ABsUP@users.noreply.github.com'))
+              .catch(() => console.log('ABsUP@users.noreply.github.com'));
+          ")
+          node -e "
+            const fs = require('fs');
+            const sha = process.env.GITHUB_SHA || 'latest';
+            const branch = process.env.TARGET_BRANCH || 'AB';
+            const content = [
+              '# Livefy IPTV Authors & Contributors',
+              '',
+              '- **Primary Author & Core Contributor:** [@ABsUP](https://github.com/ABsUP)',
+              '- **Default Branch:** \`' + branch + '\`',
+              '- **Last Attributed Commit:** \`' + sha + '\`',
+              '- **Community Channel:** [💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️](https://t.me/s/ABWEBS)',
+              ''
+            ].join('\n');
+            fs.writeFileSync('AUTHORS.md', content, 'utf8');
+          "
+          git config user.name "ABsUP"
+          git config user.email "$ABSUP_EMAIL"
+          git add AUTHORS.md
+          if [ -n "$(git status --porcelain AUTHORS.md)" ]; then
+            git commit -m "chore(contributors): credit @ABsUP as primary author [skip ci]" --author="ABsUP <$ABSUP_EMAIL>"
+            git pull --rebase origin "$TARGET_BRANCH" || true
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi

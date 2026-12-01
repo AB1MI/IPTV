@@ -1,0 +1,480 @@
+'use strict';
+
+(function () {
+  const FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyAO4ryXGTUXPvRy2M7A4Cadzv1izKfohI8',
+    authDomain: 'livefyiptv.firebaseapp.com',
+    projectId: 'gen-lang-client-0569752142',
+    storageBucket: 'gen-lang-client-0569752142.firebasestorage.app',
+    messagingSenderId: '393236362373',
+    appId: '1:393236362373:web:bd930b5b9c1ff63bf725ec',
+  };
+  const FIRESTORE_DATABASE_ID = 'ai-studio-android-livefyip-9ed7463e-d4ae-44f6-8059-01ca3f252c79';
+  const REPO_OWNER = 'GIRLsAB';
+  const REPO_NAME = 'LivefyIPTV';
+  const RELEASES_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=30`;
+  const ABSUP_USER_API = 'https://api.github.com/users/ABsUP';
+  const CONTRIBUTORS_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contributors?per_page=20`;
+  const TELEMETRY_VISITOR_KEY = 'livefy_telemetry_visitor_v1';
+  const RELEASES_CACHE_KEY = 'livefy_gh_releases_cache_v1';
+
+  const depthMeta = document.querySelector('meta[name="livefy-depth"]');
+  const DEPTH = depthMeta ? Number(depthMeta.getAttribute('content') || 0) : 0;
+  const ROOT_PREFIX = DEPTH > 0 ? '../'.repeat(DEPTH) : './';
+
+  function routeUrl(rel) {
+    if (!rel || rel === './' || rel === '/') return `${ROOT_PREFIX}`;
+    return `${ROOT_PREFIX}${rel}`;
+  }
+
+  function showPortalToast(msg) {
+    let el = document.getElementById('portalToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'portalToast';
+      el.className = 'portal-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function formatNumber(n) {
+    const val = Number(n) || 0;
+    return val.toLocaleString('en-US');
+  }
+
+  function formatBytes(bytes) {
+    const b = Number(bytes) || 0;
+    if (b <= 0) return 'N/A';
+    const mb = b / (1024 * 1024);
+    if (mb >= 1) return `${mb.toFixed(1)} MB`;
+    return `${Math.round(b / 1024)} KB`;
+  }
+
+  function mountPortalChrome(activeRoute) {
+    const header = document.getElementById('portalHeader');
+    if (header) {
+      header.className = 'portal-header';
+      header.innerHTML = `
+        <div class="portal-header-inner">
+          <a href="${routeUrl('')}" class="portal-brand">
+            <img src="${routeUrl('assets/icon-192.png')}" alt="Livefy IPTV">
+            <span class="portal-brand-name">Live<span>fy</span> IPTV</span>
+            <span class="portal-badge">Ad-Free</span>
+          </a>
+          <nav class="portal-nav" aria-label="Primary navigation">
+            <a href="${routeUrl('')}" class="portal-nav-link ${activeRoute === 'home' ? 'active' : ''}">
+              <i class="fas fa-home"></i> Home
+            </a>
+            <a href="${routeUrl('APPs/')}" class="portal-nav-link ${activeRoute === 'apps' ? 'active' : ''}">
+              <i class="fas fa-download"></i> APPs
+            </a>
+            <a href="${routeUrl('RoadMap/')}" class="portal-nav-link ${activeRoute === 'roadmap' ? 'active' : ''}">
+              <i class="fas fa-map-signs"></i> RoadMap
+            </a>
+            <a href="${routeUrl('Status/')}" class="portal-nav-link ${activeRoute === 'status' ? 'active' : ''}">
+              <i class="fas fa-wave-square"></i> Status
+            </a>
+            <a href="${routeUrl('WEB/')}" class="portal-nav-link web-cta ${activeRoute === 'web' ? 'active' : ''}">
+              <i class="fas fa-play-circle"></i> WEB Player
+            </a>
+          </nav>
+          <div class="portal-header-actions">
+            <a href="https://t.me/s/ABWEBS" target="_blank" rel="noopener noreferrer" class="portal-tg-btn" title="Join 💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️ on Telegram">
+              <i class="fab fa-telegram-plane"></i>
+              <span>💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    const footer = document.getElementById('portalFooter');
+    if (footer) {
+      footer.className = 'portal-footer';
+      footer.innerHTML = `
+        <div class="portal-footer-inner">
+          <div>
+            <strong>Livefy IPTV</strong> &bull;
+            Primary Author &amp; Contributor:
+            <a href="https://github.com/ABsUP" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-weight:700;">@ABsUP</a>
+            &bull;
+            <a href="mailto:LivefyIPTV@ABsUP.dev" style="color:var(--text-muted);">LivefyIPTV@ABsUP.dev</a>
+          </div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+            <a href="${routeUrl('APPs/')}">APPs</a>
+            <a href="${routeUrl('RoadMap/')}">RoadMap</a>
+            <a href="${routeUrl('Status/')}">Status</a>
+            <a href="${routeUrl('WEB/')}">WEB</a>
+            <a href="${routeUrl('PrivacyPolicy/')}">Privacy Policy</a>
+            <a href="${routeUrl('TermsAndConditions/')}">Terms &amp; Conditions</a>
+            <a href="${routeUrl('DMCA/')}">DMCA</a>
+            <a href="https://t.me/s/ABWEBS" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">Telegram</a>
+            <a href="https://github.com/GIRLsAB/LivefyIPTV" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  let fsReadyPromise = null;
+  function getFirestoreBundle() {
+    if (fsReadyPromise) return fsReadyPromise;
+    fsReadyPromise = (async () => {
+      try {
+        const [appMod, fsMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'),
+        ]);
+        const app = appMod.getApps().length > 0 ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+        const db = fsMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+        return { appMod, fsMod, db };
+      } catch (_) {
+        return null;
+      }
+    })();
+    return fsReadyPromise;
+  }
+
+  const EMPTY_METRICS = {
+    totalUsers: 0,
+    guestUsers: 0,
+    signedInUsers: 0,
+    totalDownloads: 0,
+    androidDownloads: 0,
+    windowsDownloads: 0,
+    macosDownloads: 0,
+    linuxDownloads: 0,
+    iosDownloads: 0,
+    webDownloads: 0,
+  };
+
+  async function incrementPublicMetric(deltas) {
+    const bundle = await getFirestoreBundle();
+    if (!bundle) return null;
+    const { fsMod, db } = bundle;
+    const ref = fsMod.doc(db, 'public_metrics', 'live');
+    try {
+      const result = await fsMod.runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        if (!snap.exists()) {
+          const initial = {
+            ...EMPTY_METRICS,
+            updatedAt: fsMod.serverTimestamp(),
+          };
+          Object.keys(deltas).forEach((k) => {
+            if (k in EMPTY_METRICS) {
+              initial[k] = Math.min(1, Math.max(0, Number(deltas[k]) || 0));
+            }
+          });
+          tx.set(ref, initial);
+          return initial;
+        }
+        const curr = snap.data() || {};
+        const nextUpdate = { updatedAt: fsMod.serverTimestamp() };
+        Object.keys(deltas).forEach((k) => {
+          if (k in EMPTY_METRICS) {
+            const base = Number(curr[k]) || 0;
+            const inc = Math.min(1, Math.max(0, Number(deltas[k]) || 0));
+            nextUpdate[k] = base + inc;
+          }
+        });
+        tx.update(ref, nextUpdate);
+        return { ...curr, ...nextUpdate };
+      });
+      return result;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function fetchLiveMetrics() {
+    const bundle = await getFirestoreBundle();
+    if (!bundle) return { ...EMPTY_METRICS };
+    const { fsMod, db } = bundle;
+    try {
+      const snap = await fsMod.getDoc(fsMod.doc(db, 'public_metrics', 'live'));
+      if (!snap.exists()) return { ...EMPTY_METRICS };
+      return { ...EMPTY_METRICS, ...(snap.data() || {}) };
+    } catch (_) {
+      return { ...EMPTY_METRICS };
+    }
+  }
+
+  async function subscribeLiveMetrics(callback) {
+    const bundle = await getFirestoreBundle();
+    if (!bundle) {
+      callback({ ...EMPTY_METRICS });
+      return () => {};
+    }
+    const { fsMod, db } = bundle;
+    return fsMod.onSnapshot(
+      fsMod.doc(db, 'public_metrics', 'live'),
+      (snap) => {
+        if (snap.exists()) {
+          callback({ ...EMPTY_METRICS, ...(snap.data() || {}) });
+        } else {
+          callback({ ...EMPTY_METRICS });
+        }
+      },
+      () => callback({ ...EMPTY_METRICS })
+    );
+  }
+
+  async function registerGuestVisitOnce() {
+    try {
+      if (localStorage.getItem(TELEMETRY_VISITOR_KEY)) return;
+      localStorage.setItem(TELEMETRY_VISITOR_KEY, String(Date.now()));
+      await incrementPublicMetric({ totalUsers: 1, guestUsers: 1 });
+    } catch (_) {}
+  }
+
+  async function recordAppDownload(deviceKey) {
+    const keyMap = {
+      android: 'androidDownloads',
+      windows: 'windowsDownloads',
+      macos: 'macosDownloads',
+      linux: 'linuxDownloads',
+      ios: 'iosDownloads',
+      web: 'webDownloads',
+    };
+    const field = keyMap[deviceKey];
+    if (!field) return null;
+    return incrementPublicMetric({ totalDownloads: 1, [field]: 1 });
+  }
+
+  function classifyAssetPlatform(name) {
+    const lower = String(name || '').toLowerCase();
+    if (lower.endsWith('.apk') || lower.endsWith('.aab')) return 'android';
+    if (lower.endsWith('.exe') || lower.endsWith('.msi') || lower.includes('-win-')) return 'windows';
+    if (lower.endsWith('.dmg') || lower.includes('-mac-') || lower.includes('macos')) return 'macos';
+    if (lower.endsWith('.appimage') || lower.endsWith('.deb') || lower.includes('-linux-')) return 'linux';
+    if (lower.endsWith('.ipa') || lower.includes('-ios-')) return 'ios';
+    if (lower.includes('-web') && lower.endsWith('.zip')) return 'web';
+    return null;
+  }
+
+  async function fetchGitHubReleasesSummary() {
+    try {
+      const cachedRaw = sessionStorage.getItem(RELEASES_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && Date.now() - cached.ts < 5 * 60 * 1000) {
+          return cached.data;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const releases = await res.json();
+      const perPlatform = { android: 0, windows: 0, macos: 0, linux: 0, ios: 0, web: 0 };
+      const latestAssets = { android: [], windows: [], macos: [], linux: [], ios: [], web: [] };
+      let totalDownloads = 0;
+
+      const list = Array.isArray(releases) ? releases : [];
+      list.forEach((rel, idx) => {
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        assets.forEach((asset) => {
+          const count = Number(asset.download_count) || 0;
+          totalDownloads += count;
+          const plat = classifyAssetPlatform(asset.name);
+          if (plat) {
+            perPlatform[plat] += count;
+            if (idx === 0) {
+              latestAssets[plat].push({
+                name: asset.name,
+                size: asset.size,
+                downloads: count,
+                url: asset.browser_download_url,
+              });
+            }
+          }
+        });
+      });
+
+      const summary = {
+        ok: true,
+        latestTag: list[0] ? list[0].tag_name : 'v1.1.01',
+        latestPublishedAt: list[0] ? list[0].published_at : '',
+        latestUrl: list[0] ? list[0].html_url : `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`,
+        releaseCount: list.length,
+        totalDownloads,
+        perPlatform,
+        latestAssets,
+        releases: list.slice(0, 8),
+      };
+      try {
+        sessionStorage.setItem(RELEASES_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: summary }));
+      } catch (_) {}
+      return summary;
+    } catch (_) {
+      return {
+        ok: false,
+        latestTag: 'v1.1.01',
+        latestPublishedAt: '',
+        latestUrl: `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`,
+        releaseCount: 0,
+        totalDownloads: 0,
+        perPlatform: { android: 0, windows: 0, macos: 0, linux: 0, ios: 0, web: 0 },
+        latestAssets: { android: [], windows: [], macos: [], linux: [], ios: [], web: [] },
+        releases: [],
+      };
+    }
+  }
+
+  async function fetchStatusFeed() {
+    try {
+      const res = await fetch(`${routeUrl('data/status.json')}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('status unavailable');
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function fetchAbSupProfile() {
+    try {
+      const [userRes, contribRes] = await Promise.all([
+        fetch(ABSUP_USER_API, { headers: { Accept: 'application/vnd.github+json' } }),
+        fetch(CONTRIBUTORS_API, { headers: { Accept: 'application/vnd.github+json' } }),
+      ]);
+      const user = userRes.ok ? await userRes.json() : null;
+      const contributors = contribRes.ok ? await contribRes.json() : [];
+      const abEntry = Array.isArray(contributors)
+        ? contributors.find((c) => String(c.login || '').toLowerCase() === 'absup')
+        : null;
+      return {
+        login: (user && user.login) || 'ABsUP',
+        name: (user && user.name) || 'ABsUP',
+        avatarUrl: (user && user.avatar_url) || 'https://github.com/ABsUP.png',
+        htmlUrl: (user && user.html_url) || 'https://github.com/ABsUP',
+        bio: (user && user.bio) || 'Core Author & Multi-Platform Contributor for Livefy IPTV.',
+        contributions: abEntry ? abEntry.contributions : null,
+      };
+    } catch (_) {
+      return {
+        login: 'ABsUP',
+        name: 'ABsUP',
+        avatarUrl: 'https://github.com/ABsUP.png',
+        htmlUrl: 'https://github.com/ABsUP',
+        bio: 'Core Author & Multi-Platform Contributor for Livefy IPTV.',
+        contributions: null,
+      };
+    }
+  }
+
+  async function probeBrowserEndpoint(ep) {
+    const start = performance.now();
+    try {
+      const res = await fetch(ep.url, {
+        method: ep.method || 'GET',
+        mode: ep.corsMode || 'no-cors',
+        cache: 'no-store',
+      });
+      const latencyMs = Math.max(1, Math.round(performance.now() - start));
+      const isOk = res.type === 'opaque' || res.ok;
+      return {
+        ...ep,
+        status: isOk ? (latencyMs > 2500 ? 'degraded' : 'up') : 'down',
+        httpCode: res.type === 'opaque' ? 'OK' : res.status,
+        latencyMs,
+      };
+    } catch (_) {
+      return {
+        ...ep,
+        status: 'down',
+        httpCode: 'ERR',
+        latencyMs: Math.max(1, Math.round(performance.now() - start)),
+      };
+    }
+  }
+
+  function mergeCombinedMetrics(fsMetrics, ghSummary, statusFeed) {
+    const feedGh = (statusFeed && statusFeed.github && statusFeed.github.perPlatformDownloads) || {};
+    const ghPlat = ghSummary && ghSummary.ok ? ghSummary.perPlatform : feedGh;
+    const perDevice = {
+      android: (Number(ghPlat.android) || 0) + (Number(fsMetrics.androidDownloads) || 0),
+      windows: (Number(ghPlat.windows) || 0) + (Number(fsMetrics.windowsDownloads) || 0),
+      macos: (Number(ghPlat.macos) || 0) + (Number(fsMetrics.macosDownloads) || 0),
+      linux: (Number(ghPlat.linux) || 0) + (Number(fsMetrics.linuxDownloads) || 0),
+      ios: (Number(ghPlat.ios) || 0) + (Number(fsMetrics.iosDownloads) || 0),
+      web: (Number(ghPlat.web) || 0) + (Number(fsMetrics.webDownloads) || 0),
+    };
+    const totalDownloads = Object.values(perDevice).reduce((a, b) => a + b, 0);
+    return {
+      totalUsers: Number(fsMetrics.totalUsers) || 0,
+      guestUsers: Number(fsMetrics.guestUsers) || 0,
+      signedInUsers: Number(fsMetrics.signedInUsers) || 0,
+      totalDownloads,
+      perDevice,
+      githubDownloads: (ghSummary && ghSummary.ok ? ghSummary.totalDownloads : Number(statusFeed?.github?.totalReleaseDownloads || 0)) || 0,
+      livePortalClicks: Number(fsMetrics.totalDownloads) || 0,
+    };
+  }
+
+  function initLegalLanguageSwitcher(defaultLang = 'en') {
+    const STORAGE_KEY = 'livefy_legal_lang';
+    let current = defaultLang;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en' || saved === 'bn') current = saved;
+    } catch (_) {}
+
+    function applyLang(lang) {
+      const safe = lang === 'bn' ? 'bn' : 'en';
+      document.body.setAttribute('data-legal-lang', safe);
+      document.documentElement.setAttribute('lang', safe);
+      document.querySelectorAll('.legal-lang-btn[data-lang]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang') === safe;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, safe);
+      } catch (_) {}
+    }
+
+    document.querySelectorAll('.legal-lang-btn[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLang(btn.getAttribute('data-lang'));
+      });
+    });
+
+    applyLang(current);
+  }
+
+  async function copyContactEmail(email = 'LivefyIPTV@ABsUP.dev') {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(email);
+      }
+      showPortalToast(`Copied ${email}`);
+    } catch (_) {
+      showPortalToast(email);
+    }
+  }
+
+  window.LivefyPortal = {
+    routeUrl,
+    mountPortalChrome,
+    showPortalToast,
+    formatNumber,
+    formatBytes,
+    registerGuestVisitOnce,
+    recordAppDownload,
+    fetchLiveMetrics,
+    subscribeLiveMetrics,
+    fetchGitHubReleasesSummary,
+    fetchStatusFeed,
+    fetchAbSupProfile,
+    probeBrowserEndpoint,
+    mergeCombinedMetrics,
+    initLegalLanguageSwitcher,
+    copyContactEmail,
+  };
+})();

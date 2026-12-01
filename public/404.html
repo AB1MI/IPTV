@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080C14">
+  <title>Livefy IPTV</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #080c14;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .box { text-align: center; padding: 24px; }
+    a { color: #00e5ff; font-weight: 700; }
+  </style>
+  <script>
+    (function () {
+      var pathname = window.location.pathname || '/';
+      var isGhProject = /^\/LivefyIPTV(\/|$)/i.test(pathname);
+      var base = isGhProject ? '/LivefyIPTV/' : '/';
+      var rel = isGhProject ? pathname.replace(/^\/LivefyIPTV\/?/i, '') : pathname.replace(/^\/+/, '');
+      var clean = rel.replace(/\/+$/, '').toLowerCase();
+
+      var routeMap = {
+        'apps': 'APPs/',
+        'apps/index.html': 'APPs/',
+        'roadmap': 'RoadMap/',
+        'roadmap/index.html': 'RoadMap/',
+        'status': 'Status/',
+        'status/index.html': 'Status/',
+        'web': 'WEB/',
+        'web/index.html': 'WEB/',
+        'privacypolicy': 'PrivacyPolicy/',
+        'privacypolicy/index.html': 'PrivacyPolicy/',
+        'termsandconditions': 'TermsAndConditions/',
+        'termsandconditions/index.html': 'TermsAndConditions/',
+        'dmca': 'DMCA/',
+        'dmca/index.html': 'DMCA/',
+        'auth': 'auth.html',
+        'auth.html': 'auth.html',
+        'livefyiptvindex.html': 'WEB/',
+      };
+
+      var targetRel = routeMap[clean] !== undefined ? routeMap[clean] : '';
+      var dest = base + targetRel + window.location.search + window.location.hash;
+      if (dest !== pathname + window.location.search + window.location.hash) {
+        window.location.replace(dest);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="box">
+    <h1>Livefy IPTV</h1>
+    <p>Redirecting to portal&hellip; <a href="./">Open Home</a> &bull; <a href="./WEB/">Open WEB Player</a></p>
+  </div>
+</body>
+</html>

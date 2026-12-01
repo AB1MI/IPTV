@@ -1,0 +1,273 @@
+'use strict';
+
+const CACHE_VERSION = 'v1.1.08-legal-pages';
+const CORE_CACHE = `livefy-core-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `livefy-runtime-${CACHE_VERSION}`;
+const META_CACHE = 'livefy-meta-v1';
+
+const SCOPE_URL = (self.registration && self.registration.scope)
+  ? self.registration.scope
+  : new URL('./', self.location.href).href;
+
+const toScopedUrl = (relPath) => new URL(relPath, SCOPE_URL).href;
+const LAST_CHANNEL_META_URL = toScopedUrl('__livefy_meta__/last-channel.json');
+
+const CORE_ASSETS = [
+  toScopedUrl('./'),
+  toScopedUrl('index.html'),
+  toScopedUrl('portal.css'),
+  toScopedUrl('portal.js'),
+  toScopedUrl('APPs/'),
+  toScopedUrl('RoadMap/'),
+  toScopedUrl('Status/'),
+  toScopedUrl('WEB/'),
+  toScopedUrl('PrivacyPolicy/'),
+  toScopedUrl('TermsAndConditions/'),
+  toScopedUrl('DMCA/'),
+  toScopedUrl('LivefyIPTVindex.html'),
+  toScopedUrl('styles.css'),
+  toScopedUrl('app.js'),
+  toScopedUrl('manifest.json'),
+  toScopedUrl('404.html'),
+  toScopedUrl('assets/icon-192.png'),
+  toScopedUrl('assets/icon-512.png'),
+];
+
+const STREAM_MEDIA_EXT_RE = /\.(ts|m4s|mp4|mkv|webm|flv|aac|mp3)(\?|$)/i;
+const MANIFEST_OR_PLAYLIST_RE = /\.(m3u8?|txt)(\?|$)/i;
+
+function isMetadataRequest(url) {
+  return url.href === LAST_CHANNEL_META_URL;
+}
+
+function isCacheableStaticOrCdn(url) {
+  if (url.origin === self.location.origin) {
+    return !isMetadataRequest(url);
+  }
+  const host = url.hostname.toLowerCase();
+  return (
+    host === 'cdn.jsdelivr.net' ||
+    host === 'cdnjs.cloudflare.com' ||
+    host === 'fonts.googleapis.com' ||
+    host === 'fonts.gstatic.com' ||
+    host === 'image.tmdb.org' ||
+    host === 'cdn-icons-png.flaticon.com'
+  );
+}
+
+function isPlaylistOrManifest(url) {
+  if (MANIFEST_OR_PLAYLIST_RE.test(url.pathname + url.search)) {
+    return true;
+  }
+  const host = url.hostname.toLowerCase();
+  return host === 'gist.githubusercontent.com' || host === 'raw.githubusercontent.com';
+}
+
+function shouldBypassCache(request, url) {
+  if (request.method !== 'GET') return true;
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return true;
+  if (url.pathname.startsWith('/__/')) return true;
+  if (url.pathname.endsWith('/data/status.json') || url.pathname === '/data/status.json') return true;
+  if (url.pathname === '/auth' || url.pathname.startsWith('/auth/') || url.pathname === '/auth.html') return true;
+  if (request.headers.has('range')) return true;
+  if (STREAM_MEDIA_EXT_RE.test(url.pathname + url.search)) return true;
+
+  const host = url.hostname.toLowerCase();
+  if (
+    host.includes('firestore.googleapis.com') ||
+    host.includes('identitytoolkit.googleapis.com') ||
+    host.includes('securetoken.googleapis.com') ||
+    host === 'api.github.com'
+  ) {
+    return true;
+  }
+  return false;
+}
+
+async function storeLastChannelMetadata(payload) {
+  if (!payload || typeof payload !== 'object' || !payload.url) return false;
+  const cache = await caches.open(META_CACHE);
+  const body = JSON.stringify({
+    ...payload,
+    cachedAt: Date.now(),
+  });
+  const response = new Response(body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  });
+  await cache.put(new Request(LAST_CHANNEL_META_URL), response);
+  return true;
+}
+
+async function readLastChannelMetadata() {
+  const cache = await caches.open(META_CACHE);
+  const match = await cache.match(LAST_CHANNEL_META_URL);
+  if (!match) return null;
+  try {
+    return await match.json();
+  } catch (_) {
+    return null;
+  }
+}
+
+async function staleWhileRevalidate(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response && (response.ok || response.type === 'opaque')) {
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    return cached;
+  }
+  const fresh = await networkPromise;
+  if (fresh) return fresh;
+  return new Response('', { status: 504, statusText: 'Offline' });
+}
+
+async function networkFirstWithCache(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  try {
+    const response = await fetch(request);
+    if (response && (response.ok || response.type === 'opaque')) {
+      cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  } catch (_) {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    throw new Error('Network and cache unavailable');
+  }
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CORE_CACHE)
+      .then((cache) =>
+        Promise.allSettled(
+          CORE_ASSETS.map((assetUrl) =>
+            fetch(assetUrl, { cache: 'reload' }).then((res) => {
+              if (res && res.ok) {
+                return cache.put(assetUrl, res);
+              }
+              return null;
+            })
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  const keepCaches = new Set([CORE_CACHE, RUNTIME_CACHE, META_CACHE]);
+  event.waitUntil(
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => !keepCaches.has(key))
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+
+  if (data.type === 'CACHE_LAST_CHANNEL_META') {
+    event.waitUntil(
+      storeLastChannelMetadata(data.payload)
+        .then((ok) => {
+          if (event.ports && event.ports[0]) {
+            event.ports[0].postMessage({ ok });
+          }
+        })
+        .catch(() => {
+          if (event.ports && event.ports[0]) {
+            event.ports[0].postMessage({ ok: false });
+          }
+        })
+    );
+    return;
+  }
+
+  if (data.type === 'GET_LAST_CHANNEL_META') {
+    event.waitUntil(
+      readLastChannelMetadata()
+        .then((payload) => {
+          if (event.ports && event.ports[0]) {
+            event.ports[0].postMessage({ ok: true, payload });
+          }
+        })
+        .catch(() => {
+          if (event.ports && event.ports[0]) {
+            event.ports[0].postMessage({ ok: false, payload: null });
+          }
+        })
+    );
+  }
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+
+  if (isMetadataRequest(url) && request.method === 'GET') {
+    event.respondWith(
+      readLastChannelMetadata().then((payload) =>
+        new Response(JSON.stringify(payload || null), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        })
+      )
+    );
+    return;
+  }
+
+  if (shouldBypassCache(request, url)) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      networkFirstWithCache(request, CORE_CACHE).catch(async () => {
+        const core = await caches.open(CORE_CACHE);
+        return (
+          (await core.match(toScopedUrl('index.html'))) ||
+          (await core.match(toScopedUrl('./'))) ||
+          new Response('Offline', { status: 503, statusText: 'Offline' })
+        );
+      })
+    );
+    return;
+  }
+
+  if (isPlaylistOrManifest(url)) {
+    event.respondWith(
+      networkFirstWithCache(request, RUNTIME_CACHE).catch(() =>
+        new Response('', { status: 504, statusText: 'Offline' })
+      )
+    );
+    return;
+  }
+
+  if (isCacheableStaticOrCdn(url)) {
+    const cacheTarget = url.origin === self.location.origin ? CORE_CACHE : RUNTIME_CACHE;
+    event.respondWith(staleWhileRevalidate(request, cacheTarget));
+  }
+});

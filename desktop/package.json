@@ -1,0 +1,96 @@
+{
+  "name": "livefy-iptv-desktop",
+  "productName": "Livefy IPTV",
+  "version": "1.1.1",
+  "description": "Ad-free international Live TV, Sports, News & Movies desktop application for Windows, macOS, and Linux.",
+  "homepage": "https://github.com/GIRLsAB/LivefyIPTV",
+  "author": {
+    "name": "Livefy IPTV",
+    "email": "LivefyIPTV@ABsUP.dev"
+  },
+  "main": "main.js",
+  "scripts": {
+    "prepare-web": "node scripts/copy-web.js",
+    "start": "npm run prepare-web && electron .",
+    "pack": "npm run prepare-web && electron-builder --dir",
+    "build:win": "npm run prepare-web && electron-builder --win",
+    "build:mac": "npm run prepare-web && electron-builder --mac",
+    "build:linux": "npm run prepare-web && electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.aistudio.livefyiptv.desktop",
+    "productName": "Livefy IPTV",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "www/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "LivefyIPTV-${version}-windows-${arch}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "LivefyIPTV-${version}-windows-${arch}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        },
+        {
+          "target": "zip",
+          "arch": ["universal"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.entertainment",
+      "identity": null,
+      "artifactName": "LivefyIPTV-${version}-macos-universal.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "AudioVideo;Video;Player;",
+      "maintainer": "Livefy IPTV <LivefyIPTV@ABsUP.dev>",
+      "synopsis": "Ad-Free Live TV, Sports, News & Movies",
+      "artifactName": "LivefyIPTV-${version}-linux-${arch}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

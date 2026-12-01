@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "FavoriteChannel": {
+      "title": "FavoriteChannel",
+      "description": "A user's synced favorite live TV channel or VOD movie persisted across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "channelName": {
+          "type": "string",
+          "description": "Display title of the channel or movie."
+        },
+        "streamUrl": {
+          "type": "string",
+          "description": "Direct HTTP/HTTPS stream URL."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Optional channel logo or movie poster URL."
+        },
+        "group": {
+          "type": "string",
+          "description": "Category group label (e.g., Sports, News, Movies)."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["live", "movie"],
+          "description": "Whether the favorite is a live broadcast or VOD movie."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when favorited (clients write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "channelName",
+        "streamUrl",
+        "group",
+        "mediaType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserRegistration": {
+      "title": "UserRegistration",
+      "description": "Per-user telemetry marker preventing duplicate signed-in user counting across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the signed-in user."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["web", "android", "windows", "macos", "linux", "ios"],
+          "description": "Last active platform for the signed-in session."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when first registered."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest active session."
+        }
+      },
+      "required": [
+        "userId",
+        "createdAt",
+        "lastSeenAt"
+      ]
+    },
+    "PublicMetrics": {
+      "title": "PublicMetrics",
+      "description": "Aggregate public usage and per-platform download counters displayed on /APPs and /Status.",
+      "type": "object",
+      "properties": {
+        "totalUsers": { "type": "integer" },
+        "guestUsers": { "type": "integer" },
+        "signedInUsers": { "type": "integer" },
+        "totalDownloads": { "type": "integer" },
+        "androidDownloads": { "type": "integer" },
+        "windowsDownloads": { "type": "integer" },
+        "macosDownloads": { "type": "integer" },
+        "linuxDownloads": { "type": "integer" },
+        "iosDownloads": { "type": "integer" },
+        "webDownloads": { "type": "integer" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last increment."
+        }
+      },
+      "required": [
+        "totalUsers",
+        "guestUsers",
+        "signedInUsers",
+        "totalDownloads",
+        "androidDownloads",
+        "windowsDownloads",
+        "macosDownloads",
+        "linuxDownloads",
+        "iosDownloads",
+        "webDownloads",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserRegistration"
+      },
+      "description": "Per-user registration document for deduplicated audience telemetry."
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": {
+        "$ref": "#/entities/FavoriteChannel"
+      },
+      "description": "Per-user synced Favorites channels subcollection."
+    },
+    "/public_metrics/{metricId}": {
+      "schema": {
+        "$ref": "#/entities/PublicMetrics"
+      },
+      "description": "Singleton 'live' telemetry document tracking total users, guest sessions, and per-device app downloads."
+    }
+  }
+}

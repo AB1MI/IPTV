@@ -1,0 +1,126 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-android-livefyip-9ed7463e-d4ae-44f6-8059-01ca3f252c79",
+      "rules": "firestore.rules"
+    }
+  ],
+  "hosting": {
+    "site": "livefyiptv",
+    "public": "public",
+    "cleanUrls": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "assets/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/auth",
+        "destination": "/auth.html"
+      },
+      {
+        "source": "/auth/**",
+        "destination": "/auth.html"
+      },
+      {
+        "source": "/APPs",
+        "destination": "/APPs/index.html"
+      },
+      {
+        "source": "/APPs/**",
+        "destination": "/APPs/index.html"
+      },
+      {
+        "source": "/apps",
+        "destination": "/APPs/index.html"
+      },
+      {
+        "source": "/RoadMap",
+        "destination": "/RoadMap/index.html"
+      },
+      {
+        "source": "/RoadMap/**",
+        "destination": "/RoadMap/index.html"
+      },
+      {
+        "source": "/roadmap",
+        "destination": "/RoadMap/index.html"
+      },
+      {
+        "source": "/Status",
+        "destination": "/Status/index.html"
+      },
+      {
+        "source": "/Status/**",
+        "destination": "/Status/index.html"
+      },
+      {
+        "source": "/status",
+        "destination": "/Status/index.html"
+      },
+      {
+        "source": "/WEB",
+        "destination": "/WEB/index.html"
+      },
+      {
+        "source": "/WEB/**",
+        "destination": "/WEB/index.html"
+      },
+      {
+        "source": "/web",
+        "destination": "/WEB/index.html"
+      },
+      {
+        "source": "/PrivacyPolicy",
+        "destination": "/PrivacyPolicy/index.html"
+      },
+      {
+        "source": "/PrivacyPolicy/**",
+        "destination": "/PrivacyPolicy/index.html"
+      },
+      {
+        "source": "/privacypolicy",
+        "destination": "/PrivacyPolicy/index.html"
+      },
+      {
+        "source": "/TermsAndConditions",
+        "destination": "/TermsAndConditions/index.html"
+      },
+      {
+        "source": "/TermsAndConditions/**",
+        "destination": "/TermsAndConditions/index.html"
+      },
+      {
+        "source": "/termsandconditions",
+        "destination": "/TermsAndConditions/index.html"
+      },
+      {
+        "source": "/DMCA",
+        "destination": "/DMCA/index.html"
+      },
+      {
+        "source": "/DMCA/**",
+        "destination": "/DMCA/index.html"
+      },
+      {
+        "source": "/dmca",
+        "destination": "/DMCA/index.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

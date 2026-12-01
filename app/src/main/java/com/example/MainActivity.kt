@@ -1,0 +1,782 @@
+package com.example
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircleOutline
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.credentials.CredentialManager
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.ai.LivefyAiRepository
+import com.example.auth.attemptAutoSignIn
+import com.example.auth.authStateFlow
+import com.example.auth.onGoogleSignInClicked
+import com.example.auth.signOut
+import com.example.data.FavoritesSyncRepository
+import com.example.data.M3uRepository
+import com.example.data.PreferencesRepository
+import com.example.model.AppExperienceMode
+import com.example.player.LivefyPlayerManager
+import com.example.ui.LivefyViewModel
+import com.example.ui.components.AddAndSettingsDialog
+import com.example.ui.components.AppUpdateBanner
+import com.example.ui.components.ChannelBrowserPanel
+import com.example.ui.components.NativePlayerStage
+import com.example.ui.components.SleepTimerDialog
+import com.example.ui.components.VideoAnalyzerSheet
+import com.example.ui.components.WebSuiteView
+import com.example.ui.theme.BroadcastCrimson
+import com.example.ui.theme.CardBorder
+import com.example.ui.theme.CardSlate
+import com.example.ui.theme.ElectricCyan
+import com.example.ui.theme.ElevatedSlate
+import com.example.ui.theme.LiveEmerald
+import com.example.ui.theme.ObsidianBg
+import com.example.ui.theme.TextMuted
+import com.example.ui.theme.LivefyIptvTheme
+import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.flow.flowOf
+
+class MainActivity : ComponentActivity() {
+
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Initialize Firebase App Check synchronously before any Firebase AI calls or ViewModels
+        configureAppCheck(this, intent)
+        enableEdgeToEdge()
+
+        setContent {
+            val windowSizeClass = calculateWindowSizeClass(this)
+            val isWideLayout = windowSizeClass.widthSizeClass != WindowWidthSizeClass.Compact
+
+            LivefyIptvTheme {
+                val context = LocalContext.current
+                val scope = rememberCoroutineScope()
+                val credentialManager = remember(context) { CredentialManager.create(context) }
+                val isFirebaseReady = remember(context) { FirebaseApp.getApps(context).isNotEmpty() }
+                val currentUser by remember(isFirebaseReady) {
+                    if (isFirebaseReady) Firebase.auth.authStateFlow() else flowOf<FirebaseUser?>(null)
+                }.collectAsStateWithLifecycle(
+                    initialValue = if (isFirebaseReady) Firebase.auth.currentUser else null
+                )
+
+                var isSigningIn by remember { mutableStateOf(false) }
+                var authErrorMessage by remember { mutableStateOf<String?>(null) }
+
+                LaunchedEffect(isFirebaseReady) {
+                    if (isFirebaseReady && Firebase.auth.currentUser == null) {
+                        attemptAutoSignIn(
+                            context = context,
+                            credentialManager = credentialManager,
+                            onAuthSuccess = {},
+                            onUnauthenticated = {},
+                            scope = scope
+                        )
+                    }
+                }
+
+                val signedInUser = currentUser
+                val userKey = signedInUser?.uid ?: "guest"
+
+                val triggerSignIn = {
+                    if (!isSigningIn) {
+                        authErrorMessage = null
+                        isSigningIn = true
+                        onGoogleSignInClicked(
+                            context = context,
+                            credentialManager = credentialManager,
+                            onAuthSuccess = {
+                                isSigningIn = false
+                            },
+                            onAuthError = { msg ->
+                                isSigningIn = false
+                                authErrorMessage = msg
+                            },
+                            scope = scope,
+                            onAuthCancelled = {
+                                isSigningIn = false
+                            }
+                        )
+                    }
+                }
+
+                key(userKey) {
+                    val viewModel: LivefyViewModel = viewModel(
+                        key = userKey,
+                        factory = viewModelFactory {
+                            initializer {
+                                val app = checkNotNull(this[APPLICATION_KEY])
+                                val hasFirebase = FirebaseApp.getApps(app).isNotEmpty()
+                                val db = if (hasFirebase) {
+                                    FirebaseFirestore.getInstance(
+                                        app.getString(R.string.firestore_database_id)
+                                    )
+                                } else {
+                                    null
+                                }
+                                val auth = if (hasFirebase) Firebase.auth else null
+                                LivefyViewModel(
+                                    currentUserId = signedInUser?.uid,
+                                    m3uRepo = M3uRepository(),
+                                    prefsRepo = PreferencesRepository(app),
+                                    favoritesSyncRepo = FavoritesSyncRepository(db, auth),
+                                    aiRepo = LivefyAiRepository(),
+                                    playerManager = LivefyPlayerManager(app)
+                                )
+                            }
+                        }
+                    )
+                    LivefyMainScreen(
+                        viewModel = viewModel,
+                        isSignedIn = signedInUser != null,
+                        isSigningIn = isSigningIn,
+                        authErrorMessage = authErrorMessage,
+                        userEmail = signedInUser?.email,
+                        onSignIn = triggerSignIn,
+                        onWebSignInRequested = { deliverResult ->
+                            if (isSigningIn) {
+                                deliverResult(null, null)
+                            } else {
+                                authErrorMessage = null
+                                isSigningIn = true
+                                onGoogleSignInClicked(
+                                    context = context,
+                                    credentialManager = credentialManager,
+                                    onAuthSuccess = {
+                                        isSigningIn = false
+                                    },
+                                    onAuthError = { msg ->
+                                        isSigningIn = false
+                                        authErrorMessage = msg
+                                        deliverResult(null, msg)
+                                    },
+                                    scope = scope,
+                                    onAuthCancelled = {
+                                        isSigningIn = false
+                                        deliverResult(null, null)
+                                    },
+                                    onIdTokenReceived = { token ->
+                                        deliverResult(token, null)
+                                    }
+                                )
+                            }
+                        },
+                        onSignOut = {
+                            authErrorMessage = null
+                            signOut(credentialManager, scope)
+                        },
+                        isWideLayout = isWideLayout
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LivefyMainScreen(
+    viewModel: LivefyViewModel,
+    isSignedIn: Boolean,
+    isSigningIn: Boolean,
+    authErrorMessage: String?,
+    userEmail: String?,
+    onSignIn: () -> Unit,
+    onWebSignInRequested: (onResult: (idToken: String?, error: String?) -> Unit) -> Unit,
+    onSignOut: () -> Unit,
+    isWideLayout: Boolean
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val playerState by viewModel.playerState.collectAsStateWithLifecycle()
+    val aiSearchState by viewModel.aiSearchState.collectAsStateWithLifecycle()
+    val videoAnalysisState by viewModel.videoAnalysisState.collectAsStateWithLifecycle()
+    val capturedFrame by viewModel.capturedFramePreview.collectAsStateWithLifecycle()
+
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    val openUpdateDownload: (com.example.data.AppUpdateInfo) -> Unit = { update ->
+        val launched = runCatching {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(update.downloadUrl)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        }.isSuccess
+        if (!launched) {
+            runCatching {
+                context.startActivity(
+                    Intent(Intent.ACTION_VIEW, Uri.parse(update.releasePageUrl)).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                )
+            }
+        }
+    }
+
+    LaunchedEffect(uiState.toastMessage) {
+        val msg = uiState.toastMessage
+        if (!msg.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(msg)
+            viewModel.consumeToast()
+        }
+    }
+
+    LaunchedEffect(authErrorMessage) {
+        if (!authErrorMessage.isNullOrBlank()) {
+            snackbarHostState.showSnackbar(authErrorMessage)
+        }
+    }
+
+    val filteredChannels = remember(
+        uiState.liveChannels,
+        uiState.mainChannels,
+        uiState.movieChannels,
+        uiState.customPlaylistChannels,
+        uiState.selectedCategory,
+        uiState.activeCustomPlaylistId,
+        uiState.searchQuery,
+        uiState.sortMode,
+        uiState.favorites
+    ) {
+        viewModel.filteredChannelsFor(uiState)
+    }
+
+    val recentChannels = remember(
+        uiState.recentNames,
+        uiState.liveChannels,
+        uiState.mainChannels,
+        uiState.movieChannels
+    ) {
+        viewModel.recentChannels(uiState)
+    }
+
+    BackHandler(enabled = uiState.isFullscreen) {
+        viewModel.setFullscreen(false)
+    }
+    BackHandler(enabled = uiState.experienceMode == AppExperienceMode.WEB_SUITE && !uiState.isFullscreen) {
+        viewModel.setExperienceMode(AppExperienceMode.NATIVE_PLAYER)
+    }
+
+    Scaffold(
+        containerColor = ObsidianBg,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        topBar = {
+            if (!uiState.isFullscreen) {
+                Column {
+                    LivefyTopBar(
+                        experienceMode = uiState.experienceMode,
+                        sleepRemainingSec = uiState.sleepRemainingSec,
+                        onModeChange = viewModel::setExperienceMode,
+                        onOpenTimer = { viewModel.setSleepTimerOpen(true) },
+                        onOpenAddSettings = { viewModel.setAddSettingsOpen(true) }
+                    )
+                    val pendingUpdate = uiState.availableUpdate
+                    if (pendingUpdate != null && !uiState.isUpdateBannerDismissed) {
+                        AppUpdateBanner(
+                            update = pendingUpdate,
+                            onUpdateNow = { openUpdateDownload(pendingUpdate) },
+                            onDismiss = viewModel::dismissUpdateBanner
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(ObsidianBg)
+        ) {
+            if (uiState.experienceMode == AppExperienceMode.WEB_SUITE) {
+                WebSuiteView(
+                    onAiSearchRequested = { query ->
+                        viewModel.setExperienceMode(AppExperienceMode.NATIVE_PLAYER)
+                        viewModel.runAiChannelSearch(query)
+                    },
+                    onAnalyzeChannelRequested = { name, group ->
+                        viewModel.analyzeCurrentVideo(
+                            overrideChannelName = name,
+                            overrideChannelGroup = group
+                        )
+                    },
+                    onGoogleSignInRequested = onWebSignInRequested,
+                    onSwitchToCinema = {
+                        viewModel.setExperienceMode(AppExperienceMode.NATIVE_PLAYER)
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else if (isWideLayout) {
+                Row(modifier = Modifier.fillMaxSize()) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1.35f)
+                            .fillMaxHeight()
+                            .background(ObsidianBg)
+                    ) {
+                        NativePlayerStage(
+                            playerManager = viewModel.playerManager,
+                            playerState = playerState,
+                            currentChannel = uiState.currentChannel,
+                            settings = uiState.settings,
+                            aspectFitMode = uiState.aspectFitMode,
+                            sleepRemainingSec = uiState.sleepRemainingSec,
+                            autoSkipCountdown = uiState.autoSkipCountdown,
+                            isPinLocked = uiState.isPinLocked,
+                            pinError = uiState.pinError,
+                            isFullscreen = false,
+                            onUnlockPin = viewModel::verifyPin,
+                            onPrevChannel = viewModel::previousChannel,
+                            onNextChannel = viewModel::nextChannel,
+                            onRetry = viewModel::retryCurrentStream,
+                            onCycleAspectFit = viewModel::cycleAspectFitMode,
+                            onOpenSleepTimer = { viewModel.setSleepTimerOpen(true) },
+                            onAnalyzeVideo = { viewModel.analyzeCurrentVideo() },
+                            onToggleFullscreen = { viewModel.setFullscreen(true) }
+                        )
+                        BroadcastTickerStrip(
+                            currentChannel = uiState.currentChannel,
+                            channelCount = filteredChannels.size
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .fillMaxHeight()
+                            .background(CardBorder)
+                    )
+
+                    ChannelBrowserPanel(
+                        channels = filteredChannels,
+                        currentChannel = uiState.currentChannel,
+                        selectedCategory = uiState.selectedCategory,
+                        activeCustomPlaylistId = uiState.activeCustomPlaylistId,
+                        customPlaylists = uiState.customPlaylists,
+                        recentChannels = recentChannels,
+                        favorites = uiState.favorites,
+                        favoritesSyncStatus = uiState.favoritesSyncStatus,
+                        playbackPositions = uiState.playbackPositions,
+                        searchQuery = uiState.searchQuery,
+                        sortMode = uiState.sortMode,
+                        isLoadingCatalog = uiState.isLoadingCatalog,
+                        isLoadingMovies = uiState.isLoadingMovies,
+                        aiSearchState = aiSearchState,
+                        onSearchQueryChange = viewModel::updateSearchQuery,
+                        onRunAiSearch = { viewModel.runAiChannelSearch() },
+                        onDismissAiSearch = viewModel::clearAiSearch,
+                        onSelectCategory = viewModel::selectCategory,
+                        onSelectCustomPlaylist = viewModel::selectCustomPlaylist,
+                        onDeleteCustomPlaylist = viewModel::deleteCustomPlaylist,
+                        onSelectChannel = { viewModel.selectChannel(it) },
+                        onToggleFavorite = viewModel::toggleFavorite,
+                        isSigningIn = isSigningIn,
+                        onSignInClick = onSignIn,
+                        onCycleSort = viewModel::cycleSortMode,
+                        onRefresh = { viewModel.loadAllPlaylists(forceRefresh = true) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+            } else {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    NativePlayerStage(
+                        playerManager = viewModel.playerManager,
+                        playerState = playerState,
+                        currentChannel = uiState.currentChannel,
+                        settings = uiState.settings,
+                        aspectFitMode = uiState.aspectFitMode,
+                        sleepRemainingSec = uiState.sleepRemainingSec,
+                        autoSkipCountdown = uiState.autoSkipCountdown,
+                        isPinLocked = uiState.isPinLocked,
+                        pinError = uiState.pinError,
+                        isFullscreen = false,
+                        onUnlockPin = viewModel::verifyPin,
+                        onPrevChannel = viewModel::previousChannel,
+                        onNextChannel = viewModel::nextChannel,
+                        onRetry = viewModel::retryCurrentStream,
+                        onCycleAspectFit = viewModel::cycleAspectFitMode,
+                        onOpenSleepTimer = { viewModel.setSleepTimerOpen(true) },
+                        onAnalyzeVideo = { viewModel.analyzeCurrentVideo() },
+                        onToggleFullscreen = { viewModel.setFullscreen(true) }
+                    )
+                    BroadcastTickerStrip(
+                        currentChannel = uiState.currentChannel,
+                        channelCount = filteredChannels.size
+                    )
+                    ChannelBrowserPanel(
+                        channels = filteredChannels,
+                        currentChannel = uiState.currentChannel,
+                        selectedCategory = uiState.selectedCategory,
+                        activeCustomPlaylistId = uiState.activeCustomPlaylistId,
+                        customPlaylists = uiState.customPlaylists,
+                        recentChannels = recentChannels,
+                        favorites = uiState.favorites,
+                        favoritesSyncStatus = uiState.favoritesSyncStatus,
+                        playbackPositions = uiState.playbackPositions,
+                        searchQuery = uiState.searchQuery,
+                        sortMode = uiState.sortMode,
+                        isLoadingCatalog = uiState.isLoadingCatalog,
+                        isLoadingMovies = uiState.isLoadingMovies,
+                        aiSearchState = aiSearchState,
+                        onSearchQueryChange = viewModel::updateSearchQuery,
+                        onRunAiSearch = { viewModel.runAiChannelSearch() },
+                        onDismissAiSearch = viewModel::clearAiSearch,
+                        onSelectCategory = viewModel::selectCategory,
+                        onSelectCustomPlaylist = viewModel::selectCustomPlaylist,
+                        onDeleteCustomPlaylist = viewModel::deleteCustomPlaylist,
+                        onSelectChannel = { viewModel.selectChannel(it) },
+                        onToggleFavorite = viewModel::toggleFavorite,
+                        isSigningIn = isSigningIn,
+                        onSignInClick = onSignIn,
+                        onCycleSort = viewModel::cycleSortMode,
+                        onRefresh = { viewModel.loadAllPlaylists(forceRefresh = true) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+    }
+
+    if (uiState.isFullscreen) {
+        Dialog(
+            onDismissRequest = { viewModel.setFullscreen(false) },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+            ) {
+                NativePlayerStage(
+                    playerManager = viewModel.playerManager,
+                    playerState = playerState,
+                    currentChannel = uiState.currentChannel,
+                    settings = uiState.settings,
+                    aspectFitMode = uiState.aspectFitMode,
+                    sleepRemainingSec = uiState.sleepRemainingSec,
+                    autoSkipCountdown = uiState.autoSkipCountdown,
+                    isPinLocked = uiState.isPinLocked,
+                    pinError = uiState.pinError,
+                    isFullscreen = true,
+                    onUnlockPin = viewModel::verifyPin,
+                    onPrevChannel = viewModel::previousChannel,
+                    onNextChannel = viewModel::nextChannel,
+                    onRetry = viewModel::retryCurrentStream,
+                    onCycleAspectFit = viewModel::cycleAspectFitMode,
+                    onOpenSleepTimer = { viewModel.setSleepTimerOpen(true) },
+                    onAnalyzeVideo = { viewModel.analyzeCurrentVideo() },
+                    onToggleFullscreen = { viewModel.setFullscreen(false) }
+                )
+            }
+        }
+    }
+
+    if (uiState.isVideoAnalyzerOpen) {
+        VideoAnalyzerSheet(
+            currentChannel = uiState.currentChannel,
+            capturedFrame = capturedFrame,
+            analysisState = videoAnalysisState,
+            onAskQuestion = { q -> viewModel.analyzeCurrentVideo(userQuestion = q) },
+            onDismiss = viewModel::dismissVideoAnalyzer
+        )
+    }
+
+    if (uiState.isAddSettingsOpen) {
+        AddAndSettingsDialog(
+            settings = uiState.settings,
+            isSignedIn = isSignedIn,
+            isSigningIn = isSigningIn,
+            authErrorMessage = authErrorMessage,
+            userEmail = userEmail,
+            isCheckingUpdate = uiState.isCheckingUpdate,
+            availableUpdate = uiState.availableUpdate,
+            onCheckUpdates = { viewModel.checkForAppUpdate(manual = true) },
+            onUpdateNow = openUpdateDownload,
+            onAddPlaylist = viewModel::addCustomPlaylist,
+            onPlayUrl = viewModel::playSingleStreamUrl,
+            onUpdateSettings = viewModel::updateSetting,
+            onSetPin = viewModel::setParentalPin,
+            onDisablePin = viewModel::disableParentalLock,
+            onClearHistory = viewModel::clearHistory,
+            onSignIn = onSignIn,
+            onSignOut = onSignOut,
+            onDismiss = { viewModel.setAddSettingsOpen(false) }
+        )
+    }
+
+    if (uiState.isSleepTimerOpen) {
+        SleepTimerDialog(
+            remainingSec = uiState.sleepRemainingSec,
+            onSelectMinutes = viewModel::startSleepTimer,
+            onDismiss = { viewModel.setSleepTimerOpen(false) }
+        )
+    }
+}
+
+@Composable
+private fun LivefyTopBar(
+    experienceMode: AppExperienceMode,
+    sleepRemainingSec: Int,
+    onModeChange: (AppExperienceMode) -> Unit,
+    onOpenTimer: () -> Unit,
+    onOpenAddSettings: () -> Unit
+) {
+    Surface(
+        color = ElevatedSlate,
+        border = BorderStroke(1.dp, CardBorder)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.livefy_launcher_fg_1795972024637),
+                    contentDescription = "Livefy IPTV logo",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(30.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            text = "LIVEFY",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "IPTV",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = BroadcastCrimson,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                    Text(
+                        text = "AD-FREE • BUFFERLESS",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = LiveEmerald,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Surface(
+                    color = CardSlate,
+                    shape = RoundedCornerShape(10.dp),
+                    border = BorderStroke(1.dp, CardBorder)
+                ) {
+                    Row(modifier = Modifier.padding(3.dp)) {
+                        ModePill(
+                            label = "Cinema",
+                            icon = Icons.Default.Tv,
+                            selected = experienceMode == AppExperienceMode.NATIVE_PLAYER,
+                            onClick = { onModeChange(AppExperienceMode.NATIVE_PLAYER) },
+                            testTag = "mode_cinema_button"
+                        )
+                        ModePill(
+                            label = "Web",
+                            icon = Icons.Default.Public,
+                            selected = experienceMode == AppExperienceMode.WEB_SUITE,
+                            onClick = { onModeChange(AppExperienceMode.WEB_SUITE) },
+                            testTag = "mode_web_button"
+                        )
+                    }
+                }
+
+                IconButton(
+                    onClick = onOpenTimer,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("top_timer_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Bedtime,
+                        contentDescription = "Sleep timer",
+                        tint = if (sleepRemainingSec > 0) ElectricCyan else TextMuted
+                    )
+                }
+
+                IconButton(
+                    onClick = onOpenAddSettings,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("top_settings_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AddCircleOutline,
+                        contentDescription = "Playlists and settings",
+                        tint = Color.White
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModePill(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    selected: Boolean,
+    onClick: () -> Unit,
+    testTag: String
+) {
+    Surface(
+        color = if (selected) BroadcastCrimson else Color.Transparent,
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+            .testTag(testTag)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = if (selected) Color.White else TextMuted,
+                modifier = Modifier.size(15.dp)
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (selected) Color.White else TextMuted
+            )
+        }
+    }
+}
+
+@Composable
+private fun BroadcastTickerStrip(
+    currentChannel: com.example.model.Channel?,
+    channelCount: Int
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF0A0E17))
+            .border(1.dp, CardBorder)
+            .padding(horizontal = 12.dp, vertical = 7.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.weight(1f)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(BroadcastCrimson)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = currentChannel?.let { "NOW PLAYING: ${it.name} (${it.group})" }
+                    ?: "LIVEFY IPTV • Ad-Free Global Live Sports, News & Movies",
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = "$channelCount channels",
+            style = MaterialTheme.typography.labelSmall,
+            color = ElectricCyan
+        )
+    }
+}

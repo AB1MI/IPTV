@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="livefy-depth" content="1">
+  <meta name="theme-color" content="#080C14">
+  <title>APPs Download Hub — Livefy IPTV</title>
+  <link rel="canonical" href="https://livefyiptv.web.app/APPs">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icon-512.png">
+  <link rel="apple-touch-icon" href="../assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../portal.css">
+</head>
+<body>
+
+<header id="portalHeader"></header>
+
+<main class="portal-main">
+  <section class="hero-card" style="grid-template-columns:1.4fr 0.8fr;">
+    <div>
+      <div class="eyebrow"><span class="pulse-dot"></span> Multi-Device Installer Directory</div>
+      <h1 class="hero-title">Download <span class="accent">Livefy IPTV</span> for Every Device</h1>
+      <p class="hero-desc">
+        Install the native app on Android, Android TV, Windows, macOS, Linux, or iOS — or launch the instant WEB Player. Download counts combine official GitHub Releases statistics and live Firestore portal telemetry.
+      </p>
+      <div class="cta-row">
+        <a href="../WEB/" class="btn btn-primary"><i class="fas fa-play-circle"></i> Launch WEB Player</a>
+        <a id="appsLatestReleaseLink" href="https://github.com/GIRLsAB/LivefyIPTV/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+          <i class="fab fa-github"></i> View GitHub Releases
+        </a>
+        <a href="../Status/" class="btn btn-ghost"><i class="fas fa-chart-bar"></i> Live Analytics</a>
+      </div>
+    </div>
+
+    <div class="panel-card" style="background:rgba(8,12,20,0.85);">
+      <div class="kpi-label">Total Combined Downloads <i class="fas fa-cloud-download-alt" style="color:var(--cyan)"></i></div>
+      <div class="kpi-value" id="appsTotalDownloads" style="font-size:38px;">--</div>
+      <div class="kpi-sub">Across Android, Windows, macOS, Linux, iOS &amp; Web</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
+        <div class="endpoint-row" style="padding:10px 12px;">
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);">GitHub API</div>
+            <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;" id="appsGhDownloads">--</div>
+          </div>
+        </div>
+        <div class="endpoint-row" style="padding:10px 12px;">
+          <div>
+            <div style="font-size:11px;color:var(--text-muted);">Live Portal</div>
+            <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:16px;" id="appsPortalClicks">--</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);">Latest version: <strong id="appsLatestTag" style="color:var(--live);">v1.1.02</strong></div>
+    </div>
+  </section>
+
+  <!-- Per-Device Download Cards -->
+  <section>
+    <div class="section-head" style="margin-bottom:16px;">
+      <div>
+        <h2 class="section-title">Downloads by Device Platform</h2>
+        <p class="section-sub">Each platform tracks its own separate total download counter in real time.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="deviceDownloadGrid"></div>
+  </section>
+
+  <!-- Release Assets Table -->
+  <section>
+    <div class="section-head" style="margin-bottom:14px;">
+      <div>
+        <h2 class="section-title">Latest Release Packages</h2>
+        <p class="section-sub" id="releasePackagesSub">Fetching published packages from GitHub Releases API...</p>
+      </div>
+    </div>
+
+    <div class="panel-card" id="releaseAssetsCard" style="gap:10px;">
+      <div style="color:var(--text-muted);font-size:14px;"><i class="fas fa-spinner fa-spin"></i> Loading release packages...</div>
+    </div>
+  </section>
+</main>
+
+<footer id="portalFooter"></footer>
+
+<script src="../portal.js"></script>
+<script>
+  (function initAppsPortal() {
+    const P = window.LivefyPortal;
+    P.mountPortalChrome('apps');
+    P.registerGuestVisitOnce();
+
+    const PLATFORMS = [
+      {
+        key: 'android',
+        title: 'Android & Android TV',
+        icon: 'fab fa-android',
+        formats: ['APK Universal', 'Google Play AAB', 'TV D-Pad Ready'],
+        desc: 'Native Jetpack Compose shell with Google Sign-In Cloud Sync, Gemini AI Channel Finder, Picture-in-Picture, and remote support.',
+        fallbackName: 'LivefyIPTV-android-universal.apk',
+      },
+      {
+        key: 'windows',
+        title: 'Windows Desktop',
+        icon: 'fab fa-windows',
+        formats: ['EXE Installer', 'x64 / ARM64', 'Auto-Updater'],
+        desc: 'Dedicated Electron streaming client for Windows 10/11 with hardware decoding, background updater, and low-latency HLS.',
+        fallbackName: 'LivefyIPTV-win-setup.exe',
+      },
+      {
+        key: 'macos',
+        title: 'macOS',
+        icon: 'fab fa-apple',
+        formats: ['Universal DMG', 'Apple Silicon + Intel', 'ZIP'],
+        desc: 'Signed desktop bundle optimized for M-series Macs and Intel MacBooks with native keyboard shortcuts and PiP.',
+        fallbackName: 'LivefyIPTV-mac-universal.dmg',
+      },
+      {
+        key: 'linux',
+        title: 'Linux Desktop',
+        icon: 'fab fa-linux',
+        formats: ['AppImage', 'DEB Package', 'x64'],
+        desc: 'Portable AppImage and Debian package built for Ubuntu, Fedora, Arch, and SteamOS desktop streaming.',
+        fallbackName: 'LivefyIPTV-linux-x86_64.AppImage',
+      },
+      {
+        key: 'ios',
+        title: 'iPhone & iPad (iOS)',
+        icon: 'fas fa-mobile-alt',
+        formats: ['iOS Package', 'WKWebView Server', 'Safari PWA'],
+        desc: 'Embedded local WebServer host for iOS devices with AirPlay, background audio resilience, and cloud favorites sync.',
+        fallbackName: 'LivefyIPTV-ios.ipa',
+      },
+      {
+        key: 'web',
+        title: 'Web Suite & PWA Bundle',
+        icon: 'fas fa-globe',
+        formats: ['Instant /WEB App', 'PWA ZIP', 'Offline Cache'],
+        desc: 'Run directly in Chrome, Edge, Safari, or Firefox at /WEB or download the standalone static Web Suite archive.',
+        fallbackName: 'LivefyIPTV-web-bundle.zip',
+        isWeb: true,
+      },
+    ];
+
+    let ghSummary = { ok: false, latestTag: 'v1.1.02', latestUrl: 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest', perPlatform: {}, latestAssets: {}, releases: [] };
+    let statusFeed = null;
+    let latestFsMetrics = {};
+
+    function getAssetForPlatform(key) {
+      const list = (ghSummary.latestAssets && ghSummary.latestAssets[key]) || [];
+      return list[0] || null;
+    }
+
+    function escapeHtml(v) {
+      return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderGrid(combined) {
+      const grid = document.getElementById('deviceDownloadGrid');
+      const total = Math.max(1, combined.totalDownloads);
+
+      grid.innerHTML = PLATFORMS.map((p) => {
+        const count = combined.perDevice[p.key] || 0;
+        const pct = Math.min(100, Math.round((count / total) * 100));
+        const asset = getAssetForPlatform(p.key);
+        const dlUrl = (asset && asset.url) || ghSummary.latestUrl || 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest';
+        const sizeLabel = asset ? P.formatBytes(asset.size) : 'GitHub Release';
+
+        return `
+          <article class="panel-card" data-platform="${p.key}">
+            <div class="card-top-row">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="device-icon"><i class="${p.icon}"></i></div>
+                <div>
+                  <h3 style="font-size:17px;font-weight:800;">${escapeHtml(p.title)}</h3>
+                  <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(sizeLabel)}</div>
+                </div>
+              </div>
+              <span class="count-pill" id="count-${p.key}">${P.formatNumber(count)} downloads</span>
+            </div>
+
+            <p style="font-size:13.5px;color:var(--text-muted);">${escapeHtml(p.desc)}</p>
+
+            <div class="chip-row">
+              ${p.formats.map((f) => `<span class="chip">${escapeHtml(f)}</span>`).join('')}
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">
+                <span>Platform share</span>
+                <span>${combined.totalDownloads > 0 ? pct : 0}%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" style="width:${combined.totalDownloads > 0 ? pct : 0}%"></div></div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer"
+                 class="btn btn-primary download-trigger-btn"
+                 data-device="${p.key}"
+                 style="flex:1;min-height:44px;padding:10px 14px;font-size:13px;">
+                <i class="fas fa-download"></i> ${asset ? 'Download Build' : 'Get Release'}
+              </a>
+              ${p.isWeb ? `<a href="../WEB/" class="btn btn-cyan" style="min-height:44px;padding:10px 14px;font-size:13px;"><i class="fas fa-play"></i> Open /WEB</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.download-trigger-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const device = btn.getAttribute('data-device');
+          P.recordAppDownload(device);
+          P.showPortalToast(`Starting ${device.toUpperCase()} download (+1 recorded)`);
+        });
+      });
+    }
+
+    function renderReleaseAssets() {
+      const card = document.getElementById('releaseAssetsCard');
+      const sub = document.getElementById('releasePackagesSub');
+      const rel = (ghSummary.releases && ghSummary.releases[0]) || null;
+      if (!rel || !Array.isArray(rel.assets) || rel.assets.length === 0) {
+        sub.textContent = `Showing release archive for ${ghSummary.latestTag || 'v1.1.02'}`;
+        card.innerHTML = `
+          <div class="endpoint-row">
+            <div>
+              <div style="font-weight:700;font-size:14px;">GitHub Releases Archive</div>
+              <div style="font-size:12px;color:var(--text-muted);">Inspect all tagged builds directly on GitHub.</div>
+            </div>
+            <a href="${escapeHtml(ghSummary.latestUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="min-height:40px;padding:8px 14px;">Open Releases</a>
+          </div>
+        `;
+        return;
+      }
+
+      sub.textContent = `Tag ${rel.tag_name} • ${rel.assets.length} downloadable assets`;
+      card.innerHTML = rel.assets.map((asset) => {
+        const plat = (function () {
+          const n = String(asset.name || '').toLowerCase();
+          if (n.endsWith('.apk') || n.endsWith('.aab')) return 'android';
+          if (n.endsWith('.exe') || n.endsWith('.msi') || n.includes('-win-')) return 'windows';
+          if (n.endsWith('.dmg') || n.includes('-mac-') || n.includes('macos')) return 'macos';
+          if (n.endsWith('.appimage') || n.endsWith('.deb') || n.includes('-linux-')) return 'linux';
+          if (n.endsWith('.ipa') || n.includes('-ios-')) return 'ios';
+          if (n.includes('-web') && n.endsWith('.zip')) return 'web';
+          return 'web';
+        })();
+
+        return `
+          <div class="endpoint-row">
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <strong style="font-size:13.5px;">${escapeHtml(asset.name)}</strong>
+              <span style="font-size:12px;color:var(--text-muted);">${P.formatBytes(asset.size)} &bull; ${P.formatNumber(asset.download_count)} GitHub downloads</span>
+            </div>
+            <a href="${escapeHtml(asset.browser_download_url)}" target="_blank" rel="noopener noreferrer"
+               class="btn btn-cyan asset-dl-btn" data-device="${plat}" style="min-height:40px;padding:8px 14px;font-size:12.5px;">
+              <i class="fas fa-download"></i> Download
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      card.querySelectorAll('.asset-dl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dev = btn.getAttribute('data-device');
+          P.recordAppDownload(dev);
+        });
+      });
+    }
+
+    function updateUi() {
+      const combined = P.mergeCombinedMetrics(latestFsMetrics, ghSummary, statusFeed);
+      document.getElementById('appsTotalDownloads').textContent = P.formatNumber(combined.totalDownloads);
+      document.getElementById('appsGhDownloads').textContent = P.formatNumber(combined.githubDownloads);
+      document.getElementById('appsPortalClicks').textContent = P.formatNumber(combined.livePortalClicks);
+      document.getElementById('appsLatestTag').textContent = ghSummary.latestTag || 'v1.1.02';
+      document.getElementById('appsLatestReleaseLink').href = ghSummary.latestUrl || 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest';
+      renderGrid(combined);
+    }
+
+    Promise.all([P.fetchGitHubReleasesSummary(), P.fetchStatusFeed()]).then(([gh, feed]) => {
+      ghSummary = gh || ghSummary;
+      statusFeed = feed;
+      renderReleaseAssets();
+      updateUi();
+    });
+
+    P.subscribeLiveMetrics((fsMetrics) => {
+      latestFsMetrics = fsMetrics;
+      updateUi();
+    });
+  })();
+</script>
+</body>
+</html>

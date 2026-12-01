@@ -1,0 +1,892 @@
+package com.example.ui.components
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudSync
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import com.example.BuildConfig
+import com.example.data.AppUpdateInfo
+import com.example.model.AppSettings
+import com.example.model.Channel
+import com.example.model.VideoAnalysisUiState
+import com.example.ui.theme.BroadcastCrimson
+import com.example.ui.theme.CardBorder
+import com.example.ui.theme.CardSlate
+import com.example.ui.theme.ElectricCyan
+import com.example.ui.theme.ElevatedSlate
+import com.example.ui.theme.LiveEmerald
+import com.example.ui.theme.TextMuted
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun VideoAnalyzerSheet(
+    currentChannel: Channel?,
+    capturedFrame: Bitmap?,
+    analysisState: VideoAnalysisUiState,
+    onAskQuestion: (String?) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var customQuestion by remember { mutableStateOf("") }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = ElevatedSlate,
+        contentColor = Color.White
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 24.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.AutoAwesome,
+                        contentDescription = null,
+                        tint = ElectricCyan
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column {
+                        Text(
+                            text = "AI Video Content Analyzer",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White
+                        )
+                        Text(
+                            text = currentChannel?.let { "${it.name} • ${it.group}" } ?: "Active Broadcast",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
+                    }
+                }
+                IconButton(onClick = onDismiss) {
+                    Icon(Icons.Default.Close, contentDescription = "Close analyzer", tint = TextMuted)
+                }
+            }
+
+            if (capturedFrame != null) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Image(
+                    bitmap = capturedFrame.asImageBitmap(),
+                    contentDescription = "Captured video frame",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 170.dp)
+                        .aspectRatio(16f / 9f)
+                        .clip(RoundedCornerShape(12.dp))
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf(
+                    "Summarize what is on screen",
+                    "Identify teams or presenters",
+                    "Explain broadcast context"
+                ).forEach { prompt ->
+                    AssistChip(
+                        onClick = { onAskQuestion(prompt) },
+                        label = { Text(prompt, style = MaterialTheme.typography.labelSmall) },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = CardSlate,
+                            labelColor = ElectricCyan
+                        ),
+                        border = BorderStroke(1.dp, CardBorder)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+            Surface(
+                color = CardSlate,
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, CardBorder),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Box(modifier = Modifier.padding(14.dp)) {
+                    when (analysisState) {
+                        is VideoAnalysisUiState.Idle -> {
+                            Text(
+                                text = "Tap Analyze or ask a question about the live stream.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextMuted
+                            )
+                        }
+
+                        is VideoAnalysisUiState.Loading -> {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = ElectricCyan
+                                )
+                                Text(
+                                    text = "Inspecting frame & broadcast context...",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = TextMuted
+                                )
+                            }
+                        }
+
+                        is VideoAnalysisUiState.Streaming -> {
+                            Text(
+                                text = analysisState.text,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White
+                            )
+                        }
+
+                        is VideoAnalysisUiState.Success -> {
+                            Text(
+                                text = analysisState.text,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White
+                            )
+                        }
+
+                        is VideoAnalysisUiState.Error -> {
+                            Column {
+                                Text(
+                                    text = analysisState.message,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = BroadcastCrimson
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Button(
+                                    onClick = { onAskQuestion(null) },
+                                    colors = ButtonDefaults.buttonColors(containerColor = BroadcastCrimson)
+                                ) {
+                                    Text("Retry Analysis")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = customQuestion,
+                    onValueChange = { customQuestion = it },
+                    placeholder = { Text("Ask about score, cast, topic, or scene...") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(
+                        onSend = {
+                            if (customQuestion.isNotBlank()) {
+                                onAskQuestion(customQuestion.trim())
+                                customQuestion = ""
+                            }
+                        }
+                    ),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = ElectricCyan,
+                        unfocusedBorderColor = CardBorder,
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("analyzer_question_input")
+                )
+                Button(
+                    onClick = {
+                        onAskQuestion(customQuestion.trim().ifBlank { null })
+                        customQuestion = ""
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = ElectricCyan,
+                        contentColor = Color(0xFF04101C)
+                    ),
+                    modifier = Modifier
+                        .height(52.dp)
+                        .testTag("analyzer_send_button")
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send question")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun AppUpdateBanner(
+    update: AppUpdateInfo,
+    onUpdateNow: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        color = CardSlate,
+        border = BorderStroke(1.dp, LiveEmerald.copy(alpha = 0.45f)),
+        shape = RoundedCornerShape(12.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .testTag("app_update_banner")
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.SystemUpdate,
+                contentDescription = "New update available",
+                tint = LiveEmerald,
+                modifier = Modifier.size(22.dp)
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Update Available • v${update.versionName}",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = update.releaseNotes,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Button(
+                onClick = onUpdateNow,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = LiveEmerald,
+                    contentColor = Color(0xFF04101C)
+                ),
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.testTag("update_now_button")
+            ) {
+                Text("Update Now", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+            }
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier.size(36.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Dismiss update notice",
+                    tint = TextMuted
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun AddAndSettingsDialog(
+    settings: AppSettings,
+    isSignedIn: Boolean,
+    isSigningIn: Boolean,
+    authErrorMessage: String?,
+    userEmail: String?,
+    isCheckingUpdate: Boolean = false,
+    availableUpdate: AppUpdateInfo? = null,
+    onCheckUpdates: () -> Unit = {},
+    onUpdateNow: (AppUpdateInfo) -> Unit = {},
+    onAddPlaylist: (name: String, url: String, imageUrl: String) -> Unit,
+    onPlayUrl: (url: String, title: String) -> Unit,
+    onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    onSetPin: (String) -> Unit,
+    onDisablePin: () -> Unit,
+    onClearHistory: () -> Unit,
+    onSignIn: () -> Unit,
+    onSignOut: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    var selectedTab by remember { mutableIntStateOf(0) }
+    var plName by remember { mutableStateOf("") }
+    var plUrl by remember { mutableStateOf("") }
+    var plImg by remember { mutableStateOf("") }
+    var directUrl by remember { mutableStateOf("") }
+    var directTitle by remember { mutableStateOf("") }
+    var newPin by remember { mutableStateOf("") }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            color = ElevatedSlate,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, CardBorder),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Playlists & Settings",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
+                    }
+                }
+
+                TabRow(
+                    selectedTabIndex = selectedTab,
+                    containerColor = Color.Transparent,
+                    contentColor = Color.White,
+                    indicator = { positions ->
+                        TabRowDefaults.SecondaryIndicator(
+                            modifier = Modifier.tabIndicatorOffset(positions[selectedTab]),
+                            color = BroadcastCrimson
+                        )
+                    }
+                ) {
+                    listOf("Playlist", "Play URL", "Settings").forEachIndexed { idx, label ->
+                        Tab(
+                            selected = selectedTab == idx,
+                            onClick = { selectedTab = idx },
+                            text = { Text(label, style = MaterialTheme.typography.labelMedium) }
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                when (selectedTab) {
+                    0 -> {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedTextField(
+                                value = plName,
+                                onValueChange = { plName = it },
+                                label = { Text("Playlist Name") },
+                                placeholder = { Text("e.g. Global Sports") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            OutlinedTextField(
+                                value = plUrl,
+                                onValueChange = { plUrl = it },
+                                label = { Text("M3U / M3U8 Playlist URL") },
+                                placeholder = { Text("https://example.com/playlist.m3u") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            OutlinedTextField(
+                                value = plImg,
+                                onValueChange = { plImg = it },
+                                label = { Text("Logo URL (Optional)") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Button(
+                                onClick = { onAddPlaylist(plName, plUrl, plImg) },
+                                colors = ButtonDefaults.buttonColors(containerColor = BroadcastCrimson),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("save_playlist_button")
+                            ) {
+                                Text("Save & Load Playlist")
+                            }
+                        }
+                    }
+
+                    1 -> {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedTextField(
+                                value = directUrl,
+                                onValueChange = { directUrl = it },
+                                label = { Text("Stream URL (.m3u8, .mp4, .mkv)") },
+                                placeholder = { Text("https://...") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            OutlinedTextField(
+                                value = directTitle,
+                                onValueChange = { directTitle = it },
+                                label = { Text("Channel Title (Optional)") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Button(
+                                onClick = { onPlayUrl(directUrl, directTitle) },
+                                colors = ButtonDefaults.buttonColors(containerColor = BroadcastCrimson),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("play_direct_url_button")
+                            ) {
+                                Text("Play Stream Now")
+                            }
+                        }
+                    }
+
+                    else -> {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier
+                                .heightIn(max = 380.dp)
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            SettingToggleRow(
+                                title = "Auto-Play on Select",
+                                subtitle = "Start playback immediately when choosing a channel",
+                                checked = settings.autoPlay,
+                                onCheckedChange = { v -> onUpdateSettings { it.copy(autoPlay = v) } }
+                            )
+                            SettingToggleRow(
+                                title = "Auto-Skip Broken Streams",
+                                subtitle = "Advance to next channel after 3s on error",
+                                checked = settings.autoSkipOnError,
+                                onCheckedChange = { v -> onUpdateSettings { it.copy(autoSkipOnError = v) } }
+                            )
+                            SettingToggleRow(
+                                title = "Low Data Mode (480p)",
+                                subtitle = "Cap video bitrate and resolution to save mobile data",
+                                checked = settings.lowDataMode,
+                                onCheckedChange = { v -> onUpdateSettings { it.copy(lowDataMode = v) } }
+                            )
+                            SettingToggleRow(
+                                title = "Livefy Watermark",
+                                subtitle = "Show subtle Livefy IPTV corner badge",
+                                checked = settings.showWatermark,
+                                onCheckedChange = { v -> onUpdateSettings { it.copy(showWatermark = v) } }
+                            )
+                            SettingToggleRow(
+                                title = "On-Screen Clock",
+                                subtitle = "Display local time inside the video stage",
+                                checked = settings.showClock,
+                                onCheckedChange = { v -> onUpdateSettings { it.copy(showClock = v) } }
+                            )
+
+                            HorizontalDivider(color = CardBorder)
+
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Default.Lock, contentDescription = null, tint = ElectricCyan, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = if (settings.parentalLockEnabled) "Parental PIN Enabled" else "Parental Lock PIN",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color.White
+                                )
+                            }
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                OutlinedTextField(
+                                    value = newPin,
+                                    onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) newPin = it },
+                                    placeholder = { Text("4-digit PIN") },
+                                    singleLine = true,
+                                    visualTransformation = PasswordVisualTransformation(),
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Button(
+                                    onClick = {
+                                        onSetPin(newPin)
+                                        newPin = ""
+                                    },
+                                    colors = ButtonDefaults.buttonColors(containerColor = BroadcastCrimson)
+                                ) {
+                                    Text("Set")
+                                }
+                                if (settings.parentalLockEnabled) {
+                                    OutlinedButton(onClick = onDisablePin) {
+                                        Text("Off", color = Color.White)
+                                    }
+                                }
+                            }
+
+                            OutlinedButton(
+                                onClick = onClearHistory,
+                                border = BorderStroke(1.dp, CardBorder),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(Icons.Default.DeleteSweep, contentDescription = null, tint = BroadcastCrimson)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text("Clear Watch History & Resume Positions", color = Color.White)
+                            }
+
+                            HorizontalDivider(color = CardBorder)
+
+                            Surface(
+                                color = CardSlate,
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (isSignedIn) LiveEmerald.copy(alpha = 0.35f) else ElectricCyan.copy(alpha = 0.35f)
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(12.dp)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = if (isSignedIn) Icons.Default.CloudDone else Icons.Default.CloudSync,
+                                            contentDescription = null,
+                                            tint = if (isSignedIn) LiveEmerald else ElectricCyan,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = if (isSignedIn) "Cloud Sync Account" else "Cloud Favorites Sync (Optional)",
+                                                style = MaterialTheme.typography.titleSmall,
+                                                color = Color.White
+                                            )
+                                            Text(
+                                                text = if (isSignedIn) {
+                                                    userEmail ?: "Signed in with Google"
+                                                } else {
+                                                    "Guest mode • Sign in with Google to sync favorites across devices"
+                                                },
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = TextMuted
+                                            )
+                                        }
+                                    }
+
+                                    if (isSignedIn) {
+                                        OutlinedButton(
+                                            onClick = {
+                                                onDismiss()
+                                                onSignOut()
+                                            },
+                                            border = BorderStroke(1.dp, BroadcastCrimson.copy(alpha = 0.6f)),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .testTag("sign_out_button")
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.AutoMirrored.Filled.Logout,
+                                                contentDescription = null,
+                                                tint = BroadcastCrimson,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Text("Sign Out", color = Color.White)
+                                        }
+                                    } else {
+                                        Button(
+                                            onClick = onSignIn,
+                                            enabled = !isSigningIn,
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = BroadcastCrimson,
+                                                contentColor = Color.White
+                                            ),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .testTag("google_sign_in_button")
+                                        ) {
+                                            if (isSigningIn) {
+                                                CircularProgressIndicator(
+                                                    color = Color.White,
+                                                    strokeWidth = 2.dp,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                            } else {
+                                                Icon(
+                                                    imageVector = Icons.Default.CloudSync,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text("Sign in with Google", fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+
+                                    if (!authErrorMessage.isNullOrBlank()) {
+                                        Text(
+                                            text = authErrorMessage,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = BroadcastCrimson
+                                        )
+                                    }
+                                }
+                            }
+
+                            Surface(
+                                color = CardSlate,
+                                shape = RoundedCornerShape(12.dp),
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (availableUpdate != null) LiveEmerald.copy(alpha = 0.45f) else CardBorder
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(12.dp)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            imageVector = Icons.Default.SystemUpdate,
+                                            contentDescription = null,
+                                            tint = if (availableUpdate != null) LiveEmerald else ElectricCyan,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = if (availableUpdate != null) {
+                                                    "New Version v${availableUpdate.versionName} Available"
+                                                } else {
+                                                    "App Updates"
+                                                },
+                                                style = MaterialTheme.typography.titleSmall,
+                                                color = Color.White
+                                            )
+                                            Text(
+                                                text = "Installed: v${BuildConfig.VERSION_NAME}",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = TextMuted
+                                            )
+                                        }
+                                    }
+
+                                    if (availableUpdate != null) {
+                                        Button(
+                                            onClick = { onUpdateNow(availableUpdate) },
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = LiveEmerald,
+                                                contentColor = Color(0xFF04101C)
+                                            ),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .testTag("settings_update_now_button")
+                                        ) {
+                                            Icon(Icons.Default.SystemUpdate, contentDescription = null, modifier = Modifier.size(18.dp))
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Text("Update Now (v${availableUpdate.versionName})", fontWeight = FontWeight.Bold)
+                                        }
+                                    } else {
+                                        OutlinedButton(
+                                            onClick = onCheckUpdates,
+                                            enabled = !isCheckingUpdate,
+                                            border = BorderStroke(1.dp, CardBorder),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .testTag("check_updates_button")
+                                        ) {
+                                            if (isCheckingUpdate) {
+                                                CircularProgressIndicator(
+                                                    color = ElectricCyan,
+                                                    strokeWidth = 2.dp,
+                                                    modifier = Modifier.size(16.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text("Checking GitHub Releases...", color = Color.White)
+                                            } else {
+                                                Icon(Icons.Default.Refresh, contentDescription = null, tint = ElectricCyan, modifier = Modifier.size(18.dp))
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text("Check for Updates", color = Color.White)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingToggleRow(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(text = title, style = MaterialTheme.typography.bodyMedium, color = Color.White)
+            Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = BroadcastCrimson,
+                uncheckedThumbColor = TextMuted,
+                uncheckedTrackColor = CardSlate
+            )
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SleepTimerDialog(
+    remainingSec: Int,
+    onSelectMinutes: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            color = ElevatedSlate,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, CardBorder),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Bedtime, contentDescription = null, tint = ElectricCyan)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("Sleep Timer", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Close", tint = TextMuted)
+                    }
+                }
+
+                if (remainingSec > 0) {
+                    Text(
+                        text = "Playback will pause in ${remainingSec / 60}m ${remainingSec % 60}s",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = ElectricCyan,
+                        modifier = Modifier.padding(vertical = 6.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(
+                        5 to "5 min",
+                        10 to "10 min",
+                        15 to "15 min",
+                        30 to "30 min",
+                        60 to "1 hour",
+                        0 to "Turn Off"
+                    ).forEach { (mins, label) ->
+                        Button(
+                            onClick = { onSelectMinutes(mins) },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (mins == 0) CardSlate else BroadcastCrimson.copy(alpha = 0.85f),
+                                contentColor = Color.White
+                            ),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                            modifier = Modifier.testTag("sleep_timer_$mins")
+                        ) {
+                            Text(label, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

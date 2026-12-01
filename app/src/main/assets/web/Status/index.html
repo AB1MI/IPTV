@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="livefy-depth" content="1">
+  <meta name="theme-color" content="#080C14">
+  <title>Service Status &amp; Analytics — Livefy IPTV</title>
+  <link rel="canonical" href="https://livefyiptv.web.app/Status">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icon-512.png">
+  <link rel="apple-touch-icon" href="../assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../portal.css">
+</head>
+<body>
+
+<header id="portalHeader"></header>
+
+<main class="portal-main">
+  <!-- Overall System Banner -->
+  <section class="status-banner" id="overallStatusBanner">
+    <div>
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.7px;color:var(--live);" id="overallStatusEyebrow">
+        <span class="pulse-dot" style="display:inline-block;margin-right:6px;"></span> System Health Monitor
+      </div>
+      <h1 style="font-size:26px;font-weight:800;margin-top:4px;" id="overallStatusHeading">All Systems Operational</h1>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:4px;" id="statusLastChecked">
+        Combining GitHub Actions hourly checks, GitHub API, Cloud Firestore &amp; live browser probes.
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;">Recorded Uptime</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:700;color:var(--live);" id="statusUptimePct">100.00%</div>
+      </div>
+      <button type="button" class="btn btn-cyan" id="runLiveProbeBtn"><i class="fas fa-sync-alt"></i> Re-check Now</button>
+    </div>
+  </section>
+
+  <!-- Live User & Download Analytics KPIs -->
+  <section>
+    <div class="section-head" style="margin-bottom:14px;">
+      <div>
+        <h2 class="section-title">Live User &amp; Download Analytics</h2>
+        <p class="section-sub">Real-time Cloud Firestore telemetry combined with GitHub Releases API data.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Users <i class="fas fa-users" style="color:var(--cyan)"></i></div>
+        <div class="kpi-value" id="statTotalUsers">--</div>
+        <div class="kpi-sub">All unique users across web &amp; apps</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Guest Users <i class="fas fa-user-clock" style="color:var(--amber)"></i></div>
+        <div class="kpi-value" id="statGuestUsers">--</div>
+        <div class="kpi-sub">Visitors streaming without Google Sign-In</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cloud Sync Users <i class="fas fa-cloud" style="color:var(--live)"></i></div>
+        <div class="kpi-value" id="statSignedInUsers">--</div>
+        <div class="kpi-sub">Google-authenticated Cloud Favorites accounts</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total App Downloads <i class="fas fa-download" style="color:var(--accent)"></i></div>
+        <div class="kpi-value" id="statTotalDownloads">--</div>
+        <div class="kpi-sub"><span id="statGhDownloads">--</span> GitHub + <span id="statPortalDownloads">--</span> Live clicks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Uptime Timeline & Incidents -->
+  <section class="cards-grid" style="grid-template-columns:1.25fr 0.75fr;">
+    <article class="panel-card">
+      <div class="card-top-row">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;">Uptime / Downtime Check Timeline</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);" id="timelineSummary">Each bar represents an automated GitHub Actions health check.</p>
+        </div>
+        <span class="status-tag up" id="downtimeCountBadge">0 Downtimes</span>
+      </div>
+      <div class="uptime-bars" id="uptimeBarsContainer"></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+        <span>Oldest check</span>
+        <span>Latest check</span>
+      </div>
+    </article>
+
+    <article class="panel-card">
+      <h3 style="font-size:18px;font-weight:800;">Downtime History</h3>
+      <div id="downtimeIncidentsList" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:13px;color:var(--text-muted);">Loading incident log...</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Live Endpoint Probes + Per-Device Download Breakdown -->
+  <section class="cards-grid" style="grid-template-columns:1fr 1fr;">
+    <article class="panel-card">
+      <div class="card-top-row">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;">Live Endpoint Checks</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);">Real-time browser probes from your connection + CI status monitor.</p>
+        </div>
+      </div>
+      <div id="endpointChecksList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </article>
+
+    <article class="panel-card">
+      <div class="card-top-row">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;">Per-Device Download Breakdown</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);">Individual platform download counts &amp; share distribution.</p>
+        </div>
+        <a href="../APPs/" style="font-size:12px;color:var(--cyan);font-weight:700;">Open /APPs &rarr;</a>
+      </div>
+      <div id="deviceBreakdownList" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </article>
+  </section>
+</main>
+
+<footer id="portalFooter"></footer>
+
+<script src="../portal.js"></script>
+<script>
+  (function initStatusPage() {
+    const P = window.LivefyPortal;
+    P.mountPortalChrome('status');
+    P.registerGuestVisitOnce();
+
+    const BROWSER_ENDPOINTS = [
+      { id: 'gh_home', name: 'GitHub Pages Home (/)', url: 'https://girlsab.github.io/LivefyIPTV/' },
+      { id: 'gh_web', name: 'GitHub Pages WEB Player (/WEB)', url: 'https://girlsab.github.io/LivefyIPTV/WEB/' },
+      { id: 'gh_apps', name: 'GitHub Pages APPs (/APPs)', url: 'https://girlsab.github.io/LivefyIPTV/APPs/' },
+      { id: 'gh_roadmap', name: 'GitHub Pages RoadMap (/RoadMap)', url: 'https://girlsab.github.io/LivefyIPTV/RoadMap/' },
+      { id: 'fb_home', name: 'Firebase Hosting (livefyiptv.web.app)', url: 'https://livefyiptv.web.app/' },
+      { id: 'gh_api', name: 'GitHub Releases API', url: 'https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases?per_page=1', corsMode: 'cors' },
+      { id: 'proxy', name: 'HLS Stream Proxy Worker', url: 'https://white-meadow-5b0f.sksuruj345.workers.dev/' },
+    ];
+
+    const DEVICE_LABELS = [
+      { key: 'android', label: 'Android / TV', icon: 'fab fa-android' },
+      { key: 'windows', label: 'Windows', icon: 'fab fa-windows' },
+      { key: 'macos', label: 'macOS', icon: 'fab fa-apple' },
+      { key: 'linux', label: 'Linux', icon: 'fab fa-linux' },
+      { key: 'ios', label: 'iOS', icon: 'fas fa-mobile-alt' },
+      { key: 'web', label: 'Web Suite', icon: 'fas fa-globe' },
+    ];
+
+    let ghSummary = null;
+    let statusFeed = null;
+    let latestFsMetrics = {};
+
+    function renderUptimeFeed(feed) {
+      const barsEl = document.getElementById('uptimeBarsContainer');
+      const incidentsEl = document.getElementById('downtimeIncidentsList');
+      const banner = document.getElementById('overallStatusBanner');
+      const heading = document.getElementById('overallStatusHeading');
+      const uptimeEl = document.getElementById('statusUptimePct');
+      const checkedEl = document.getElementById('statusLastChecked');
+      const downtimeBadge = document.getElementById('downtimeCountBadge');
+
+      if (!feed) {
+        barsEl.innerHTML = Array.from({ length: 30 }, () => '<div class="uptime-bar empty"></div>').join('');
+        incidentsEl.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">Waiting for first scheduled GitHub Actions check.</div>';
+        return;
+      }
+
+      const pct = typeof feed.uptimePercent === 'number' ? feed.uptimePercent : 100;
+      uptimeEl.textContent = `${pct.toFixed(2)}%`;
+
+      if (feed.overallStatus === 'down' || feed.overallStatus === 'degraded') {
+        banner.classList.add('degraded');
+        heading.textContent = 'Partial Service Degradation';
+      } else {
+        banner.classList.remove('degraded');
+        heading.textContent = 'All Systems Operational';
+      }
+
+      if (feed.generatedAt) {
+        checkedEl.textContent = `Last CI check: ${new Date(feed.generatedAt).toLocaleString()} • Live browser probes enabled`;
+      }
+
+      const history = Array.isArray(feed.history) ? feed.history : [];
+      const paddedCount = Math.max(0, 45 - history.length);
+      const barsHtml = [
+        ...Array.from({ length: paddedCount }, () => '<div class="uptime-bar empty" title="Pending check"></div>'),
+        ...history.slice(-45).map((h) => {
+          const st = h.status === 'down' ? 'down' : h.status === 'degraded' ? 'degraded' : '';
+          const ts = h.timestamp ? new Date(h.timestamp).toLocaleString() : 'Check';
+          return `<div class="uptime-bar ${st}" title="${ts} • ${h.status || 'up'} (${h.avgLatencyMs || 0} ms)"></div>`;
+        }),
+      ].join('');
+      barsEl.innerHTML = barsHtml;
+
+      const downtimes = history.filter((h) => h.status === 'down' || h.status === 'degraded');
+      downtimeBadge.textContent = `${downtimes.length} Downtime${downtimes.length === 1 ? '' : 's'}`;
+      downtimeBadge.className = `status-tag ${downtimes.length > 0 ? 'degraded' : 'up'}`;
+
+      if (downtimes.length === 0) {
+        incidentsEl.innerHTML = `
+          <div class="endpoint-row">
+            <span style="font-size:13px;color:var(--live);font-weight:700;"><i class="fas fa-check-circle"></i> Zero downtime incidents recorded</span>
+            <span class="status-tag up">100% Healthy</span>
+          </div>
+        `;
+      } else {
+        incidentsEl.innerHTML = downtimes.slice(-6).reverse().map((d) => `
+          <div class="endpoint-row">
+            <div>
+              <div style="font-size:13px;font-weight:700;">${d.status === 'down' ? 'Outage Detected' : 'Elevated Latency'}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${new Date(d.timestamp).toLocaleString()}</div>
+            </div>
+            <span class="status-tag ${d.status === 'down' ? 'down' : 'degraded'}">${d.status}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function runLiveProbes() {
+      const listEl = document.getElementById('endpointChecksList');
+      listEl.innerHTML = BROWSER_ENDPOINTS.map((ep) => `
+        <div class="endpoint-row" id="probe-${ep.id}">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">${ep.name}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">${ep.url}</div>
+          </div>
+          <span class="status-tag degraded">PROBING...</span>
+        </div>
+      `).join('');
+
+      const results = await Promise.all(BROWSER_ENDPOINTS.map((ep) => P.probeBrowserEndpoint(ep)));
+      results.forEach((r) => {
+        const row = document.getElementById(`probe-${r.id}`);
+        if (!row) return;
+        const badgeLabel = r.status === 'up' ? `UP • ${r.latencyMs}ms` : r.status === 'degraded' ? `SLOW • ${r.latencyMs}ms` : `ERR • ${r.latencyMs}ms`;
+        row.querySelector('.status-tag').className = `status-tag ${r.status}`;
+        row.querySelector('.status-tag').textContent = badgeLabel;
+      });
+    }
+
+    function renderAnalytics() {
+      const combined = P.mergeCombinedMetrics(latestFsMetrics, ghSummary, statusFeed);
+      document.getElementById('statTotalUsers').textContent = P.formatNumber(combined.totalUsers);
+      document.getElementById('statGuestUsers').textContent = P.formatNumber(combined.guestUsers);
+      document.getElementById('statSignedInUsers').textContent = P.formatNumber(combined.signedInUsers);
+      document.getElementById('statTotalDownloads').textContent = P.formatNumber(combined.totalDownloads);
+      document.getElementById('statGhDownloads').textContent = P.formatNumber(combined.githubDownloads);
+      document.getElementById('statPortalDownloads').textContent = P.formatNumber(combined.livePortalClicks);
+
+      const maxVal = Math.max(1, ...Object.values(combined.perDevice));
+      const breakdownEl = document.getElementById('deviceBreakdownList');
+      breakdownEl.innerHTML = DEVICE_LABELS.map((d) => {
+        const val = combined.perDevice[d.key] || 0;
+        const pct = Math.round((val / maxVal) * 100);
+        return `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:5px;">
+              <span><i class="${d.icon}" style="color:var(--cyan);margin-right:8px;"></i><strong>${d.label}</strong></span>
+              <span style="font-family:'Orbitron',sans-serif;font-weight:700;">${P.formatNumber(val)}</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width:${combined.totalDownloads > 0 ? pct : 0}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('runLiveProbeBtn').addEventListener('click', async () => {
+      P.showPortalToast('Probing all endpoints...');
+      await runLiveProbes();
+      P.showPortalToast('Live endpoint probe complete');
+    });
+
+    Promise.all([P.fetchGitHubReleasesSummary(), P.fetchStatusFeed()]).then(([gh, feed]) => {
+      ghSummary = gh;
+      statusFeed = feed;
+      renderUptimeFeed(feed);
+      renderAnalytics();
+    });
+
+    P.subscribeLiveMetrics((fsMetrics) => {
+      latestFsMetrics = fsMetrics;
+      renderAnalytics();
+    });
+
+    runLiveProbes();
+  })();
+</script>
+</body>
+</html>

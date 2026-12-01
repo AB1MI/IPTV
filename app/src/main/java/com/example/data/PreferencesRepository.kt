@@ -1,0 +1,222 @@
+package com.example.data
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import com.example.model.AppSettings
+import com.example.model.CustomPlaylist
+import com.example.model.PlaybackPosition
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import org.json.JSONArray
+import org.json.JSONObject
+
+private val Context.livefyDataStore by preferencesDataStore(name = "livefy_iptv_prefs")
+
+class PreferencesRepository(private val context: Context) {
+
+    private object Keys {
+        val FAVORITES = stringPreferencesKey("favorites_json")
+        val RECENT = stringPreferencesKey("recent_json")
+        val CUSTOM_PLAYLISTS = stringPreferencesKey("custom_playlists_json")
+        val POSITIONS = stringPreferencesKey("playback_positions_json")
+        val AUTO_PLAY = booleanPreferencesKey("auto_play")
+        val AUTO_SKIP = booleanPreferencesKey("auto_skip")
+        val LOW_DATA = booleanPreferencesKey("low_data")
+        val WATERMARK = booleanPreferencesKey("show_watermark")
+        val CLOCK = booleanPreferencesKey("show_clock")
+        val LOCK_ENABLED = booleanPreferencesKey("lock_enabled")
+        val LOCK_PIN = stringPreferencesKey("lock_pin")
+    }
+
+    val favoritesFlow: Flow<List<String>> = context.livefyDataStore.data.map { prefs ->
+        decodeStringList(prefs[Keys.FAVORITES])
+    }
+
+    val recentFlow: Flow<List<String>> = context.livefyDataStore.data.map { prefs ->
+        decodeStringList(prefs[Keys.RECENT])
+    }
+
+    val customPlaylistsFlow: Flow<List<CustomPlaylist>> = context.livefyDataStore.data.map { prefs ->
+        val raw = prefs[Keys.CUSTOM_PLAYLISTS] ?: return@map emptyList()
+        try {
+            val arr = JSONArray(raw)
+            (0 until arr.length()).map { idx ->
+                val obj = arr.getJSONObject(idx)
+                CustomPlaylist(
+                    id = obj.optString("id"),
+                    name = obj.optString("name"),
+                    url = obj.optString("url"),
+                    imageUrl = obj.optString("imageUrl")
+                )
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    val positionsFlow: Flow<Map<String, PlaybackPosition>> = context.livefyDataStore.data.map { prefs ->
+        val raw = prefs[Keys.POSITIONS] ?: return@map emptyMap()
+        try {
+            val obj = JSONObject(raw)
+            buildMap {
+                obj.keys().forEach { key ->
+                    val entry = obj.getJSONObject(key)
+                    put(
+                        key,
+                        PlaybackPosition(
+                            positionMs = entry.optLong("pos", 0L),
+                            durationMs = entry.optLong("dur", 0L)
+                        )
+                    )
+                }
+            }
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    val settingsFlow: Flow<AppSettings> = context.livefyDataStore.data.map { prefs ->
+        AppSettings(
+            autoPlay = prefs[Keys.AUTO_PLAY] ?: true,
+            autoSkipOnError = prefs[Keys.AUTO_SKIP] ?: false,
+            lowDataMode = prefs[Keys.LOW_DATA] ?: false,
+            showWatermark = prefs[Keys.WATERMARK] ?: true,
+            showClock = prefs[Keys.CLOCK] ?: false,
+            parentalLockEnabled = prefs[Keys.LOCK_ENABLED] ?: false,
+            parentalPin = prefs[Keys.LOCK_PIN] ?: ""
+        )
+    }
+
+    suspend fun toggleFavorite(channelName: String): Boolean {
+        var added = false
+        context.livefyDataStore.edit { prefs ->
+            val list = decodeStringList(prefs[Keys.FAVORITES]).toMutableList()
+            if (list.any { it.equals(channelName, ignoreCase = true) }) {
+                list.removeAll { it.equals(channelName, ignoreCase = true) }
+                added = false
+            } else {
+                list.add(channelName)
+                added = true
+            }
+            prefs[Keys.FAVORITES] = JSONArray(list).toString()
+        }
+        return added
+    }
+
+    suspend fun replaceFavorites(channelNames: List<String>) {
+        context.livefyDataStore.edit { prefs ->
+            prefs[Keys.FAVORITES] = JSONArray(channelNames.distinct()).toString()
+        }
+    }
+
+    suspend fun addRecent(channelName: String) {
+        context.livefyDataStore.edit { prefs ->
+            val list = decodeStringList(prefs[Keys.RECENT]).toMutableList()
+            list.remove(channelName)
+            list.add(0, channelName)
+            prefs[Keys.RECENT] = JSONArray(list.take(12)).toString()
+        }
+    }
+
+    suspend fun saveCustomPlaylist(playlist: CustomPlaylist) {
+        context.livefyDataStore.edit { prefs ->
+            val current = decodePlaylists(prefs[Keys.CUSTOM_PLAYLISTS]).toMutableList()
+            current.add(playlist)
+            prefs[Keys.CUSTOM_PLAYLISTS] = encodePlaylists(current)
+        }
+    }
+
+    suspend fun deleteCustomPlaylist(id: String) {
+        context.livefyDataStore.edit { prefs ->
+            val current = decodePlaylists(prefs[Keys.CUSTOM_PLAYLISTS]).filterNot { it.id == id }
+            prefs[Keys.CUSTOM_PLAYLISTS] = encodePlaylists(current)
+        }
+    }
+
+    suspend fun savePlaybackPosition(url: String, positionMs: Long, durationMs: Long) {
+        context.livefyDataStore.edit { prefs ->
+            val raw = prefs[Keys.POSITIONS]
+            val obj = try {
+                if (raw.isNullOrBlank()) JSONObject() else JSONObject(raw)
+            } catch (_: Exception) {
+                JSONObject()
+            }
+            obj.put(url, JSONObject().put("pos", positionMs).put("dur", durationMs))
+            prefs[Keys.POSITIONS] = obj.toString()
+        }
+    }
+
+    suspend fun clearHistory() {
+        context.livefyDataStore.edit { prefs ->
+            prefs.remove(Keys.RECENT)
+            prefs.remove(Keys.POSITIONS)
+        }
+    }
+
+    suspend fun updateSettings(transform: (AppSettings) -> AppSettings) {
+        context.livefyDataStore.edit { prefs ->
+            val current = AppSettings(
+                autoPlay = prefs[Keys.AUTO_PLAY] ?: true,
+                autoSkipOnError = prefs[Keys.AUTO_SKIP] ?: false,
+                lowDataMode = prefs[Keys.LOW_DATA] ?: false,
+                showWatermark = prefs[Keys.WATERMARK] ?: true,
+                showClock = prefs[Keys.CLOCK] ?: false,
+                parentalLockEnabled = prefs[Keys.LOCK_ENABLED] ?: false,
+                parentalPin = prefs[Keys.LOCK_PIN] ?: ""
+            )
+            val updated = transform(current)
+            prefs[Keys.AUTO_PLAY] = updated.autoPlay
+            prefs[Keys.AUTO_SKIP] = updated.autoSkipOnError
+            prefs[Keys.LOW_DATA] = updated.lowDataMode
+            prefs[Keys.WATERMARK] = updated.showWatermark
+            prefs[Keys.CLOCK] = updated.showClock
+            prefs[Keys.LOCK_ENABLED] = updated.parentalLockEnabled
+            prefs[Keys.LOCK_PIN] = updated.parentalPin
+        }
+    }
+
+    private fun decodeStringList(raw: String?): List<String> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            (0 until arr.length()).mapNotNull { arr.optString(it).takeIf { s -> s.isNotBlank() } }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun decodePlaylists(raw: String?): List<CustomPlaylist> {
+        if (raw.isNullOrBlank()) return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            (0 until arr.length()).map { idx ->
+                val obj = arr.getJSONObject(idx)
+                CustomPlaylist(
+                    id = obj.optString("id"),
+                    name = obj.optString("name"),
+                    url = obj.optString("url"),
+                    imageUrl = obj.optString("imageUrl")
+                )
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun encodePlaylists(list: List<CustomPlaylist>): String {
+        val arr = JSONArray()
+        list.forEach { pl ->
+            arr.put(
+                JSONObject()
+                    .put("id", pl.id)
+                    .put("name", pl.name)
+                    .put("url", pl.url)
+                    .put("imageUrl", pl.imageUrl)
+            )
+        }
+        return arr.toString()
+    }
+}

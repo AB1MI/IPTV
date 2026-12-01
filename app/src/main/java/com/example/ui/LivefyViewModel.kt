@@ -1,0 +1,861 @@
+package com.example.ui
+
+import android.graphics.Bitmap
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.ai.LivefyAiRepository
+import com.example.data.AppUpdateInfo
+import com.example.data.AppUpdateRepository
+import com.example.data.FavoriteChannel
+import com.example.data.FavoritesSyncRepository
+import com.example.data.M3uRepository
+import com.example.data.PreferencesRepository
+import com.example.model.AiSearchUiState
+import com.example.model.AppExperienceMode
+import com.example.model.AppSettings
+import com.example.model.AspectFitMode
+import com.example.model.Channel
+import com.example.model.ChannelCategory
+import com.example.model.CustomPlaylist
+import com.example.model.PlaybackPosition
+import com.example.model.SortMode
+import com.example.model.VideoAnalysisUiState
+import com.example.player.LivefyPlayerManager
+import com.example.player.PlayerRuntimeState
+import com.google.firebase.firestore.FirebaseFirestoreException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+
+private const val TAG = "LivefyViewModel"
+private const val STOP_TIMEOUT_MILLIS = 5_000L
+
+sealed interface FavoritesSyncUiState {
+    data object SignedOut : FavoritesSyncUiState
+    data object Loading : FavoritesSyncUiState
+    data class Synced(val items: List<FavoriteChannel>) : FavoritesSyncUiState
+    data class Error(val message: String) : FavoritesSyncUiState
+}
+
+data class LivefyUiState(
+    val isLoadingCatalog: Boolean = true,
+    val isLoadingMovies: Boolean = false,
+    val experienceMode: AppExperienceMode = AppExperienceMode.NATIVE_PLAYER,
+    val selectedCategory: ChannelCategory = ChannelCategory.LIVE,
+    val activeCustomPlaylistId: String? = null,
+    val sortMode: SortMode = SortMode.DEFAULT,
+    val searchQuery: String = "",
+    val aspectFitMode: AspectFitMode = AspectFitMode.FIT,
+    val currentChannel: Channel? = null,
+    val liveChannels: List<Channel> = emptyList(),
+    val mainChannels: List<Channel> = emptyList(),
+    val movieChannels: List<Channel> = emptyList(),
+    val customPlaylistChannels: Map<String, List<Channel>> = emptyMap(),
+    val favorites: List<String> = emptyList(),
+    val cloudFavorites: List<FavoriteChannel> = emptyList(),
+    val favoritesSyncStatus: FavoritesSyncUiState = FavoritesSyncUiState.SignedOut,
+    val recentNames: List<String> = emptyList(),
+    val customPlaylists: List<CustomPlaylist> = emptyList(),
+    val playbackPositions: Map<String, PlaybackPosition> = emptyMap(),
+    val settings: AppSettings = AppSettings(),
+    val isPinLocked: Boolean = false,
+    val pinError: String? = null,
+    val sleepRemainingSec: Int = 0,
+    val autoSkipCountdown: Int = 0,
+    val isFullscreen: Boolean = false,
+    val isAddSettingsOpen: Boolean = false,
+    val isSleepTimerOpen: Boolean = false,
+    val isVideoAnalyzerOpen: Boolean = false,
+    val availableUpdate: AppUpdateInfo? = null,
+    val isCheckingUpdate: Boolean = false,
+    val isUpdateBannerDismissed: Boolean = false,
+    val toastMessage: String? = null
+)
+
+class LivefyViewModel(
+    private val currentUserId: String?,
+    private val m3uRepo: M3uRepository,
+    private val prefsRepo: PreferencesRepository,
+    private val favoritesSyncRepo: FavoritesSyncRepository,
+    private val aiRepo: LivefyAiRepository,
+    val playerManager: LivefyPlayerManager,
+    private val updateRepo: AppUpdateRepository = AppUpdateRepository()
+) : ViewModel() {
+
+    val playerState: StateFlow<PlayerRuntimeState> = playerManager.state
+
+    val cloudFavoritesState: StateFlow<FavoritesSyncUiState> = if (currentUserId.isNullOrBlank()) {
+        MutableStateFlow<FavoritesSyncUiState>(FavoritesSyncUiState.SignedOut).asStateFlow()
+    } else {
+        favoritesSyncRepo
+            .observeFavorites(currentUserId)
+            .map<List<FavoriteChannel>, FavoritesSyncUiState> { FavoritesSyncUiState.Synced(it) }
+            .catch { error ->
+                val firestoreError = generateSequence(error) { it.cause }
+                    .filterIsInstance<FirebaseFirestoreException>()
+                    .firstOrNull()
+                if (firestoreError == null && error is CancellationException) throw error
+                val rootError = firestoreError ?: error
+                Log.w(TAG, "Error observing cloud favorites", rootError)
+                emit(FavoritesSyncUiState.Error(rootError.localizedMessage ?: "Failed to sync favorites"))
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
+                initialValue = FavoritesSyncUiState.Loading
+            )
+    }
+
+    private val _uiState = MutableStateFlow(LivefyUiState())
+    val uiState: StateFlow<LivefyUiState> = combine(
+        _uiState,
+        prefsRepo.favoritesFlow,
+        cloudFavoritesState,
+        prefsRepo.recentFlow,
+        prefsRepo.customPlaylistsFlow,
+        prefsRepo.positionsFlow,
+        prefsRepo.settingsFlow
+    ) { values ->
+        val base = values[0] as LivefyUiState
+        @Suppress("UNCHECKED_CAST")
+        val localFavorites = values[1] as List<String>
+        val cloudSyncState = values[2] as FavoritesSyncUiState
+        @Suppress("UNCHECKED_CAST")
+        val recent = values[3] as List<String>
+        @Suppress("UNCHECKED_CAST")
+        val playlists = values[4] as List<CustomPlaylist>
+        @Suppress("UNCHECKED_CAST")
+        val positions = values[5] as Map<String, PlaybackPosition>
+        val settings = values[6] as AppSettings
+
+        val syncedItems = (cloudSyncState as? FavoritesSyncUiState.Synced)?.items.orEmpty()
+        val effectiveFavorites = if (cloudSyncState is FavoritesSyncUiState.Synced) {
+            syncedItems.map { it.channelName }
+        } else {
+            localFavorites
+        }
+
+        base.copy(
+            favorites = effectiveFavorites,
+            cloudFavorites = syncedItems,
+            favoritesSyncStatus = cloudSyncState,
+            recentNames = recent,
+            customPlaylists = playlists,
+            playbackPositions = positions,
+            settings = settings
+        )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, LivefyUiState())
+
+    private val _aiSearchState = MutableStateFlow<AiSearchUiState>(AiSearchUiState.Idle)
+    val aiSearchState: StateFlow<AiSearchUiState> = _aiSearchState.asStateFlow()
+
+    private val _videoAnalysisState = MutableStateFlow<VideoAnalysisUiState>(VideoAnalysisUiState.Idle)
+    val videoAnalysisState: StateFlow<VideoAnalysisUiState> = _videoAnalysisState.asStateFlow()
+
+    private val _capturedFramePreview = MutableStateFlow<Bitmap?>(null)
+    val capturedFramePreview: StateFlow<Bitmap?> = _capturedFramePreview.asStateFlow()
+
+    private var sleepTimerJob: Job? = null
+    private var autoSkipJob: Job? = null
+    private var videoAnalysisJob: Job? = null
+    private var initialPinChecked = false
+    private var initialAutoPlayDone = false
+    private var startupProbeRemaining = 0
+    private var localMigrationAttempted = false
+
+    init {
+        observeSettingsEffects()
+        observePlayerErrors()
+        observeCloudMirror()
+        startProgressPolling()
+        loadAllPlaylists()
+        checkForAppUpdate(manual = false)
+    }
+
+    fun checkForAppUpdate(manual: Boolean = false) {
+        if (_uiState.value.isCheckingUpdate) return
+        _uiState.value = _uiState.value.copy(isCheckingUpdate = true)
+        viewModelScope.launch {
+            val result = updateRepo.checkForUpdate()
+            result.onSuccess { info ->
+                _uiState.value = _uiState.value.copy(
+                    isCheckingUpdate = false,
+                    availableUpdate = info,
+                    isUpdateBannerDismissed = if (manual && info != null) false else _uiState.value.isUpdateBannerDismissed,
+                    toastMessage = when {
+                        manual && info != null -> "Update v${info.versionName} available!"
+                        manual -> "You're already on the latest version."
+                        else -> _uiState.value.toastMessage
+                    }
+                )
+            }.onFailure {
+                _uiState.value = _uiState.value.copy(
+                    isCheckingUpdate = false,
+                    toastMessage = if (manual) "Unable to check for updates right now." else _uiState.value.toastMessage
+                )
+            }
+        }
+    }
+
+    fun dismissUpdateBanner() {
+        _uiState.value = _uiState.value.copy(isUpdateBannerDismissed = true)
+    }
+
+    private fun observeSettingsEffects() {
+        viewModelScope.launch {
+            prefsRepo.settingsFlow.collect { settings ->
+                playerManager.setLowDataMode(settings.lowDataMode)
+                if (!initialPinChecked) {
+                    initialPinChecked = true
+                    if (settings.parentalLockEnabled && settings.parentalPin.length == 4) {
+                        _uiState.value = _uiState.value.copy(isPinLocked = true)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun observeCloudMirror() {
+        val uid = currentUserId?.takeIf { it.isNotBlank() } ?: return
+        viewModelScope.launch {
+            favoritesSyncRepo.registerSignedInUserTelemetry(uid)
+        }
+        viewModelScope.launch {
+            cloudFavoritesState.collect { syncState ->
+                if (syncState is FavoritesSyncUiState.Synced) {
+                    prefsRepo.replaceFavorites(syncState.items.map { it.channelName })
+                }
+            }
+        }
+    }
+
+    private fun observePlayerErrors() {
+        viewModelScope.launch {
+            playerState.collect { pState ->
+                if (pState.isPlaying) {
+                    startupProbeRemaining = 0
+                }
+                if (pState.hasError) {
+                    if (startupProbeRemaining > 0) {
+                        startupProbeRemaining--
+                        val current = _uiState.value.currentChannel
+                        val allLive = _uiState.value.liveChannels + _uiState.value.mainChannels
+                        if (allLive.isNotEmpty()) {
+                            val nextChannel = if (current != null && _uiState.value.liveChannels.contains(current) && startupProbeRemaining <= 4 && _uiState.value.mainChannels.isNotEmpty()) {
+                                _uiState.value.mainChannels.first()
+                            } else {
+                                val idx = allLive.indexOfFirst { it.id == current?.id }
+                                allLive[(idx + 1) % allLive.size]
+                            }
+                            selectChannel(nextChannel, fromUser = false)
+                        }
+                    } else if (uiState.value.settings.autoSkipOnError) {
+                        if (autoSkipJob?.isActive != true) {
+                            startAutoSkipCountdown()
+                        }
+                    }
+                } else {
+                    autoSkipJob?.cancel()
+                    if (_uiState.value.autoSkipCountdown != 0) {
+                        _uiState.value = _uiState.value.copy(autoSkipCountdown = 0)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun startProgressPolling() {
+        viewModelScope.launch {
+            var tick = 0
+            while (isActive) {
+                delay(1000L)
+                val state = uiState.value
+                val ch = state.currentChannel
+                if (state.experienceMode == AppExperienceMode.NATIVE_PLAYER && ch != null) {
+                    playerManager.pollProgress()
+                    tick++
+                    if (ch.isMovie && tick % 5 == 0) {
+                        val p = playerManager.state.value
+                        if (p.currentPositionMs > 5_000L && p.durationMs > 0L) {
+                            prefsRepo.savePlaybackPosition(ch.streamUrl, p.currentPositionMs, p.durationMs)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fun loadAllPlaylists(forceRefresh: Boolean = false) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoadingCatalog = true)
+            try {
+                val (live, main) = m3uRepo.loadCorePlaylists()
+                _uiState.value = _uiState.value.copy(
+                    liveChannels = live,
+                    mainChannels = main,
+                    isLoadingCatalog = false
+                )
+
+                if ((!initialAutoPlayDone || forceRefresh) && !_uiState.value.isPinLocked) {
+                    val candidates = (live.take(4) + main.take(6))
+                    val playableFirst = candidates.firstOrNull { ch ->
+                        playerManager.isChannelPlayable(ch.streamUrl, ch.userAgent, ch.referrer)
+                    } ?: main.firstOrNull() ?: live.firstOrNull()
+                    if (playableFirst != null && (_uiState.value.currentChannel == null || forceRefresh)) {
+                        initialAutoPlayDone = true
+                        startupProbeRemaining = 6
+                        selectChannel(playableFirst, fromUser = false)
+                    }
+                }
+
+                // Load Movies & enrich posters asynchronously
+                _uiState.value = _uiState.value.copy(isLoadingMovies = true)
+                val movies = m3uRepo.loadMoviesPlaylist()
+                _uiState.value = _uiState.value.copy(
+                    movieChannels = movies,
+                    isLoadingMovies = false
+                )
+
+                if (!localMigrationAttempted) {
+                    localMigrationAttempted = true
+                    migrateLocalFavoritesIfNeeded(live + main + movies)
+                }
+
+                if (movies.isNotEmpty()) {
+                    val enriched = m3uRepo.enrichMoviesWithTmdb(movies, maxLookups = 50)
+                    _uiState.value = _uiState.value.copy(movieChannels = enriched)
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed loading playlists", e)
+                _uiState.value = _uiState.value.copy(
+                    isLoadingCatalog = false,
+                    isLoadingMovies = false,
+                    toastMessage = "Could not load channel list. Tap Refresh to retry."
+                )
+            }
+        }
+    }
+
+    private suspend fun migrateLocalFavoritesIfNeeded(catalog: List<Channel>) {
+        val uid = currentUserId?.takeIf { it.isNotBlank() } ?: return
+        val localNames = prefsRepo.favoritesFlow.first()
+        if (localNames.isEmpty()) return
+        val matched = localNames.mapNotNull { name ->
+            catalog.firstOrNull { it.name.equals(name, ignoreCase = true) }
+        }
+        if (matched.isNotEmpty()) {
+            favoritesSyncRepo.syncLocalChannelsToCloud(uid, matched)
+        }
+    }
+
+    fun filteredChannelsFor(state: LivefyUiState): List<Channel> {
+        val baseList: List<Channel> = when {
+            state.activeCustomPlaylistId != null ->
+                state.customPlaylistChannels[state.activeCustomPlaylistId].orEmpty()
+
+            state.selectedCategory == ChannelCategory.LIVE ->
+                state.liveChannels + state.mainChannels
+
+            state.selectedCategory == ChannelCategory.MOVIES ->
+                state.movieChannels
+
+            state.selectedCategory == ChannelCategory.FAVORITES -> {
+                val all = (state.liveChannels + state.mainChannels + state.movieChannels + state.customPlaylistChannels.values.flatten())
+                    .distinctBy { it.name.lowercase() }
+                if (state.cloudFavorites.isNotEmpty()) {
+                    state.cloudFavorites.map { fav ->
+                        all.firstOrNull { it.name.equals(fav.channelName, ignoreCase = true) }
+                            ?: fav.toChannel()
+                    }
+                } else {
+                    all.filter { ch -> state.favorites.any { it.equals(ch.name, ignoreCase = true) } }
+                }
+            }
+
+            else -> {
+                val key = state.selectedCategory.key.lowercase()
+                (state.liveChannels + state.mainChannels).filter { ch ->
+                    ch.group.lowercase().contains(key) ||
+                        (key == "bangla" && (
+                            ch.name.lowercase().contains("bangla") ||
+                                ch.group.lowercase().contains("bd") ||
+                                ch.name.lowercase().contains("somoy") ||
+                                ch.name.lowercase().contains("jamuna") ||
+                                ch.name.lowercase().contains("channel i")
+                            ))
+                }
+            }
+        }
+
+        val query = state.searchQuery.trim().lowercase()
+        val searched = if (query.isEmpty()) {
+            baseList
+        } else {
+            val pool = if (state.activeCustomPlaylistId != null) {
+                baseList
+            } else {
+                (state.liveChannels + state.mainChannels + state.movieChannels + state.cloudFavorites.map { it.toChannel() })
+                    .distinctBy { "${it.name}_${it.streamUrl}" }
+            }
+            pool.filter {
+                it.name.lowercase().contains(query) || it.group.lowercase().contains(query)
+            }
+        }
+
+        return when (state.sortMode) {
+            SortMode.DEFAULT -> searched
+            SortMode.NAME_ASC -> searched.sortedBy { it.name.lowercase() }
+            SortMode.NAME_DESC -> searched.sortedByDescending { it.name.lowercase() }
+        }
+    }
+
+    fun fullCatalog(): List<Channel> {
+        val s = uiState.value
+        val customAll = s.customPlaylistChannels.values.flatten()
+        return (s.liveChannels + s.mainChannels + s.movieChannels + customAll)
+            .distinctBy { "${it.name}_${it.streamUrl}" }
+    }
+
+    fun recentChannels(state: LivefyUiState): List<Channel> {
+        val all = (state.liveChannels + state.mainChannels + state.movieChannels)
+        return state.recentNames.mapNotNull { name -> all.firstOrNull { it.name == name } }
+    }
+
+    fun selectCategory(category: ChannelCategory) {
+        _uiState.value = _uiState.value.copy(
+            selectedCategory = category,
+            activeCustomPlaylistId = null
+        )
+    }
+
+    fun selectCustomPlaylist(playlist: CustomPlaylist) {
+        _uiState.value = _uiState.value.copy(activeCustomPlaylistId = playlist.id)
+        if (_uiState.value.customPlaylistChannels[playlist.id].isNullOrEmpty()) {
+            viewModelScope.launch {
+                val loaded = m3uRepo.loadCustomPlaylist(playlist.url, playlist.id)
+                val map = _uiState.value.customPlaylistChannels.toMutableMap()
+                map[playlist.id] = loaded
+                _uiState.value = _uiState.value.copy(
+                    customPlaylistChannels = map,
+                    toastMessage = if (loaded.isEmpty()) "No playable channels found in ${playlist.name}" else "${playlist.name}: ${loaded.size} channels loaded"
+                )
+            }
+        }
+    }
+
+    fun updateSearchQuery(query: String) {
+        _uiState.value = _uiState.value.copy(searchQuery = query)
+        if (query.isBlank() && _aiSearchState.value !is AiSearchUiState.Idle) {
+            _aiSearchState.value = AiSearchUiState.Idle
+        }
+    }
+
+    fun cycleSortMode() {
+        val next = when (_uiState.value.sortMode) {
+            SortMode.DEFAULT -> SortMode.NAME_ASC
+            SortMode.NAME_ASC -> SortMode.NAME_DESC
+            SortMode.NAME_DESC -> SortMode.DEFAULT
+        }
+        _uiState.value = _uiState.value.copy(sortMode = next)
+    }
+
+    fun cycleAspectFitMode() {
+        val next = when (_uiState.value.aspectFitMode) {
+            AspectFitMode.FIT -> AspectFitMode.ZOOM
+            AspectFitMode.ZOOM -> AspectFitMode.STRETCH
+            AspectFitMode.STRETCH -> AspectFitMode.FIT
+        }
+        _uiState.value = _uiState.value.copy(aspectFitMode = next)
+    }
+
+    fun setExperienceMode(mode: AppExperienceMode) {
+        if (mode == _uiState.value.experienceMode) return
+        _uiState.value = _uiState.value.copy(experienceMode = mode)
+        if (mode == AppExperienceMode.WEB_SUITE) {
+            playerManager.stop()
+        } else if (mode == AppExperienceMode.NATIVE_PLAYER) {
+            val ch = _uiState.value.currentChannel
+            if (ch != null && uiState.value.settings.autoPlay && !_uiState.value.isPinLocked) {
+                retryCurrentStream()
+            }
+        }
+    }
+
+    fun selectChannel(channel: Channel, fromUser: Boolean = true) {
+        if (_uiState.value.isPinLocked) {
+            _uiState.value = _uiState.value.copy(toastMessage = "Unlock Parental PIN to switch channels.")
+            return
+        }
+        if (fromUser) {
+            startupProbeRemaining = 0
+        }
+        autoSkipJob?.cancel()
+        _uiState.value = _uiState.value.copy(
+            currentChannel = channel,
+            autoSkipCountdown = 0
+        )
+
+        val savedPos = if (channel.isMovie) {
+            uiState.value.playbackPositions[channel.streamUrl]?.positionMs ?: 0L
+        } else {
+            0L
+        }
+
+        playerManager.playStream(
+            url = channel.streamUrl,
+            autoPlay = uiState.value.settings.autoPlay,
+            resumeMs = savedPos,
+            userAgent = channel.userAgent,
+            referrer = channel.referrer
+        )
+        viewModelScope.launch {
+            prefsRepo.addRecent(channel.name)
+        }
+    }
+
+    fun retryCurrentStream() {
+        val ch = _uiState.value.currentChannel ?: return
+        startupProbeRemaining = 0
+        autoSkipJob?.cancel()
+        _uiState.value = _uiState.value.copy(autoSkipCountdown = 0)
+        playerManager.playStream(
+            url = ch.streamUrl,
+            autoPlay = true,
+            userAgent = ch.userAgent,
+            referrer = ch.referrer
+        )
+    }
+
+    fun nextChannel() {
+        val list = filteredChannelsFor(uiState.value)
+        if (list.isEmpty()) return
+        val current = _uiState.value.currentChannel
+        val idx = list.indexOfFirst { it.id == current?.id }
+        val next = list[(idx + 1) % list.size]
+        selectChannel(next)
+    }
+
+    fun previousChannel() {
+        val list = filteredChannelsFor(uiState.value)
+        if (list.isEmpty()) return
+        val current = _uiState.value.currentChannel
+        val idx = list.indexOfFirst { it.id == current?.id }
+        val prev = if (idx <= 0) list.last() else list[idx - 1]
+        selectChannel(prev)
+    }
+
+    private fun startAutoSkipCountdown() {
+        autoSkipJob?.cancel()
+        autoSkipJob = viewModelScope.launch {
+            for (sec in 3 downTo 1) {
+                _uiState.value = _uiState.value.copy(autoSkipCountdown = sec)
+                delay(1000L)
+            }
+            _uiState.value = _uiState.value.copy(autoSkipCountdown = 0)
+            nextChannel()
+        }
+    }
+
+    fun toggleFavorite(channel: Channel) {
+        val currentlyFav = uiState.value.favorites.any { it.equals(channel.name, ignoreCase = true) }
+        val targetFav = !currentlyFav
+        val uid = currentUserId?.takeIf { it.isNotBlank() }
+        viewModelScope.launch {
+            if (uid == null) {
+                val added = prefsRepo.toggleFavorite(channel.name)
+                _uiState.value = _uiState.value.copy(
+                    toastMessage = if (added) {
+                        "Saved ${channel.name} to Favorites (sign in to cloud sync)"
+                    } else {
+                        "Removed ${channel.name} from Favorites"
+                    }
+                )
+            } else {
+                val result = favoritesSyncRepo.setFavorite(uid, channel, favorited = targetFav)
+                if (result.isSuccess) {
+                    _uiState.value = _uiState.value.copy(
+                        toastMessage = if (targetFav) {
+                            "Saved ${channel.name} to Cloud Favorites"
+                        } else {
+                            "Removed ${channel.name} from Cloud Favorites"
+                        }
+                    )
+                } else {
+                    val errMsg = result.exceptionOrNull()?.localizedMessage ?: "Cloud sync failed"
+                    _uiState.value = _uiState.value.copy(
+                        toastMessage = "Could not sync favorite: $errMsg"
+                    )
+                }
+            }
+        }
+    }
+
+    fun playSingleStreamUrl(url: String, title: String) {
+        val cleanUrl = url.trim()
+        if (!cleanUrl.startsWith("http://") && !cleanUrl.startsWith("https://")) {
+            _uiState.value = _uiState.value.copy(toastMessage = "Please enter a valid http:// or https:// stream URL.")
+            return
+        }
+        val customChannel = Channel(
+            id = "custom_${cleanUrl.hashCode()}",
+            name = title.trim().ifBlank { "Custom Stream" },
+            logoUrl = M3uRepository.DEFAULT_CHANNEL_LOGO,
+            streamUrl = cleanUrl,
+            group = "Custom",
+            isLive = true,
+            isMovie = cleanUrl.endsWith(".mp4", true) || cleanUrl.endsWith(".mkv", true)
+        )
+        _uiState.value = _uiState.value.copy(isAddSettingsOpen = false)
+        selectChannel(customChannel)
+    }
+
+    fun addCustomPlaylist(name: String, url: String, imageUrl: String) {
+        val cleanName = name.trim()
+        val cleanUrl = url.trim()
+        if (cleanName.isBlank() || (!cleanUrl.startsWith("http://") && !cleanUrl.startsWith("https://"))) {
+            _uiState.value = _uiState.value.copy(toastMessage = "Enter a playlist name and a valid http(s) M3U URL.")
+            return
+        }
+        val playlist = CustomPlaylist(
+            id = "pl_${System.currentTimeMillis()}",
+            name = cleanName,
+            url = cleanUrl,
+            imageUrl = imageUrl.trim()
+        )
+        viewModelScope.launch {
+            prefsRepo.saveCustomPlaylist(playlist)
+            _uiState.value = _uiState.value.copy(
+                isAddSettingsOpen = false,
+                toastMessage = "Saved playlist \"$cleanName\""
+            )
+            selectCustomPlaylist(playlist)
+        }
+    }
+
+    fun deleteCustomPlaylist(id: String) {
+        viewModelScope.launch {
+            prefsRepo.deleteCustomPlaylist(id)
+            if (_uiState.value.activeCustomPlaylistId == id) {
+                _uiState.value = _uiState.value.copy(activeCustomPlaylistId = null)
+            }
+            _uiState.value = _uiState.value.copy(toastMessage = "Playlist deleted")
+        }
+    }
+
+    fun startSleepTimer(minutes: Int) {
+        sleepTimerJob?.cancel()
+        _uiState.value = _uiState.value.copy(isSleepTimerOpen = false)
+        if (minutes <= 0) {
+            _uiState.value = _uiState.value.copy(
+                sleepRemainingSec = 0,
+                toastMessage = "Sleep timer cancelled"
+            )
+            return
+        }
+        sleepTimerJob = viewModelScope.launch {
+            var remaining = minutes * 60
+            _uiState.value = _uiState.value.copy(
+                sleepRemainingSec = remaining,
+                toastMessage = "Sleep timer set for $minutes min"
+            )
+            while (remaining > 0 && isActive) {
+                delay(1000L)
+                remaining--
+                _uiState.value = _uiState.value.copy(sleepRemainingSec = remaining)
+            }
+            if (remaining == 0) {
+                playerManager.pause()
+                _uiState.value = _uiState.value.copy(toastMessage = "Sleep timer ended — playback paused")
+            }
+        }
+    }
+
+    fun verifyPin(pin: String) {
+        val savedPin = uiState.value.settings.parentalPin
+        if (pin == savedPin || savedPin.isBlank()) {
+            _uiState.value = _uiState.value.copy(
+                isPinLocked = false,
+                pinError = null
+            )
+            if (_uiState.value.currentChannel == null) {
+                val first = _uiState.value.liveChannels.firstOrNull() ?: _uiState.value.mainChannels.firstOrNull()
+                if (first != null) selectChannel(first)
+            }
+        } else {
+            _uiState.value = _uiState.value.copy(pinError = "Incorrect PIN. Try again.")
+        }
+    }
+
+    fun updateSetting(transform: (AppSettings) -> AppSettings) {
+        viewModelScope.launch {
+            prefsRepo.updateSettings(transform)
+        }
+    }
+
+    fun setParentalPin(pin: String) {
+        if (pin.length != 4 || !pin.all { it.isDigit() }) {
+            _uiState.value = _uiState.value.copy(toastMessage = "PIN must be 4 digits.")
+            return
+        }
+        viewModelScope.launch {
+            prefsRepo.updateSettings {
+                it.copy(parentalLockEnabled = true, parentalPin = pin)
+            }
+            _uiState.value = _uiState.value.copy(toastMessage = "Parental PIN enabled")
+        }
+    }
+
+    fun disableParentalLock() {
+        viewModelScope.launch {
+            prefsRepo.updateSettings {
+                it.copy(parentalLockEnabled = false, parentalPin = "")
+            }
+            _uiState.value = _uiState.value.copy(
+                isPinLocked = false,
+                toastMessage = "Parental Lock disabled"
+            )
+        }
+    }
+
+    fun clearHistory() {
+        viewModelScope.launch {
+            prefsRepo.clearHistory()
+            _uiState.value = _uiState.value.copy(toastMessage = "Watch history cleared")
+        }
+    }
+
+    fun setFullscreen(enabled: Boolean) {
+        _uiState.value = _uiState.value.copy(isFullscreen = enabled)
+    }
+
+    fun setAddSettingsOpen(open: Boolean) {
+        _uiState.value = _uiState.value.copy(isAddSettingsOpen = open)
+    }
+
+    fun setSleepTimerOpen(open: Boolean) {
+        _uiState.value = _uiState.value.copy(isSleepTimerOpen = open)
+    }
+
+    fun dismissVideoAnalyzer() {
+        videoAnalysisJob?.cancel()
+        _uiState.value = _uiState.value.copy(isVideoAnalyzerOpen = false)
+    }
+
+    fun clearAiSearch() {
+        _aiSearchState.value = AiSearchUiState.Idle
+    }
+
+    fun consumeToast() {
+        _uiState.value = _uiState.value.copy(toastMessage = null)
+    }
+
+    // Fast AI Channel Discovery powered by gemini-3.1-flash-lite
+    fun runAiChannelSearch(rawQuery: String? = null) {
+        val query = (rawQuery ?: _uiState.value.searchQuery).trim()
+        if (query.isBlank()) {
+            _uiState.value = _uiState.value.copy(toastMessage = "Type a genre, sport, language, or channel to search with AI.")
+            return
+        }
+        val catalog = fullCatalog()
+        if (catalog.isEmpty()) {
+            _uiState.value = _uiState.value.copy(toastMessage = "Channel catalog is still loading. Try again in a moment.")
+            return
+        }
+
+        _uiState.value = _uiState.value.copy(searchQuery = query)
+        _aiSearchState.value = AiSearchUiState.Loading
+        viewModelScope.launch {
+            try {
+                val result = aiRepo.searchChannelsWithAi(query, catalog)
+                val byLowerName = catalog.associateBy { it.name.lowercase() }
+                val matched = result.matchedNames.mapNotNull { name ->
+                    byLowerName[name.lowercase()]
+                        ?: catalog.firstOrNull {
+                            it.name.contains(name, ignoreCase = true) ||
+                                name.contains(it.name, ignoreCase = true)
+                        }
+                }.distinctBy { "${it.name}_${it.streamUrl}" }
+
+                _aiSearchState.value = AiSearchUiState.Results(
+                    query = query,
+                    summary = result.summary,
+                    matchedChannels = matched
+                )
+            } catch (e: Exception) {
+                Log.e(TAG, "AI channel search error", e)
+                _aiSearchState.value = AiSearchUiState.Error(
+                    e.localizedMessage ?: "AI channel search failed. Please check your connection and try again."
+                )
+            }
+        }
+    }
+
+    // Live Video Content Analyzer powered by gemini-4-neon
+    fun analyzeCurrentVideo(
+        userQuestion: String? = null,
+        overrideChannelName: String? = null,
+        overrideChannelGroup: String? = null
+    ) {
+        val activeChannel = _uiState.value.currentChannel ?: overrideChannelName?.let {
+            Channel(
+                id = "web_${it.hashCode()}",
+                name = it,
+                logoUrl = M3uRepository.DEFAULT_CHANNEL_LOGO,
+                streamUrl = "",
+                group = overrideChannelGroup ?: "Live TV",
+                isLive = true,
+                isMovie = false
+            )
+        }
+        val frame = if (_uiState.value.experienceMode == AppExperienceMode.NATIVE_PLAYER) {
+            playerManager.captureCurrentFrame()
+        } else {
+            null
+        }
+        _capturedFramePreview.value = frame
+        _uiState.value = _uiState.value.copy(isVideoAnalyzerOpen = true)
+        _videoAnalysisState.value = VideoAnalysisUiState.Loading
+
+        videoAnalysisJob?.cancel()
+        videoAnalysisJob = viewModelScope.launch {
+            try {
+                var finalText = ""
+                aiRepo.analyzeVideoContentStream(
+                    capturedFrame = frame,
+                    channel = activeChannel,
+                    userQuestion = userQuestion
+                ).collect { partial ->
+                    finalText = partial
+                    _videoAnalysisState.value = VideoAnalysisUiState.Streaming(partial)
+                }
+                _videoAnalysisState.value = VideoAnalysisUiState.Success(finalText)
+            } catch (e: Exception) {
+                Log.e(TAG, "Video analysis error", e)
+                _videoAnalysisState.value = VideoAnalysisUiState.Error(
+                    e.localizedMessage ?: "Unable to analyze video content right now."
+                )
+            }
+        }
+    }
+
+    override fun onCleared() {
+        sleepTimerJob?.cancel()
+        autoSkipJob?.cancel()
+        videoAnalysisJob?.cancel()
+        playerManager.release()
+        super.onCleared()
+    }
+}

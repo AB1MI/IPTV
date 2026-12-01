@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Livefy IPTV</string>
+    <string name="tagline_ad_free">Ad-Free</string>
+    <string name="tab_native_player">Cinema Player</string>
+    <string name="tab_web_suite">Web Suite</string>
+    <string name="search_placeholder">Search channels, sports, news, or movies...</string>
+    <string name="ai_find_label">AI Find</string>
+    <string name="ai_analyze_label">Analyze Video</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_timer">Timer</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_next_channel">Next Channel</string>
+    <string name="stream_unavailable">Stream Unavailable</string>
+    <string name="parental_unlock_title">Enter 4-Digit PIN to Unlock</string>
+    <string name="app_web_url" translatable="false">https://livefyiptv.web.app</string>
+    <string name="app_github_pages_url" translatable="false">https://girlsab.github.io/LivefyIPTV</string>
+    <string name="app_firebase_url" translatable="false">https://livefyiptv.firebaseapp.com</string>
+</resources>

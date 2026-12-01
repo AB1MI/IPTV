@@ -1,0 +1,25 @@
+name: Deploy Livefy IPTV to Firebase Hosting
+
+on:
+  push:
+    branches:
+      - AB
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  deploy_firebase_hosting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Firebase Hosting (livefyiptv.web.app & livefyiptv.firebaseapp.com)
+        if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: gen-lang-client-0569752142

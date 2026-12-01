@@ -1,0 +1,76 @@
+{
+  "service": "Livefy IPTV Multi-Platform Suite",
+  "checkedAt": "2026-12-01T18:00:00Z",
+  "uptimePercent": 100.0,
+  "downtimeMinutes30d": 0,
+  "incidentCount": 0,
+  "overallStatus": "operational",
+  "endpoints": [
+    {
+      "id": "home",
+      "name": "Portal Home (/)",
+      "url": "https://girlsab.github.io/LivefyIPTV/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 142
+    },
+    {
+      "id": "web",
+      "name": "Web Player (/WEB)",
+      "url": "https://girlsab.github.io/LivefyIPTV/WEB/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 158
+    },
+    {
+      "id": "apps",
+      "name": "Apps Hub (/APPs)",
+      "url": "https://girlsab.github.io/LivefyIPTV/APPs/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 149
+    },
+    {
+      "id": "roadmap",
+      "name": "Roadmap (/RoadMap)",
+      "url": "https://girlsab.github.io/LivefyIPTV/RoadMap/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 151
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase Hosting",
+      "url": "https://livefyiptv.web.app/",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 118
+    },
+    {
+      "id": "proxy",
+      "name": "HLS Stream Proxy",
+      "url": "https://white-meadow-5b0f.sksuruj345.workers.dev",
+      "status": "up",
+      "httpCode": 200,
+      "latencyMs": 195
+    }
+  ],
+  "history": [
+    { "ts": "2026-12-01T15:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 154 },
+    { "ts": "2026-12-01T16:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 149 },
+    { "ts": "2026-12-01T17:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 152 },
+    { "ts": "2026-12-01T18:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 152 }
+  ],
+  "github": {
+    "latestTag": "v1.1.01",
+    "totalReleaseDownloads": 0,
+    "perPlatformDownloads": {
+      "android": 0,
+      "windows": 0,
+      "macos": 0,
+      "linux": 0,
+      "ios": 0,
+      "web": 0
+    }
+  }
+}
