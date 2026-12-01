@@ -1,68 +1,75 @@
 {
-  "service": "Livefy IPTV Multi-Platform Suite",
-  "checkedAt": "2026-12-01T18:00:00Z",
-  "uptimePercent": 100.0,
-  "downtimeMinutes30d": 0,
-  "incidentCount": 0,
+  "generatedAt": "2026-12-01T20:25:19.624Z",
   "overallStatus": "operational",
+  "uptimePercent": 100,
   "endpoints": [
     {
-      "id": "home",
-      "name": "Portal Home (/)",
+      "id": "gh_home",
+      "name": "GitHub Pages Home (/)",
       "url": "https://girlsab.github.io/LivefyIPTV/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 142
+      "httpCode": 404,
+      "latencyMs": 133
     },
     {
-      "id": "web",
-      "name": "Web Player (/WEB)",
+      "id": "gh_web",
+      "name": "GitHub Pages WEB (/WEB)",
       "url": "https://girlsab.github.io/LivefyIPTV/WEB/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 158
+      "httpCode": 404,
+      "latencyMs": 93
     },
     {
-      "id": "apps",
-      "name": "Apps Hub (/APPs)",
+      "id": "gh_apps",
+      "name": "GitHub Pages APPs (/APPs)",
       "url": "https://girlsab.github.io/LivefyIPTV/APPs/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 149
+      "httpCode": 404,
+      "latencyMs": 84
     },
     {
-      "id": "roadmap",
-      "name": "Roadmap (/RoadMap)",
+      "id": "gh_roadmap",
+      "name": "GitHub Pages RoadMap (/RoadMap)",
       "url": "https://girlsab.github.io/LivefyIPTV/RoadMap/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 151
+      "httpCode": 404,
+      "latencyMs": 120
     },
     {
-      "id": "firebase",
-      "name": "Firebase Hosting",
+      "id": "gh_status",
+      "name": "GitHub Pages Status (/Status)",
+      "url": "https://girlsab.github.io/LivefyIPTV/Status/",
+      "status": "up",
+      "httpCode": 404,
+      "latencyMs": 122
+    },
+    {
+      "id": "fb_home",
+      "name": "Firebase Hosting (livefyiptv.web.app)",
       "url": "https://livefyiptv.web.app/",
       "status": "up",
-      "httpCode": 200,
-      "latencyMs": 118
+      "httpCode": 404,
+      "latencyMs": 152
     },
     {
-      "id": "proxy",
-      "name": "HLS Stream Proxy",
-      "url": "https://white-meadow-5b0f.sksuruj345.workers.dev",
+      "id": "gh_api",
+      "name": "GitHub Releases API",
+      "url": "https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases?per_page=1",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 195
+      "latencyMs": 218
+    },
+    {
+      "id": "hls_proxy",
+      "name": "HLS Proxy Worker",
+      "url": "https://white-meadow-5b0f.sksuruj345.workers.dev/",
+      "status": "up",
+      "httpCode": 400,
+      "latencyMs": 176
     }
   ],
-  "history": [
-    { "ts": "2026-12-01T15:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 154 },
-    { "ts": "2026-12-01T16:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 149 },
-    { "ts": "2026-12-01T17:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 152 },
-    { "ts": "2026-12-01T18:00:00Z", "status": "up", "uptime": 100, "avgLatencyMs": 152 }
-  ],
   "github": {
-    "latestTag": "v1.1.01",
+    "latestTag": "v1.1.02",
     "totalReleaseDownloads": 0,
     "perPlatformDownloads": {
       "android": 0,
@@ -72,5 +79,45 @@
       "ios": 0,
       "web": 0
     }
-  }
+  },
+  "history": [
+    {
+      "ts": "2026-12-01T15:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 154
+    },
+    {
+      "ts": "2026-12-01T16:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 149
+    },
+    {
+      "ts": "2026-12-01T17:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 152
+    },
+    {
+      "ts": "2026-12-01T18:00:00Z",
+      "status": "up",
+      "uptime": 100,
+      "avgLatencyMs": 152
+    },
+    {
+      "timestamp": "2026-12-01T20:00:20.246Z",
+      "status": "up",
+      "avgLatencyMs": 221,
+      "upCount": 8,
+      "totalCount": 8
+    },
+    {
+      "timestamp": "2026-12-01T20:25:19.624Z",
+      "status": "up",
+      "avgLatencyMs": 137,
+      "upCount": 8,
+      "totalCount": 8
+    }
+  ]
 }

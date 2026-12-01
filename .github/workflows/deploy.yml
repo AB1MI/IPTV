@@ -25,9 +25,19 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare static web bundle
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         run: |
           mkdir -p _site
           cp -r public/. _site/
+          if [ -n "$FIREBASE_WEB_API_KEY" ]; then
+            node -e "
+              const fs = require('fs');
+              const cfg = JSON.parse(fs.readFileSync('public/firebase-config.example.json', 'utf8'));
+              cfg.apiKey = process.env.FIREBASE_WEB_API_KEY;
+              fs.writeFileSync('_site/firebase-config.json', JSON.stringify(cfg, null, 2) + '\n');
+            "
+          fi
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

@@ -1,8 +1,7 @@
 'use strict';
 
 (function () {
-  const FIREBASE_CONFIG = {
-    apiKey: 'AIzaSyAO4ryXGTUXPvRy2M7A4Cadzv1izKfohI8',
+  const FIREBASE_BASE_CONFIG = {
     authDomain: 'livefyiptv.firebaseapp.com',
     projectId: 'gen-lang-client-0569752142',
     storageBucket: 'gen-lang-client-0569752142.firebasestorage.app',
@@ -120,16 +119,50 @@
     }
   }
 
+  let resolvedConfigPromise = null;
+  function resolveFirebaseConfig() {
+    if (resolvedConfigPromise) return resolvedConfigPromise;
+    resolvedConfigPromise = (async () => {
+      const injected = typeof window !== 'undefined' ? window.__LIVEFY_FIREBASE_CONFIG__ : null;
+      if (injected && injected.apiKey) {
+        return { ...FIREBASE_BASE_CONFIG, ...injected, authDomain: 'livefyiptv.firebaseapp.com' };
+      }
+
+      const candidates = [routeUrl('firebase-config.json')];
+      const host = typeof location !== 'undefined' ? (location.hostname || '').toLowerCase() : '';
+      if (host.endsWith('.web.app') || host.endsWith('.firebaseapp.com')) {
+        candidates.unshift('/__/firebase/init.json');
+      } else {
+        candidates.push('https://livefyiptv.web.app/__/firebase/init.json');
+      }
+
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && typeof json.apiKey === 'string' && json.apiKey.trim()) {
+            return { ...FIREBASE_BASE_CONFIG, ...json, authDomain: 'livefyiptv.firebaseapp.com' };
+          }
+        } catch (_) {}
+      }
+      return null;
+    })();
+    return resolvedConfigPromise;
+  }
+
   let fsReadyPromise = null;
   function getFirestoreBundle() {
     if (fsReadyPromise) return fsReadyPromise;
     fsReadyPromise = (async () => {
       try {
+        const fbConfig = await resolveFirebaseConfig();
+        if (!fbConfig) return null;
         const [appMod, fsMod] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
           import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'),
         ]);
-        const app = appMod.getApps().length > 0 ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+        const app = appMod.getApps().length > 0 ? appMod.getApp() : appMod.initializeApp(fbConfig);
         const db = fsMod.getFirestore(app, FIRESTORE_DATABASE_ID);
         return { appMod, fsMod, db };
       } catch (_) {

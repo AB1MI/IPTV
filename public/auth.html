@@ -104,8 +104,7 @@
       onAuthStateChanged,
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
-    const FIREBASE_CONFIG = {
-      apiKey: 'AIzaSyAO4ryXGTUXPvRy2M7A4Cadzv1izKfohI8',
+    const FIREBASE_BASE_CONFIG = {
       authDomain: 'livefyiptv.firebaseapp.com',
       projectId: 'gen-lang-client-0569752142',
       storageBucket: 'gen-lang-client-0569752142.firebasestorage.app',
@@ -118,7 +117,35 @@
       'https://www.googleapis.com/auth/userinfo.profile',
     ];
 
-    const app = getApps().length > 0 ? getApp() : initializeApp(FIREBASE_CONFIG);
+    async function loadFirebaseWebConfig() {
+      const host = (location.hostname || '').toLowerCase();
+      const candidates = ['./firebase-config.json'];
+      if (host.endsWith('.web.app') || host.endsWith('.firebaseapp.com')) {
+        candidates.unshift('/__/firebase/init.json');
+      } else {
+        candidates.push('https://livefyiptv.web.app/__/firebase/init.json');
+      }
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && typeof json.apiKey === 'string' && json.apiKey.trim()) {
+            return { ...FIREBASE_BASE_CONFIG, ...json, authDomain: 'livefyiptv.firebaseapp.com' };
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    const fbConfig = await loadFirebaseWebConfig();
+    if (!fbConfig) {
+      document.getElementById('errorMsg').textContent = 'Firebase Web configuration missing. Open livefyiptv.web.app or set FIREBASE_WEB_API_KEY.';
+      document.getElementById('signInBtn').disabled = true;
+      throw new Error('Firebase Web config unavailable');
+    }
+
+    const app = getApps().length > 0 ? getApp() : initializeApp(fbConfig);
     const auth = getAuth(app);
     useDeviceLanguage(auth);
     await setPersistence(auth, browserLocalPersistence).catch(() => {});

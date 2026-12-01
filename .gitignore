@@ -17,3 +17,7 @@ local.properties
 .env
 debug.keystore
 *-debug.log
+public/firebase-config.json
+app/src/main/assets/web/firebase-config.json
+desktop/www/firebase-config.json
+app/google-services.json

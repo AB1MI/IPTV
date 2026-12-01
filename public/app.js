@@ -38,8 +38,7 @@ let cloudFavoriteChannels = [];
 let customPlaylists = JSON.parse(localStorage.getItem('sf_playlists') || '[]');
 let playbackPositions = JSON.parse(localStorage.getItem('sf_positions') || '{}');
 
-const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyAO4ryXGTUXPvRy2M7A4Cadzv1izKfohI8',
+const FIREBASE_BASE_CONFIG = {
   authDomain: 'livefyiptv.firebaseapp.com',
   projectId: 'gen-lang-client-0569752142',
   storageBucket: 'gen-lang-client-0569752142.firebasestorage.app',
@@ -47,6 +46,38 @@ const FIREBASE_CONFIG = {
   appId: '1:393236362373:web:bd930b5b9c1ff63bf725ec',
 };
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-livefyip-9ed7463e-d4ae-44f6-8059-01ca3f252c79';
+let resolvedFirebaseConfigPromise = null;
+
+function resolveFirebaseWebConfig() {
+  if (resolvedFirebaseConfigPromise) return resolvedFirebaseConfigPromise;
+  resolvedFirebaseConfigPromise = (async () => {
+    const injected = typeof window !== 'undefined' ? window.__LIVEFY_FIREBASE_CONFIG__ : null;
+    if (injected && injected.apiKey) {
+      return { ...FIREBASE_BASE_CONFIG, ...injected, authDomain: 'livefyiptv.firebaseapp.com' };
+    }
+
+    const candidates = [`${getRootPrefix()}firebase-config.json`];
+    const host = typeof location !== 'undefined' ? (location.hostname || '').toLowerCase() : '';
+    if (host.endsWith('.web.app') || host.endsWith('.firebaseapp.com')) {
+      candidates.unshift('/__/firebase/init.json');
+    } else {
+      candidates.push('https://livefyiptv.web.app/__/firebase/init.json');
+    }
+
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (json && typeof json.apiKey === 'string' && json.apiKey.trim()) {
+          return { ...FIREBASE_BASE_CONFIG, ...json, authDomain: 'livefyiptv.firebaseapp.com' };
+        }
+      } catch (_) {}
+    }
+    return null;
+  })();
+  return resolvedFirebaseConfigPromise;
+}
 const FIREBASE_GOOGLE_OAUTH_SCOPES = [
   'openid',
   'https://www.googleapis.com/auth/userinfo.email',
@@ -1150,12 +1181,19 @@ async function syncUserTelemetry(user) {
 async function ensureFirebaseInitialized() {
   if (fbSdk && fbAuth && fbDb) return true;
   try {
+    const fbConfig = await resolveFirebaseWebConfig();
+    if (!fbConfig) {
+      fbSyncState = 'signed_out';
+      fbSyncError = 'Firebase Web config unavailable on this host.';
+      updateCloudSyncUi();
+      return false;
+    }
     const [appMod, authMod, fsMod] = await Promise.all([
       import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
       import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
       import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js'),
     ]);
-    const app = appMod.getApps().length > 0 ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+    const app = appMod.getApps().length > 0 ? appMod.getApp() : appMod.initializeApp(fbConfig);
     fbAuth = authMod.getAuth(app);
     if (typeof authMod.useDeviceLanguage === 'function') {
       authMod.useDeviceLanguage(fbAuth);

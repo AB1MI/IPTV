@@ -68,6 +68,7 @@ function shouldBypassCache(request, url) {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return true;
   if (url.pathname.startsWith('/__/')) return true;
   if (url.pathname.endsWith('/data/status.json') || url.pathname === '/data/status.json') return true;
+  if (url.pathname.endsWith('/firebase-config.json') || url.pathname === '/firebase-config.json') return true;
   if (url.pathname === '/auth' || url.pathname.startsWith('/auth/') || url.pathname === '/auth.html') return true;
   if (request.headers.has('range')) return true;
   if (STREAM_MEDIA_EXT_RE.test(url.pathname + url.search)) return true;

@@ -15,6 +15,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Inject runtime Firebase Web config (if secret provided)
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+        run: |
+          if [ -n "$FIREBASE_WEB_API_KEY" ]; then
+            node -e "
+              const fs = require('fs');
+              const cfg = JSON.parse(fs.readFileSync('public/firebase-config.example.json', 'utf8'));
+              cfg.apiKey = process.env.FIREBASE_WEB_API_KEY;
+              fs.writeFileSync('public/firebase-config.json', JSON.stringify(cfg, null, 2) + '\n');
+            "
+          fi
+
       - name: Deploy to Firebase Hosting (livefyiptv.web.app & livefyiptv.firebaseapp.com)
         if: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
         uses: FirebaseExtended/action-hosting-deploy@v0

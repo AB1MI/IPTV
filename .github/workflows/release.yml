@@ -76,10 +76,20 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Zip Web Suite
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         shell: bash
         run: |
           mkdir -p dist staging
           cp -r public/. staging/
+          if [ -n "$FIREBASE_WEB_API_KEY" ]; then
+            node -e "
+              const fs = require('fs');
+              const cfg = JSON.parse(fs.readFileSync('public/firebase-config.example.json', 'utf8'));
+              cfg.apiKey = process.env.FIREBASE_WEB_API_KEY;
+              fs.writeFileSync('staging/firebase-config.json', JSON.stringify(cfg, null, 2) + '\n');
+            "
+          fi
           (cd staging && zip -r "../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-web.zip" .)
 
       - name: Upload Web artifact
@@ -190,6 +200,20 @@ jobs:
           npm install --no-audit --no-fund
           npm version "${{ needs.meta.outputs.semver }}" --no-git-tag-version --allow-same-version
 
+      - name: Inject runtime Firebase Web config (if secret provided)
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+        shell: bash
+        run: |
+          if [ -n "$FIREBASE_WEB_API_KEY" ]; then
+            node -e "
+              const fs = require('fs');
+              const cfg = JSON.parse(fs.readFileSync('public/firebase-config.example.json', 'utf8'));
+              cfg.apiKey = process.env.FIREBASE_WEB_API_KEY;
+              fs.writeFileSync('public/firebase-config.json', JSON.stringify(cfg, null, 2) + '\n');
+            "
+          fi
+
       - name: Build ${{ matrix.label }} installers
         working-directory: desktop
         env:
@@ -232,10 +256,23 @@ jobs:
         run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
 
       - name: Stage Web Bundle for iOS
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         shell: bash
         run: |
           mkdir -p ios/Resources/www
           cp -r public/. ios/Resources/www/
+          if [ -n "$FIREBASE_WEB_API_KEY" ]; then
+            python3 -c '
+import json, os
+with open("public/firebase-config.example.json", "r", encoding="utf-8") as f:
+    cfg = json.load(f)
+cfg["apiKey"] = os.environ["FIREBASE_WEB_API_KEY"]
+with open("ios/Resources/www/firebase-config.json", "w", encoding="utf-8") as f:
+    json.dump(cfg, f, indent=2)
+    f.write("\n")
+'
+          fi
 
       - name: Generate Xcode project & build unsigned iOS app
         working-directory: ios
