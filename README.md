@@ -1,39 +1,39 @@
 <div align="center">
 
-<img src="public/assets/icon-512.png" alt="Livefy IPTV Logo" width="112" height="112" />
+<img src="public/assets/icon-512.png" alt="ADMxTV Logo" width="112" height="112" />
 
-# Livefy IPTV
+# ADMxTV
 
 **Ad-Free • Bufferless • Multi-Platform Live TV, Sports, News & Movies**
 
 [![Release](https://img.shields.io/github/v/release/GIRLsAB/LivefyIPTV?style=for-the-badge&color=ff0000&label=Latest%20Release)](https://github.com/GIRLsAB/LivefyIPTV/releases)
 [![Multi-Platform CI](https://img.shields.io/github/actions/workflow/status/GIRLsAB/LivefyIPTV/ci.yml?style=for-the-badge&label=CI%20Build)](https://github.com/GIRLsAB/LivefyIPTV/actions/workflows/ci.yml)
-[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/GIRLsAB/LivefyIPTV/deploy.yml?style=for-the-badge&label=Web%20Deploy)](https://girlsab.github.io/LivefyIPTV/)
+[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/GIRLsAB/LivefyIPTV/deploy.yml?style=for-the-badge&label=Web%20Deploy)](https://admshub.github.io/IPTV/)
 
-[**Home Portal**](https://girlsab.github.io/LivefyIPTV/) • [**WEB Player**](https://girlsab.github.io/LivefyIPTV/WEB) • [**APPs Hub**](https://girlsab.github.io/LivefyIPTV/APPs) • [**RoadMap**](https://girlsab.github.io/LivefyIPTV/RoadMap) • [**Status**](https://girlsab.github.io/LivefyIPTV/Status) • [**💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️ (Telegram)**](https://t.me/s/ABWEBS)
+[**Official Home**](https://admshub.github.io/IPTV/) • [**WEB Player**](https://admshub.github.io/IPTV/WEB) • [**APPs Hub**](https://admshub.github.io/IPTV/APPs) • [**RoadMap**](https://admshub.github.io/IPTV/RoadMap) • [**Status**](https://admshub.github.io/IPTV/Status) • [**💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️ (Telegram)**](https://t.me/s/ABWEBS)
 
 </div>
 
 ---
 
-## Portal Routes (GitHub Pages & Firebase Hosting)
+## Portal Routes (Official Website & Firebase Hosting)
 
-| Route | GitHub Pages | Firebase Hosting | Purpose |
+| Route | Official Website (`admshub.github.io/IPTV`) | Firebase Hosting | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Home** | [`/`](https://girlsab.github.io/LivefyIPTV/) | [`livefyiptv.web.app/`](https://livefyiptv.web.app/) | Overview, live KPIs & ecosystem links |
-| **WEB Player** | [`/WEB`](https://girlsab.github.io/LivefyIPTV/WEB) | [`livefyiptv.web.app/WEB`](https://livefyiptv.web.app/WEB) | Full browser IPTV streaming app |
-| **APPs** | [`/APPs`](https://girlsab.github.io/LivefyIPTV/APPs) | [`livefyiptv.web.app/APPs`](https://livefyiptv.web.app/APPs) | All device installers + total & per-device download counters |
-| **RoadMap** | [`/RoadMap`](https://girlsab.github.io/LivefyIPTV/RoadMap) | [`livefyiptv.web.app/RoadMap`](https://livefyiptv.web.app/RoadMap) | Interactive version milestones |
-| **Status** | [`/Status`](https://girlsab.github.io/LivefyIPTV/Status) | [`livefyiptv.web.app/Status`](https://livefyiptv.web.app/Status) | Uptime, downtime history, live probes, total & guest users |
-| **Privacy Policy** | [`/PrivacyPolicy`](https://girlsab.github.io/LivefyIPTV/PrivacyPolicy) | [`livefyiptv.web.app/PrivacyPolicy`](https://livefyiptv.web.app/PrivacyPolicy) | Bilingual privacy & Cloud Sync policy |
-| **Terms & Conditions** | [`/TermsAndConditions`](https://girlsab.github.io/LivefyIPTV/TermsAndConditions) | [`livefyiptv.web.app/TermsAndConditions`](https://livefyiptv.web.app/TermsAndConditions) | Bilingual usage terms & disclaimers |
-| **DMCA** | [`/DMCA`](https://girlsab.github.io/LivefyIPTV/DMCA) | [`livefyiptv.web.app/DMCA`](https://livefyiptv.web.app/DMCA) | Copyright notice & takedown procedure |
+| **Home** | [`/`](https://admshub.github.io/IPTV/) | [`livefyiptv.web.app/`](https://livefyiptv.web.app/) | Overview, live KPIs & ecosystem links |
+| **WEB Player** | [`/WEB`](https://admshub.github.io/IPTV/WEB) | [`livefyiptv.web.app/WEB`](https://livefyiptv.web.app/WEB) | Full browser IPTV streaming app |
+| **APPs** | [`/APPs`](https://admshub.github.io/IPTV/APPs) | [`livefyiptv.web.app/APPs`](https://livefyiptv.web.app/APPs) | All device installers + total & per-device download counters |
+| **RoadMap** | [`/RoadMap`](https://admshub.github.io/IPTV/RoadMap) | [`livefyiptv.web.app/RoadMap`](https://livefyiptv.web.app/RoadMap) | Interactive version milestones |
+| **Status** | [`/Status`](https://admshub.github.io/IPTV/Status) | [`livefyiptv.web.app/Status`](https://livefyiptv.web.app/Status) | Uptime, downtime history, live probes, total & guest users |
+| **Privacy Policy** | [`/PrivacyPolicy`](https://admshub.github.io/IPTV/PrivacyPolicy) | [`livefyiptv.web.app/PrivacyPolicy`](https://livefyiptv.web.app/PrivacyPolicy) | Bilingual privacy & Cloud Sync policy |
+| **Terms & Conditions** | [`/TermsAndConditions`](https://admshub.github.io/IPTV/TermsAndConditions) | [`livefyiptv.web.app/TermsAndConditions`](https://livefyiptv.web.app/TermsAndConditions) | Bilingual usage terms & disclaimers |
+| **DMCA** | [`/DMCA`](https://admshub.github.io/IPTV/DMCA) | [`livefyiptv.web.app/DMCA`](https://livefyiptv.web.app/DMCA) | Copyright notice & takedown procedure |
 
 ---
 
 ## Overview
 
-**Livefy IPTV** is a fast, completely ad-free streaming suite built for **Android, iPhone/iPad (iOS), Windows, macOS, Linux, and Web browsers**. Launch directly in **Guest Mode** with zero sign-in friction, or optionally connect Google Sign-In to sync your favorite channels across every device.
+**ADMxTV** is a fast, completely ad-free streaming suite built for **Android, iPhone/iPad (iOS), Windows, macOS, Linux, and Web browsers**. Launch directly in **Guest Mode** with zero sign-in friction, or optionally connect Google Sign-In to sync your favorite channels across every device.
 
 ---
 

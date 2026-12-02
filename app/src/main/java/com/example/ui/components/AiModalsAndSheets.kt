@@ -540,8 +540,8 @@ fun AddAndSettingsDialog(
                                 onCheckedChange = { v -> onUpdateSettings { it.copy(lowDataMode = v) } }
                             )
                             SettingToggleRow(
-                                title = "Livefy Watermark",
-                                subtitle = "Show subtle Livefy IPTV corner badge",
+                                title = "ADMxTV Watermark",
+                                subtitle = "Show subtle ADMxTV corner badge",
                                 checked = settings.showWatermark,
                                 onCheckedChange = { v -> onUpdateSettings { it.copy(showWatermark = v) } }
                             )

@@ -8,13 +8,14 @@ const TMDB_IMG = 'https://image.tmdb.org/t/p/w500';
 const DEFAULT_MOVIE_POSTER = 'https://cdn-icons-png.flaticon.com/512/3163/3163478.png';
 const DEFAULT_CHANNEL_LOGO = 'https://cdn-icons-png.flaticon.com/512/2534/2534402.png';
 const PROXY_URL = 'https://white-meadow-5b0f.sksuruj345.workers.dev';
-const PRIMARY_WEB_URL = 'https://livefyiptv.web.app';
-const GITHUB_PAGES_URL = 'https://girlsab.github.io/LivefyIPTV';
+const PRIMARY_WEB_URL = 'https://admshub.github.io/IPTV';
+const GITHUB_PAGES_URL = 'https://admshub.github.io/IPTV';
+const FIREBASE_WEB_URL = 'https://livefyiptv.web.app';
 const FIREBASE_APP_URL = 'https://livefyiptv.firebaseapp.com';
 const APP_URL = (() => {
   if (typeof location === 'undefined') return `${PRIMARY_WEB_URL}/WEB`;
   const host = (location.hostname || '').toLowerCase();
-  if (host === 'girlsab.github.io') return `${GITHUB_PAGES_URL}/WEB`;
+  if (host === 'livefyiptv.web.app') return `${FIREBASE_WEB_URL}/WEB`;
   if (host === 'livefyiptv.firebaseapp.com') return `${FIREBASE_APP_URL}/WEB`;
   return `${PRIMARY_WEB_URL}/WEB`;
 })();
@@ -2143,7 +2144,7 @@ function setupEvents() {
     shareAppLinkBtn.onclick = async () => {
       try {
         if (navigator.share) {
-          await navigator.share({ title: 'Livefy IPTV', url: APP_URL });
+          await navigator.share({ title: 'ADMxTV', url: APP_URL });
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(APP_URL);
           showToast(`Copied ${APP_URL}`);
@@ -2951,7 +2952,7 @@ async function checkWebReleaseUpdate(manual = false) {
       if (badge) badge.textContent = `v${remoteVersion}`;
       if (manual) showToast(`Update v${remoteVersion} available!`);
     } else if (manual) {
-      showToast(`Livefy IPTV v${LIVEFY_APP_VERSION} is up to date`);
+      showToast(`ADMxTV v${LIVEFY_APP_VERSION} is up to date`);
     }
   } catch (_) {
     if (manual) showToast('Unable to check for updates');
@@ -3004,7 +3005,7 @@ function setupUpdateNotifier() {
         });
       } else if (status.state === 'up-to-date') {
         if (badge) badge.textContent = 'CHECK';
-        if (status.manual) showToast(`Livefy IPTV v${status.version || LIVEFY_APP_VERSION} is up to date`);
+        if (status.manual) showToast(`ADMxTV v${status.version || LIVEFY_APP_VERSION} is up to date`);
       } else if (status.state === 'error' && status.manual) {
         if (badge) badge.textContent = 'CHECK';
         showToast('Unable to check for updates');

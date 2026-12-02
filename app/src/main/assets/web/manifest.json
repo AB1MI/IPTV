@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Livefy IPTV",
-  "short_name": "Livefy",
+  "name": "ADMxTV",
+  "short_name": "ADMxTV",
   "description": "Ad-free international live TV, sports, news, and movie streaming interface with buffer-free playback.",
   "start_url": "./WEB/",
   "scope": "./",

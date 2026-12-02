@@ -1,5 +1,5 @@
 {
-  "name": "Livefy IPTV",
+  "name": "ADMxTV",
   "description": "Ad-free international live TV, sports, news, and movie streaming suite with buffer-free playback and Gemini AI channel search & video analysis.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

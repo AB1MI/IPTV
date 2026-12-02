@@ -41,8 +41,8 @@
                 <data android:scheme="https" />
                 <data android:scheme="http" />
                 <data
-                    android:host="girlsab.github.io"
-                    android:pathPrefix="/LivefyIPTV" />
+                    android:host="admshub.github.io"
+                    android:pathPrefix="/IPTV" />
             </intent-filter>
         </activity>
     </application>

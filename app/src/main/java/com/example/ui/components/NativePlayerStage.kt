@@ -347,7 +347,7 @@ fun NativePlayerStage(
                         }
                         if (settings.showWatermark) {
                             Text(
-                                text = "LIVEFY IPTV",
+                                text = "ADMxTV",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     letterSpacing = 1.2.sp,
                                     fontWeight = FontWeight.Bold

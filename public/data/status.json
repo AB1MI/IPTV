@@ -6,7 +6,7 @@
     {
       "id": "gh_home",
       "name": "GitHub Pages Home (/)",
-      "url": "https://girlsab.github.io/LivefyIPTV/",
+      "url": "https://admshub.github.io/IPTV/",
       "status": "up",
       "httpCode": 200,
       "latencyMs": 140
@@ -14,7 +14,7 @@
     {
       "id": "gh_web",
       "name": "GitHub Pages WEB (/WEB)",
-      "url": "https://girlsab.github.io/LivefyIPTV/WEB/",
+      "url": "https://admshub.github.io/IPTV/WEB/",
       "status": "up",
       "httpCode": 200,
       "latencyMs": 63
@@ -22,7 +22,7 @@
     {
       "id": "gh_apps",
       "name": "GitHub Pages APPs (/APPs)",
-      "url": "https://girlsab.github.io/LivefyIPTV/APPs/",
+      "url": "https://admshub.github.io/IPTV/APPs/",
       "status": "up",
       "httpCode": 200,
       "latencyMs": 65
@@ -30,7 +30,7 @@
     {
       "id": "gh_roadmap",
       "name": "GitHub Pages RoadMap (/RoadMap)",
-      "url": "https://girlsab.github.io/LivefyIPTV/RoadMap/",
+      "url": "https://admshub.github.io/IPTV/RoadMap/",
       "status": "up",
       "httpCode": 200,
       "latencyMs": 67
@@ -38,7 +38,7 @@
     {
       "id": "gh_status",
       "name": "GitHub Pages Status (/Status)",
-      "url": "https://girlsab.github.io/LivefyIPTV/Status/",
+      "url": "https://admshub.github.io/IPTV/Status/",
       "status": "up",
       "httpCode": 200,
       "latencyMs": 83

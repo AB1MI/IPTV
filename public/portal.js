@@ -60,8 +60,8 @@
       header.innerHTML = `
         <div class="portal-header-inner">
           <a href="${routeUrl('')}" class="portal-brand">
-            <img src="${routeUrl('assets/icon-192.png')}" alt="Livefy IPTV">
-            <span class="portal-brand-name">Live<span>fy</span> IPTV</span>
+            <img src="${routeUrl('assets/icon-192.png')}" alt="ADMxTV">
+            <span class="portal-brand-name">ADM<span>x</span>TV</span>
             <span class="portal-badge">Ad-Free</span>
           </a>
           <nav class="portal-nav" aria-label="Primary navigation">
@@ -97,7 +97,7 @@
       footer.innerHTML = `
         <div class="portal-footer-inner">
           <div>
-            <strong>Livefy IPTV</strong> &bull;
+            <strong>ADMxTV</strong> &bull;
             Primary Author &amp; Contributor:
             <a href="https://github.com/ABsUP" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-weight:700;">@ABsUP</a>
             &bull;
@@ -111,6 +111,7 @@
             <a href="${routeUrl('PrivacyPolicy/')}">Privacy Policy</a>
             <a href="${routeUrl('TermsAndConditions/')}">Terms &amp; Conditions</a>
             <a href="${routeUrl('DMCA/')}">DMCA</a>
+            <a href="https://admshub.github.io/IPTV/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Official Site</a>
             <a href="https://t.me/s/ABWEBS" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">Telegram</a>
             <a href="https://github.com/GIRLsAB/LivefyIPTV" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
@@ -386,7 +387,7 @@
         name: (user && user.name) || 'ABsUP',
         avatarUrl: (user && user.avatar_url) || 'https://github.com/ABsUP.png',
         htmlUrl: (user && user.html_url) || 'https://github.com/ABsUP',
-        bio: (user && user.bio) || 'Core Author & Multi-Platform Contributor for Livefy IPTV.',
+        bio: (user && user.bio) || 'Core Author & Multi-Platform Contributor for ADMxTV.',
         contributions: abEntry ? abEntry.contributions : null,
       };
     } catch (_) {
@@ -395,7 +396,7 @@
         name: 'ABsUP',
         avatarUrl: 'https://github.com/ABsUP.png',
         htmlUrl: 'https://github.com/ABsUP',
-        bio: 'Core Author & Multi-Platform Contributor for Livefy IPTV.',
+        bio: 'Core Author & Multi-Platform Contributor for ADMxTV.',
         contributions: null,
       };
     }

@@ -115,8 +115,8 @@ function showUpdateDesktopNotification(version) {
   try {
     if (Notification.isSupported()) {
       const n = new Notification({
-        title: `Livefy IPTV v${version} Available`,
-        body: 'Click Update Now inside Livefy IPTV to install the new version.'
+        title: `ADMxTV v${version} Available`,
+        body: 'Click Update Now inside ADMxTV to install the new version.'
       });
       n.on('click', () => {
         if (mainWindow) {
@@ -329,7 +329,7 @@ function createMenu() {
       label: 'Help',
       submenu: [
         {
-          label: 'Livefy IPTV Releases',
+          label: 'ADMxTV Releases',
           click: () => shell.openExternal('https://github.com/GIRLsAB/LivefyIPTV/releases')
         }
       ]
@@ -348,7 +348,7 @@ async function createWindow() {
     height: 820,
     minWidth: 380,
     minHeight: 540,
-    title: 'Livefy IPTV',
+    title: 'ADMxTV',
     backgroundColor: '#080C14',
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'assets', 'icon.png'),

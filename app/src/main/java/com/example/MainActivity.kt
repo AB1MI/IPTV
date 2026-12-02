@@ -612,7 +612,7 @@ private fun LivefyTopBar(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.livefy_launcher_fg_1795972024637),
-                    contentDescription = "Livefy IPTV logo",
+                    contentDescription = "ADMxTV logo",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(30.dp)
@@ -622,14 +622,13 @@ private fun LivefyTopBar(
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "LIVEFY",
+                            text = "ADM",
                             style = MaterialTheme.typography.titleMedium,
                             color = Color.White,
                             fontWeight = FontWeight.ExtraBold
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "IPTV",
+                            text = "xTV",
                             style = MaterialTheme.typography.titleMedium,
                             color = BroadcastCrimson,
                             fontWeight = FontWeight.ExtraBold
@@ -765,7 +764,7 @@ private fun BroadcastTickerStrip(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = currentChannel?.let { "NOW PLAYING: ${it.name} (${it.group})" }
-                    ?: "LIVEFY IPTV • Ad-Free Global Live Sports, News & Movies",
+                    ?: "ADMxTV • Ad-Free Global Live Sports, News & Movies",
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted,
                 maxLines = 1,

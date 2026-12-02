@@ -19,7 +19,7 @@ struct LivefyIPTVApp: App {
                     VStack(spacing: 12) {
                         ProgressView()
                             .tint(.red)
-                        Text("LIVEFY IPTV")
+                        Text("ADMxTV")
                             .font(.headline.bold())
                             .foregroundColor(.white)
                     }

@@ -12,7 +12,7 @@ on:
         required: true
         default: "auto"
       release_name:
-        description: "Release title ('auto' uses Livefy IPTV <tag>)"
+        description: "Release title ('auto' uses ADMxTV <tag>)"
         required: true
         default: "auto"
       prerelease:

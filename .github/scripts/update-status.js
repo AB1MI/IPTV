@@ -8,11 +8,11 @@ const REPO_NAME = 'LivefyIPTV';
 const STATUS_FILE = path.resolve(__dirname, '..', '..', 'public', 'data', 'status.json');
 
 const ENDPOINTS = [
-  { id: 'gh_home', name: 'GitHub Pages Home (/)', url: 'https://girlsab.github.io/LivefyIPTV/' },
-  { id: 'gh_web', name: 'GitHub Pages WEB (/WEB)', url: 'https://girlsab.github.io/LivefyIPTV/WEB/' },
-  { id: 'gh_apps', name: 'GitHub Pages APPs (/APPs)', url: 'https://girlsab.github.io/LivefyIPTV/APPs/' },
-  { id: 'gh_roadmap', name: 'GitHub Pages RoadMap (/RoadMap)', url: 'https://girlsab.github.io/LivefyIPTV/RoadMap/' },
-  { id: 'gh_status', name: 'GitHub Pages Status (/Status)', url: 'https://girlsab.github.io/LivefyIPTV/Status/' },
+  { id: 'gh_home', name: 'GitHub Pages Home (/)', url: 'https://admshub.github.io/IPTV/' },
+  { id: 'gh_web', name: 'GitHub Pages WEB (/WEB)', url: 'https://admshub.github.io/IPTV/WEB/' },
+  { id: 'gh_apps', name: 'GitHub Pages APPs (/APPs)', url: 'https://admshub.github.io/IPTV/APPs/' },
+  { id: 'gh_roadmap', name: 'GitHub Pages RoadMap (/RoadMap)', url: 'https://admshub.github.io/IPTV/RoadMap/' },
+  { id: 'gh_status', name: 'GitHub Pages Status (/Status)', url: 'https://admshub.github.io/IPTV/Status/' },
   { id: 'fb_home', name: 'Firebase Hosting (livefyiptv.web.app)', url: 'https://livefyiptv.web.app/' },
   { id: 'gh_api', name: 'GitHub Releases API', url: `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=1` },
   { id: 'hls_proxy', name: 'HLS Proxy Worker', url: 'https://white-meadow-5b0f.sksuruj345.workers.dev/' },

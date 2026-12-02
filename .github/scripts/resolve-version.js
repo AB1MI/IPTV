@@ -75,7 +75,7 @@ function resolveReleaseMetadata(inputTag, eventName, refName, overrideTitle) {
   const semver = toSemver(tag);
   const cleanTitle = String(overrideTitle || '').trim();
   const title = !cleanTitle || cleanTitle.toLowerCase() === 'auto'
-    ? `Livefy IPTV ${tag}`
+    ? `ADMxTV ${tag}`
     : cleanTitle;
 
   return { tag, semver, title };

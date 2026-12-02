@@ -291,7 +291,7 @@ fun AuthScreen(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.livefy_launcher_fg_1795972024637),
-                    contentDescription = "Livefy IPTV",
+                    contentDescription = "ADMxTV",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(72.dp)
@@ -299,7 +299,7 @@ fun AuthScreen(
                 )
 
                 Text(
-                    text = "LIVEFY IPTV",
+                    text = "ADMxTV",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color.White

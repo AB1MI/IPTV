@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#080C14">
-  <title>Sign In • Livefy IPTV</title>
+  <title>Sign In • ADMxTV</title>
   <link rel="icon" type="image/png" href="/assets/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,8 +78,8 @@
 <body>
   <main class="auth-shell">
     <div class="brand-row">
-      <img src="/assets/icon-512.png" alt="Livefy IPTV" class="brand-logo">
-      <div class="brand-title">LIVE<span>FY</span> IPTV</div>
+      <img src="/assets/icon-512.png" alt="ADMxTV" class="brand-logo">
+      <div class="brand-title">ADM<span>x</span>TV</div>
     </div>
     <h1 class="status-title" id="statusTitle">Sign in with Google</h1>
     <p class="status-desc" id="statusDesc">
@@ -87,7 +87,7 @@
     </p>
     <p class="error-msg" id="errorMsg"></p>
     <button type="button" class="btn btn-primary" id="signInBtn">Continue with Google</button>
-    <a href="/" class="btn btn-secondary">Return to Livefy IPTV</a>
+    <a href="/" class="btn btn-secondary">Return to ADMxTV</a>
   </main>
 
   <script type="module">
@@ -162,7 +162,7 @@
     onAuthStateChanged(auth, (user) => {
       if (user) {
         statusTitle.textContent = 'Signed In!';
-        statusDesc.textContent = `Connected as ${user.email || 'Google User'}. Redirecting to Livefy IPTV...`;
+        statusDesc.textContent = `Connected as ${user.email || 'Google User'}. Redirecting to ADMxTV...`;
         setTimeout(() => { window.location.replace('/'); }, 400);
       }
     });

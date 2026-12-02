@@ -86,8 +86,8 @@ class AppUpdateRepository {
                 AppUpdateInfo(
                     versionName = remoteVersion,
                     tagName = tagName,
-                    releaseTitle = json.optString("name", "Livefy IPTV $tagName")
-                        .ifBlank { "Livefy IPTV $tagName" },
+                    releaseTitle = json.optString("name", "ADMxTV $tagName")
+                        .ifBlank { "ADMxTV $tagName" },
                     releaseNotes = notes,
                     downloadUrl = apkUrl ?: releasePageUrl,
                     releasePageUrl = releasePageUrl

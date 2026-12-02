@@ -1,11 +1,11 @@
 {
   "name": "livefy-iptv-desktop",
-  "productName": "Livefy IPTV",
+  "productName": "ADMxTV",
   "version": "1.1.1",
   "description": "Ad-free international Live TV, Sports, News & Movies desktop application for Windows, macOS, and Linux.",
   "homepage": "https://github.com/GIRLsAB/LivefyIPTV",
   "author": {
-    "name": "Livefy IPTV",
+    "name": "ADMxTV",
     "email": "LivefyIPTV@ABsUP.dev"
   },
   "main": "main.js",
@@ -19,7 +19,7 @@
   },
   "build": {
     "appId": "com.aistudio.livefyiptv.desktop",
-    "productName": "Livefy IPTV",
+    "productName": "ADMxTV",
     "asar": true,
     "directories": {
       "output": "dist",
@@ -84,7 +84,7 @@
       ],
       "icon": "assets/icon.png",
       "category": "AudioVideo;Video;Player;",
-      "maintainer": "Livefy IPTV <LivefyIPTV@ABsUP.dev>",
+      "maintainer": "ADMxTV <LivefyIPTV@ABsUP.dev>",
       "synopsis": "Ad-Free Live TV, Sports, News & Movies",
       "artifactName": "LivefyIPTV-${version}-linux-${arch}.${ext}"
     }

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Livefy IPTV</string>
+	<string>ADMxTV</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -26,9 +26,9 @@
 		<true/>
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Livefy IPTV uses the microphone for hands-free voice channel search.</string>
+	<string>ADMxTV uses the microphone for hands-free voice channel search.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Livefy IPTV uses speech recognition to search live channels and movies.</string>
+	<string>ADMxTV uses speech recognition to search live channels and movies.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

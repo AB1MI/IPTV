@@ -1,4 +1,4 @@
-# Livefy IPTV v1.1.01
+# ADMxTV v1.1.01
 
 ## Cross-Platform Release Assets
 - **Windows PC**: `.exe` Installer (`setup.exe`) & Portable `.exe`
