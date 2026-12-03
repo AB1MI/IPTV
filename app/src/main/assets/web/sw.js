@@ -24,7 +24,7 @@ const CORE_ASSETS = [
   toScopedUrl('PrivacyPolicy/'),
   toScopedUrl('TermsAndConditions/'),
   toScopedUrl('DMCA/'),
-  toScopedUrl('LivefyIPTVindex.html'),
+  toScopedUrl('ADMxTVindex.html'),
   toScopedUrl('styles.css'),
   toScopedUrl('app.js'),
   toScopedUrl('manifest.json'),
