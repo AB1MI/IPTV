@@ -91,10 +91,9 @@ IPTV/
 │   ├── scripts/             # Automated version progression helper (v1.1.01 .. v1.1.09 -> v1.2.0)
 │   └── workflows/
 │       ├── ci.yml           # Automated build verification on push & PR
-│       ├── android-bundles.yml # Dedicated Android .apk, .aab & .xapk builder
 │       ├── absup-attribution.yml # Automatic @ABsUP primary contributor attribution
 │       ├── deploy.yml       # Automated GitHub Pages web deployment
-│       └── release.yml      # Automated multi-platform GitHub Releases
+│       └── release.yml      # Automated multi-platform GitHub Releases (incl. .apk, .aab, .xapk)
 ├── CHANGELOG.md             # Release highlights & asset summary
 └── firestore.rules          # Zero-trust Firestore security rules for cloud favorites sync
 ```
@@ -109,9 +108,7 @@ IPTV/
 4. **Multi-Platform Releases (`.github/workflows/release.yml`):**
    - Run **Actions → Create Multi-Platform GitHub Release → Run workflow** (keep `tag_name: auto` for sequential versioning: `v1.1.01` → `v1.1.02` ... `v1.1.09` → `v1.2.0`), or push any `v*` tag.
    - Automatically builds and attaches installers for **Windows, macOS, Linux, Android (`.apk`, `.aab`, `.xapk`), iOS, and Web** to the GitHub Release.
-5. **Android Bundles (`.github/workflows/android-bundles.yml`):**
-   - Dedicated workflow that builds `.apk`, `.aab` (Android App Bundle), and `.xapk` packages automatically on Android changes or manual dispatch.
-   - *(Optional)* Add `GOOGLE_SERVICES_JSON` (or `GOOGLE_SERVICES_JSON_BASE64`) and `KEYSTORE_BASE64` / `STORE_PASSWORD` / `KEY_PASSWORD` in repository secrets to enable signed release APKs with Firebase Cloud Sync in CI builds.
+   - *(Optional)* Add `GOOGLE_SERVICES_JSON` (or `GOOGLE_SERVICES_JSON_BASE64`) and `KEYSTORE_BASE64` / `STORE_PASSWORD` / `KEY_PASSWORD` in repository secrets to enable signed release APKs/AABs/XAPKs with Firebase Cloud Sync in CI builds.
 
 ---
 
