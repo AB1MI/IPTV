@@ -4,7 +4,7 @@
 - **Windows PC**: `.exe` Installer (`setup.exe`) & Portable `.exe`
 - **macOS (Intel & Apple Silicon)**: Universal `.dmg` & `.zip`
 - **Linux**: `.AppImage` & `.deb` packages
-- **Android Smartphone / Tablet / TV**: `.apk`
+- **Android Smartphone / Tablet / TV**: `.apk`, `.aab` & `.xapk` bundles
 - **iPhone / iPad (iOS)**: Unsigned `.ipa` (for Sideloadly / AltStore / Xcode signing) + Safari PWA ("Add to Home Screen")
 - **Web Suite**: Standalone `.zip` bundle for self-hosting or GitHub Pages
 

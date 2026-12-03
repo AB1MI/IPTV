@@ -117,7 +117,7 @@ jobs:
           bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.zip
 
   build-android:
-    name: Build & Release Android APK
+    name: Build & Release Android (.apk, .aab, .xapk)
     needs: meta
     runs-on: ubuntu-latest
     steps:
@@ -160,7 +160,7 @@ jobs:
             fi
           fi
 
-      - name: Build Android APK
+      - name: Build Android APK, AAB & XAPK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -172,20 +172,25 @@ jobs:
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
             export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
-            gradle :app:assembleRelease --no-daemon
-            cp app/build/outputs/apk/release/app-release.apk "dist/LivefyIPTV-${TAG}-android.apk"
+            gradle :app:assembleRelease :app:bundleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk "dist/ADMxTV-${TAG}-android.apk"
+            cp app/build/outputs/bundle/release/app-release.aab "dist/ADMxTV-${TAG}-android.aab"
           else
-            gradle :app:assembleDebug --no-daemon
-            cp app/build/outputs/apk/debug/app-debug.apk "dist/LivefyIPTV-${TAG}-android.apk"
+            gradle :app:assembleDebug :app:bundleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "dist/ADMxTV-${TAG}-android.apk"
+            cp app/build/outputs/bundle/debug/app-debug.aab "dist/ADMxTV-${TAG}-android.aab"
           fi
+          python3 .github/scripts/build_xapk.py \
+            --apk "dist/ADMxTV-${TAG}-android.apk" \
+            --out "dist/ADMxTV-${TAG}-android.xapk"
 
-      - name: Immediately publish Android APK to GitHub Release
+      - name: Immediately publish Android bundles (.apk, .aab, .xapk) to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           shopt -s nullglob
-          bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.apk
+          bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.apk dist/*.aab dist/*.xapk
 
   build-desktop:
     name: Build & Release Desktop (${{ matrix.label }})
@@ -345,7 +350,7 @@ jobs:
             echo "| --- | --- |"
             echo "| Release Setup (\`meta\`) | \`${RES_META}\` |"
             echo "| Web Suite (\`build-web\`) | \`${RES_WEB}\` |"
-            echo "| Android APK (\`build-android\`) | \`${RES_ANDROID}\` |"
+            echo "| Android (.apk, .aab, .xapk) (\`build-android\`) | \`${RES_ANDROID}\` |"
             echo "| Desktop Matrix (\`build-desktop\`) | \`${RES_DESKTOP}\` |"
             echo "| iOS IPA (\`build-ios\`) | \`${RES_IOS}\` |"
             echo ""

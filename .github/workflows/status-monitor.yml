@@ -1,4 +1,4 @@
-name: Livefy IPTV Status & Analytics Monitor
+name: ADMxTV Status & Analytics Monitor
 
 on:
   schedule:
@@ -47,12 +47,12 @@ jobs:
         run: |
           TARGET_BRANCH="${GITHUB_REF_NAME:-AB}"
           ABSUP_EMAIL=$(node -e "
-            const headers = { 'User-Agent': 'LivefyIPTV-CI' };
+            const headers = { 'User-Agent': 'ADMxTV-CI' };
             if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
             fetch('https://api.github.com/users/ABsUP', { headers })
               .then(r => r.ok ? r.json() : null)
-              .then(u => console.log(u && u.id ? (u.id + '+ABsUP@users.noreply.github.com') : 'ABsUP@users.noreply.github.com'))
-              .catch(() => console.log('ABsUP@users.noreply.github.com'));
+              .then(u => console.log(u && u.id ? (u.id + '+ABsUP@users.noreply.github.com') : '278271922+ABsUP@users.noreply.github.com'))
+              .catch(() => console.log('278271922+ABsUP@users.noreply.github.com'));
           ")
           git config user.name "ABsUP"
           git config user.email "$ABSUP_EMAIL"

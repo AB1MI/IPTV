@@ -7,17 +7,17 @@ cd "$REPO_ROOT"
 ABSUP_NAME="ABsUP"
 ABSUP_EMAIL="$(
   node -e "
-    fetch('https://api.github.com/users/ABsUP', { headers: { 'User-Agent': 'LivefyIPTV-AuthorSetup' } })
+    fetch('https://api.github.com/users/ABsUP', { headers: { 'User-Agent': 'ADMxTV-AuthorSetup' } })
       .then(r => r.ok ? r.json() : null)
       .then(u => {
         if (u && u.id) {
           console.log(u.id + '+ABsUP@users.noreply.github.com');
         } else {
-          console.log('ABsUP@users.noreply.github.com');
+          console.log('278271922+ABsUP@users.noreply.github.com');
         }
       })
-      .catch(() => console.log('ABsUP@users.noreply.github.com'));
-  " 2>/dev/null || echo "ABsUP@users.noreply.github.com"
+      .catch(() => console.log('278271922+ABsUP@users.noreply.github.com'));
+  " 2>/dev/null || echo "278271922+ABsUP@users.noreply.github.com"
 )"
 
 git config init.defaultBranch AB

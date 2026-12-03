@@ -1,0 +1,153 @@
+name: Build Android Bundles (.apk, .aab, .xapk)
+
+on:
+  push:
+    branches:
+      - AB
+      - main
+      - master
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - ".github/scripts/build_xapk.py"
+      - ".github/workflows/android-bundles.yml"
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: "Build variant ('auto' uses release if keystore secret exists, otherwise debug)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - release
+          - debug
+      release_tag:
+        description: "Optional GitHub Release tag to attach .apk, .aab & .xapk (leave empty for artifact-only)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-bundles:
+    name: Build Android APK, AAB & XAPK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+
+      - name: Prepare Android signing keystores & optional Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        shell: bash
+        run: |
+          if [ ! -s debug.keystore ]; then
+            if [ -s debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore || true
+            fi
+            if [ ! -s debug.keystore ]; then
+              keytool -genkeypair -v -keystore debug.keystore \
+                -storepass android -alias androiddebugkey -keypass android \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+            fi
+          fi
+          if [ ! -s app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s\n' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            elif [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > app/google-services.json
+            fi
+          fi
+
+      - name: Build Android APK, AAB & XAPK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          BUILD_MODE: ${{ github.event.inputs.build_mode || 'auto' }}
+          RELEASE_TAG: ${{ github.event.inputs.release_tag || '' }}
+        shell: bash
+        run: |
+          mkdir -p dist
+          SUFFIX="${RELEASE_TAG:-android}"
+          if [ -n "$RELEASE_TAG" ]; then
+            PREFIX="ADMxTV-${RELEASE_TAG}-android"
+          else
+            PREFIX="ADMxTV-android"
+          fi
+
+          HAS_KEYSTORE="false"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            HAS_KEYSTORE="true"
+          fi
+
+          if [ "$BUILD_MODE" = "release" ] && [ "$HAS_KEYSTORE" != "true" ]; then
+            echo "Release build requested but KEYSTORE_BASE64/STORE_PASSWORD/KEY_PASSWORD secrets are missing." >&2
+            exit 1
+          fi
+
+          if [ "$BUILD_MODE" != "debug" ] && [ "$HAS_KEYSTORE" = "true" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            export KEYSTORE_PATH="${{ github.workspace }}/my-upload-key.jks"
+            gradle :app:assembleRelease :app:bundleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk "dist/${PREFIX}.apk"
+            cp app/build/outputs/bundle/release/app-release.aab "dist/${PREFIX}.aab"
+          else
+            gradle :app:assembleDebug :app:bundleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk "dist/${PREFIX}.apk"
+            cp app/build/outputs/bundle/debug/app-debug.aab "dist/${PREFIX}.aab"
+          fi
+
+          python3 .github/scripts/build_xapk.py \
+            --apk "dist/${PREFIX}.apk" \
+            --out "dist/${PREFIX}.xapk"
+
+          ls -lh dist/
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: admxtv-android-apk
+          path: dist/*.apk
+
+      - name: Upload Android AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: admxtv-android-aab
+          path: dist/*.aab
+
+      - name: Upload Android XAPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: admxtv-android-xapk
+          path: dist/*.xapk
+
+      - name: Attach bundles to GitHub Release (if release_tag specified)
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.release_tag }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "ADMxTV ${TAG}" --generate-notes
+          fi
+          bash .github/scripts/upload-release-asset.sh "$TAG" dist/*.apk dist/*.aab dist/*.xapk

@@ -1,4 +1,4 @@
-name: Deploy Livefy IPTV to Firebase Hosting
+name: Deploy ADMxTV to Firebase Hosting
 
 on:
   push:

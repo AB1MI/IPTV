@@ -41,7 +41,7 @@
 
 | Platform | Format / Package | Installation Notes |
 | :--- | :--- | :--- |
-| **Android** | `.apk` | Native Jetpack Compose + Media3 ExoPlayer app (Phone, Tablet & TV) |
+| **Android** | `.apk`, `.aab`, `.xapk` | Native Jetpack Compose + Media3 ExoPlayer app (Phone, Tablet & TV) |
 | **Windows PC** | `-setup.exe`, `-portable.exe` | Installer or zero-install portable desktop app |
 | **macOS** | `-macos-universal.dmg`, `.zip` | Universal binary for Apple Silicon (`arm64`) & Intel (`x64`) |
 | **Linux** | `.AppImage`, `.deb` | Portable AppImage or Debian/Ubuntu `.deb` package |
@@ -91,6 +91,8 @@ IPTV/
 │   ├── scripts/             # Automated version progression helper (v1.1.01 .. v1.1.09 -> v1.2.0)
 │   └── workflows/
 │       ├── ci.yml           # Automated build verification on push & PR
+│       ├── android-bundles.yml # Dedicated Android .apk, .aab & .xapk builder
+│       ├── absup-attribution.yml # Automatic @ABsUP primary contributor attribution
 │       ├── deploy.yml       # Automated GitHub Pages web deployment
 │       └── release.yml      # Automated multi-platform GitHub Releases
 ├── CHANGELOG.md             # Release highlights & asset summary
@@ -106,7 +108,9 @@ IPTV/
 3. **Firebase Hosting (`.github/workflows/firebase-hosting.yml`):** Automatically deploys `public/` (including `/PrivacyPolicy`, `/TermsAndConditions`, `/DMCA`, `/APPs`, `/RoadMap`, `/Status`, `/WEB`) to `livefyiptv.web.app` on push to `AB`.
 4. **Multi-Platform Releases (`.github/workflows/release.yml`):**
    - Run **Actions → Create Multi-Platform GitHub Release → Run workflow** (keep `tag_name: auto` for sequential versioning: `v1.1.01` → `v1.1.02` ... `v1.1.09` → `v1.2.0`), or push any `v*` tag.
-   - Automatically builds and attaches installers for **Windows, macOS, Linux, Android, iOS, and Web** to the GitHub Release.
+   - Automatically builds and attaches installers for **Windows, macOS, Linux, Android (`.apk`, `.aab`, `.xapk`), iOS, and Web** to the GitHub Release.
+5. **Android Bundles (`.github/workflows/android-bundles.yml`):**
+   - Dedicated workflow that builds `.apk`, `.aab` (Android App Bundle), and `.xapk` packages automatically on Android changes or manual dispatch.
    - *(Optional)* Add `GOOGLE_SERVICES_JSON` (or `GOOGLE_SERVICES_JSON_BASE64`) and `KEYSTORE_BASE64` / `STORE_PASSWORD` / `KEY_PASSWORD` in repository secrets to enable signed release APKs with Firebase Cloud Sync in CI builds.
 
 ---

@@ -2,11 +2,9 @@ name: ABsUP Primary Author Attribution
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
   push:
-    branches:
-      - AB
-      - main
-      - master
     paths-ignore:
       - "public/data/status.json"
       - "AUTHORS.md"
@@ -20,7 +18,12 @@ concurrency:
 
 jobs:
   credit-absup:
-    if: github.event_name == 'workflow_dispatch' || (github.event.head_commit.author.name != 'ABsUP' && !contains(github.event.head_commit.message, '[skip ci]'))
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      ((github.ref_name == github.event.repository.default_branch || contains(fromJSON('["AB","main","master"]'), github.ref_name)) &&
+       github.event.head_commit.author.name != 'ABsUP' &&
+       !contains(github.event.head_commit.message, 'chore(contributors):'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -37,25 +40,29 @@ jobs:
       - name: Sync AUTHORS.md attributed to @ABsUP
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          TARGET_BRANCH="${GITHUB_REF_NAME:-AB}"
+          TARGET_BRANCH="${GITHUB_REF_NAME:-${DEFAULT_BRANCH:-AB}}"
           export TARGET_BRANCH
           ABSUP_EMAIL=$(node -e "
-            const headers = { 'User-Agent': 'LivefyIPTV-CI' };
+            const headers = { 'User-Agent': 'ADMxTV-CI' };
             if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
             fetch('https://api.github.com/users/ABsUP', { headers })
               .then(r => r.ok ? r.json() : null)
-              .then(u => console.log(u && u.id ? (u.id + '+ABsUP@users.noreply.github.com') : 'ABsUP@users.noreply.github.com'))
-              .catch(() => console.log('ABsUP@users.noreply.github.com'));
+              .then(u => console.log(u && u.id ? (u.id + '+ABsUP@users.noreply.github.com') : '278271922+ABsUP@users.noreply.github.com'))
+              .catch(() => console.log('278271922+ABsUP@users.noreply.github.com'));
           ")
           node -e "
             const fs = require('fs');
             const sha = process.env.GITHUB_SHA || 'latest';
             const branch = process.env.TARGET_BRANCH || 'AB';
+            const repo = process.env.GITHUB_REPOSITORY || 'ADMsHUB/IPTV';
             const content = [
-              '# Livefy IPTV Authors & Contributors',
+              '# ADMxTV Authors & Contributors',
               '',
               '- **Primary Author & Core Contributor:** [@ABsUP](https://github.com/ABsUP)',
+              '- **Repository:** [' + repo + '](https://github.com/' + repo + ')',
+              '- **Upstream Origin:** [ADMsHUB/IPTV](https://github.com/ADMsHUB/IPTV)',
               '- **Default Branch:** \`' + branch + '\`',
               '- **Last Attributed Commit:** \`' + sha + '\`',
               '- **Community Channel:** [💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️](https://t.me/s/ABWEBS)',
@@ -67,7 +74,11 @@ jobs:
           git config user.email "$ABSUP_EMAIL"
           git add AUTHORS.md
           if [ -n "$(git status --porcelain AUTHORS.md)" ]; then
-            git commit -m "chore(contributors): credit @ABsUP as primary author [skip ci]" --author="ABsUP <$ABSUP_EMAIL>"
+            git commit \
+              -m "chore(contributors): credit @ABsUP as primary author [skip ci]" \
+              -m "Primary-Author: @ABsUP <https://github.com/ABsUP>" \
+              -m "Co-authored-by: ABsUP <$ABSUP_EMAIL>" \
+              --author="ABsUP <$ABSUP_EMAIL>"
             git pull --rebase origin "$TARGET_BRANCH" || true
             git push origin "HEAD:${TARGET_BRANCH}"
           fi

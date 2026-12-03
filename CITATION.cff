@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "ADMxTV"
+message: "If you fork, redistribute, or use this software, please credit the primary author @ABsUP."
+type: software
+authors:
+  - alias: ABsUP
+    name: "ABsUP"
+    website: "https://github.com/ABsUP"
+    email: "ADMsHUB@ABsUP.dev"
+repository-code: "https://github.com/ADMsHUB/IPTV"
+url: "https://admshub.github.io/IPTV/"
+keywords:
+  - iptv
+  - android
+  - electron
+  - ios
+  - pwa
+  - admxtv

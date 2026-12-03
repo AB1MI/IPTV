@@ -282,7 +282,7 @@
 
   function classifyAssetPlatform(name) {
     const lower = String(name || '').toLowerCase();
-    if (lower.endsWith('.apk') || lower.endsWith('.aab')) return 'android';
+    if (lower.endsWith('.apk') || lower.endsWith('.aab') || lower.endsWith('.xapk')) return 'android';
     if (lower.endsWith('.exe') || lower.endsWith('.msi') || lower.includes('-win-')) return 'windows';
     if (lower.endsWith('.dmg') || lower.includes('-mac-') || lower.includes('macos')) return 'macos';
     if (lower.endsWith('.appimage') || lower.endsWith('.deb') || lower.includes('-linux-')) return 'linux';

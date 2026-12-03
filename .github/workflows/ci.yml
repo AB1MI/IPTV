@@ -70,8 +70,12 @@ jobs:
             fi
           fi
 
-      - name: Build Android Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+      - name: Build Android Debug APK, AAB & XAPK
+        run: |
+          gradle :app:assembleDebug :app:bundleDebug --no-daemon
+          python3 .github/scripts/build_xapk.py \
+            --apk app/build/outputs/apk/debug/app-debug.apk \
+            --out dist/ADMxTV-ci-android.xapk
 
   ios-ci:
     name: Verify iOS (iPhone/iPad) Build
