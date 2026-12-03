@@ -109,6 +109,7 @@ IPTV/
    - Run **Actions → Create Multi-Platform GitHub Release → Run workflow** (keep `tag_name: auto` for sequential versioning: `v1.1.01` → `v1.1.02` ... `v1.1.09` → `v1.2.0`), or push any `v*` tag.
    - Automatically builds and attaches installers for **Windows, macOS, Linux, Android (`.apk`, `.aab`, `.xapk`), iOS, and Web** to the GitHub Release.
    - *(Optional)* Add `GOOGLE_SERVICES_JSON` (or `GOOGLE_SERVICES_JSON_BASE64`) and `KEYSTORE_BASE64` / `STORE_PASSWORD` / `KEY_PASSWORD` in repository secrets to enable signed release APKs/AABs/XAPKs with Firebase Cloud Sync in CI builds.
+   - *(Optional)* Add `ABSUP_RELEASE_TOKEN` (a GitHub token from `@ABsUP` with `Contents: Read & Write` / `repo` permission) in repository secrets so GitHub Releases display **`@ABsUP released this`** instead of `@github-actions released this` (falls back automatically to `github.token` if unset).
 
 ---
 

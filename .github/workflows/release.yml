@@ -77,6 +77,7 @@ jobs:
       - name: Create or ensure GitHub Release upfront
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
           tag_name: ${{ steps.resolve.outputs.tag }}
           name: ${{ steps.resolve.outputs.title }}
           body_path: release-notes.md
@@ -106,11 +107,11 @@ jobs:
               fs.writeFileSync('staging/firebase-config.json', JSON.stringify(cfg, null, 2) + '\n');
             "
           fi
-          (cd staging && zip -r "../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-web.zip" .)
+          (cd staging && zip -r "../dist/ADMxTV-${{ needs.meta.outputs.tag }}-web.zip" .)
 
       - name: Immediately publish Web Suite to GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
         run: |
           shopt -s nullglob
@@ -186,7 +187,7 @@ jobs:
 
       - name: Immediately publish Android bundles (.apk, .aab, .xapk) to GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
         run: |
           shopt -s nullglob
@@ -248,9 +249,9 @@ jobs:
           npm run ${{ matrix.script }}
           TAG="${{ needs.meta.outputs.tag }}"
           SEMVER="${{ needs.meta.outputs.semver }}"
-          for f in dist/LivefyIPTV-"${SEMVER}"-*; do
+          for f in dist/ADMxTV-"${SEMVER}"-*; do
             [ -e "$f" ] || continue
-            newname="${f/LivefyIPTV-${SEMVER}-/LivefyIPTV-${TAG}-}"
+            newname="${f/ADMxTV-${SEMVER}-/ADMxTV-${TAG}-}"
             if [ "$f" != "$newname" ]; then
               mv "$f" "$newname"
             fi
@@ -258,7 +259,7 @@ jobs:
 
       - name: Immediately publish ${{ matrix.label }} installers to GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
         run: |
           shopt -s nullglob
@@ -315,11 +316,11 @@ jobs:
         run: |
           mkdir -p dist ios/build/Payload
           cp -R ios/build/Release-iphoneos/LivefyIPTV.app ios/build/Payload/
-          (cd ios/build && zip -r "../../dist/LivefyIPTV-${{ needs.meta.outputs.tag }}-ios-unsigned.ipa" Payload)
+          (cd ios/build && zip -r "../../dist/ADMxTV-${{ needs.meta.outputs.tag }}-ios-unsigned.ipa" Payload)
 
       - name: Immediately publish iOS IPA to GitHub Release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
         run: |
           shopt -s nullglob
@@ -333,7 +334,7 @@ jobs:
     steps:
       - name: Write live release status summary
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
           TAG: ${{ needs.meta.outputs.tag }}
           TITLE: ${{ needs.meta.outputs.title }}
           RES_META: ${{ needs.meta.result }}
