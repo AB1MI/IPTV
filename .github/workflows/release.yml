@@ -1,5 +1,6 @@
 # Progressive Multi-Platform Release Workflow (authored & maintained with @ABsUP)
-name: Create Multi-Platform GitHub Release
+name: "🧠 ADMxTV // NEXUS Release Protocol"
+run-name: "🛸 NEXUS CORE • ADMxTV ${{ github.event.inputs.tag_name || github.ref_name }} • BUILD SEQUENCE"
 
 on:
   push:
@@ -23,10 +24,11 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   meta:
-    name: Resolve Version & Ensure Release
+    name: 🧠 01 // NEXUS CORE • Release Initialization
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
@@ -34,17 +36,22 @@ jobs:
       title: ${{ steps.resolve.outputs.title }}
       prerelease: ${{ steps.resolve.outputs.prerelease }}
     steps:
-      - name: Checkout repository tags
+      - name: ⏱️ Mark NEXUS Core start timestamp
+        id: timer
+        shell: bash
+        run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: 📥 Checkout repository & tags
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Node.js 20
+      - name: 🟢 Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Resolve version & tag
+      - name: 🧭 Resolve release version & metadata
         id: resolve
         env:
           INPUT_TAG_NAME: ${{ github.event.inputs.tag_name }}
@@ -68,13 +75,13 @@ jobs:
           echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
           echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
 
-      - name: Prepare dynamic release notes
+      - name: 📝 Prepare release notes
         shell: bash
         run: |
           TITLE="${{ steps.resolve.outputs.title }}"
           sed "1s/^# .*/# ${TITLE}/" CHANGELOG.md > release-notes.md
 
-      - name: Create or ensure GitHub Release upfront
+      - name: 🚀 Create or prepare GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           token: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
@@ -84,15 +91,35 @@ jobs:
           prerelease: ${{ steps.resolve.outputs.prerelease == 'true' }}
           generate_release_notes: true
 
+      - name: 📊 Publish NEXUS Core progress & ETA card
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          node .github/scripts/nexus-progress.js \
+            --mode=job-card \
+            --job=meta \
+            --status="${{ job.status }}" \
+            --started="${{ steps.timer.outputs.started }}" \
+            --tag="${{ steps.resolve.outputs.tag }}"
+
   build-web:
-    name: Build & Release Web Suite
+    name: 🌐 02 // WEB MATRIX • Deployment Package
     needs: meta
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: ⏱️ Mark Web Matrix start timestamp
+        id: timer
+        shell: bash
+        run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package Web Suite
+      - name: 📦 Package Web Suite
         env:
           FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         shell: bash
@@ -109,7 +136,7 @@ jobs:
           fi
           (cd staging && zip -r "../dist/ADMxTV-${{ needs.meta.outputs.tag }}-web.zip" .)
 
-      - name: Immediately publish Web Suite to GitHub Release
+      - name: ⬆️ Publish Web Suite asset
         env:
           GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
@@ -117,26 +144,48 @@ jobs:
           shopt -s nullglob
           bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.zip
 
+      - name: 📊 Publish Web Matrix progress & ETA card
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          if command -v node >/dev/null 2>&1; then
+            node .github/scripts/nexus-progress.js \
+              --mode=job-card \
+              --job=web \
+              --status="${{ job.status }}" \
+              --started="${{ steps.timer.outputs.started }}" \
+              --tag="${{ needs.meta.outputs.tag }}"
+          fi
+
   build-android:
-    name: Build & Release Android (.apk, .aab, .xapk)
+    name: 🤖 03 // ANDROID MATRIX • App Payloads
     needs: meta
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: ⏱️ Mark Android Matrix start timestamp
+        id: timer
+        shell: bash
+        run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: ☕ Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Set up Gradle
+      - name: 🐘 Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: wrapper
 
-      - name: Prepare Android signing keystores & optional Firebase config
+      - name: 🔐 Prepare Android signing & Firebase config
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
@@ -161,7 +210,7 @@ jobs:
             fi
           fi
 
-      - name: Build Android APK, AAB & XAPK
+      - name: 🏗️ Build APK, AAB & XAPK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -185,7 +234,7 @@ jobs:
             --apk "dist/ADMxTV-${TAG}-android.apk" \
             --out "dist/ADMxTV-${TAG}-android.xapk"
 
-      - name: Immediately publish Android bundles (.apk, .aab, .xapk) to GitHub Release
+      - name: ⬆️ Publish Android packages
         env:
           GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
@@ -193,40 +242,65 @@ jobs:
           shopt -s nullglob
           bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.apk dist/*.aab dist/*.xapk
 
+      - name: 📊 Publish Android Matrix progress & ETA card
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          if command -v node >/dev/null 2>&1; then
+            node .github/scripts/nexus-progress.js \
+              --mode=job-card \
+              --job=android \
+              --status="${{ job.status }}" \
+              --started="${{ steps.timer.outputs.started }}" \
+              --tag="${{ needs.meta.outputs.tag }}"
+          fi
+
   build-desktop:
-    name: Build & Release Desktop (${{ matrix.label }})
+    name: 🖥️ 04 // DESKTOP MATRIX • ${{ matrix.label }}
     needs: meta
     strategy:
       fail-fast: false
       matrix:
         include:
-          - label: Windows
+          - key: desktop_win
+            label: Windows
             os: windows-latest
             script: build:win
-          - label: macOS
+          - key: desktop_mac
+            label: macOS
             os: macos-latest
             script: build:mac
-          - label: Linux
+          - key: desktop_linux
+            label: Linux
             os: ubuntu-latest
             script: build:linux
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout repository
+      - name: ⏱️ Mark Desktop (${{ matrix.label }}) start timestamp
+        id: timer
+        shell: bash
+        run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: 🟢 Set up Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Install Desktop dependencies
+      - name: 📦 Install Desktop dependencies
         working-directory: desktop
         shell: bash
         run: |
           npm install --no-audit --no-fund
           npm version "${{ needs.meta.outputs.semver }}" --no-git-tag-version --allow-same-version
 
-      - name: Inject runtime Firebase Web config (if secret provided)
+      - name: 🔧 Inject Firebase Web config
         env:
           FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         shell: bash
@@ -240,7 +314,7 @@ jobs:
             "
           fi
 
-      - name: Build ${{ matrix.label }} installers
+      - name: 🏗️ Build ${{ matrix.label }} installers
         working-directory: desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -257,7 +331,7 @@ jobs:
             fi
           done
 
-      - name: Immediately publish ${{ matrix.label }} installers to GitHub Release
+      - name: ⬆️ Publish ${{ matrix.label }} installers
         env:
           GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
@@ -270,19 +344,39 @@ jobs:
             desktop/dist/*.AppImage \
             desktop/dist/*.deb
 
+      - name: 📊 Publish Desktop (${{ matrix.label }}) progress & ETA card
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          node .github/scripts/nexus-progress.js \
+            --mode=job-card \
+            --job="${{ matrix.key }}" \
+            --status="${{ job.status }}" \
+            --started="${{ steps.timer.outputs.started }}" \
+            --tag="${{ needs.meta.outputs.tag }}"
+
   build-ios:
-    name: Build & Release iOS App (iPhone / iPad)
+    name: 📱 05 // iOS MATRIX • Mobile Payload
     needs: meta
     runs-on: macos-latest
     steps:
-      - name: Checkout repository
+      - name: ⏱️ Mark iOS Matrix start timestamp
+        id: timer
+        shell: bash
+        run: echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install XcodeGen
+      - name: 🛠️ Install XcodeGen
         shell: bash
         run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
 
-      - name: Stage Web Bundle for iOS
+      - name: 📦 Stage Web bundle for iOS
         env:
           FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
         shell: bash
@@ -293,7 +387,7 @@ jobs:
             python3 -c 'import json, os; cfg = json.load(open("public/firebase-config.example.json", encoding="utf-8")); cfg["apiKey"] = os.environ["FIREBASE_WEB_API_KEY"]; open("ios/Resources/www/firebase-config.json", "w", encoding="utf-8").write(json.dumps(cfg, indent=2) + "\n")'
           fi
 
-      - name: Generate Xcode project & build unsigned iOS app
+      - name: 🏗️ Generate Xcode project & build iOS app
         working-directory: ios
         shell: bash
         run: |
@@ -311,14 +405,14 @@ jobs:
             CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
             build
 
-      - name: Package IPA bundle
+      - name: 📦 Package unsigned IPA
         shell: bash
         run: |
           mkdir -p dist ios/build/Payload
           cp -R ios/build/Release-iphoneos/ADMxTV.app ios/build/Payload/
           (cd ios/build && zip -r "../../dist/ADMxTV-${{ needs.meta.outputs.tag }}-ios-unsigned.ipa" Payload)
 
-      - name: Immediately publish iOS IPA to GitHub Release
+      - name: ⬆️ Publish iOS IPA
         env:
           GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
         shell: bash
@@ -326,14 +420,66 @@ jobs:
           shopt -s nullglob
           bash .github/scripts/upload-release-asset.sh "${{ needs.meta.outputs.tag }}" dist/*.ipa
 
+      - name: 📊 Publish iOS Matrix progress & ETA card
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          if command -v node >/dev/null 2>&1; then
+            node .github/scripts/nexus-progress.js \
+              --mode=job-card \
+              --job=ios \
+              --status="${{ job.status }}" \
+              --started="${{ steps.timer.outputs.started }}" \
+              --tag="${{ needs.meta.outputs.tag }}"
+          fi
+
+  live-monitor:
+    name: 🛰️ 06 // LIVE TELEMETRY • Progress & ETA
+    needs: meta
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - name: 📥 Checkout telemetry scripts
+        uses: actions/checkout@v4
+
+      - name: 🟢 Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 📡 Stream animated build percentage & ETA
+        env:
+          ACTIONS_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
+        shell: bash
+        run: |
+          node .github/scripts/nexus-progress.js \
+            --mode=live \
+            --tag="${{ needs.meta.outputs.tag }}"
+
   release-summary:
-    name: Multi-Platform Release Summary
-    needs: [meta, build-web, build-android, build-desktop, build-ios]
+    name: 🛸 07 // MISSION CONTROL • Release Intelligence
+    needs: [meta, build-web, build-android, build-desktop, build-ios, live-monitor]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
-      - name: Write live release status summary
+      - name: 📥 Checkout telemetry scripts
+        uses: actions/checkout@v4
+
+      - name: 🟢 Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 🛸 Generate NEXUS Mission Control report
         env:
+          ACTIONS_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ secrets.ABSUP_RELEASE_TOKEN || github.token }}
           TAG: ${{ needs.meta.outputs.tag }}
           TITLE: ${{ needs.meta.outputs.title }}
@@ -344,21 +490,6 @@ jobs:
           RES_IOS: ${{ needs.build-ios.result }}
         shell: bash
         run: |
-          {
-            echo "## ${TITLE:-Multi-Platform Release} (\`${TAG:-n/a}\`)"
-            echo ""
-            echo "| Platform Job | Status |"
-            echo "| --- | --- |"
-            echo "| Release Setup (\`meta\`) | \`${RES_META}\` |"
-            echo "| Web Suite (\`build-web\`) | \`${RES_WEB}\` |"
-            echo "| Android (.apk, .aab, .xapk) (\`build-android\`) | \`${RES_ANDROID}\` |"
-            echo "| Desktop Matrix (\`build-desktop\`) | \`${RES_DESKTOP}\` |"
-            echo "| iOS IPA (\`build-ios\`) | \`${RES_IOS}\` |"
-            echo ""
-            if [ -n "$TAG" ]; then
-              echo "Release URL: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
-              echo ""
-              echo "### Published Release Assets"
-              gh release view "$TAG" --json assets --jq '.assets[] | "- `" + .name + "` (" + ((.size / 1048576 * 100 | round) / 100 | tostring) + " MB)"' || true
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          node .github/scripts/nexus-progress.js \
+            --mode=final-report \
+            --tag="${{ needs.meta.outputs.tag }}"
