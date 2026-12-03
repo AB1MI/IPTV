@@ -134,6 +134,6 @@ IPTV/
 
 ## Contact & Community
 
-- **Maintainer & Primary Author:** [@ABsUP](https://github.com/ABsUP) (`LivefyIPTV@ABsUP.dev`)
+- **Maintainer & Primary Author:** [@ABsUP](https://github.com/ABsUP) (`ADMsHUB@ABsUP.dev`)
 - **Telegram Channel:** [💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️](https://t.me/s/ABWEBS)
 - **Releases & Issue Tracker:** [github.com/ADMsHUB/IPTV](https://github.com/ADMsHUB/IPTV)

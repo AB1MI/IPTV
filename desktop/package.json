@@ -6,7 +6,7 @@
   "homepage": "https://github.com/ADMsHUB/IPTV",
   "author": {
     "name": "ADMxTV",
-    "email": "LivefyIPTV@ABsUP.dev"
+    "email": "ADMsHUB@ABsUP.dev"
   },
   "main": "main.js",
   "scripts": {
@@ -84,7 +84,7 @@
       ],
       "icon": "assets/icon.png",
       "category": "AudioVideo;Video;Player;",
-      "maintainer": "ADMxTV <LivefyIPTV@ABsUP.dev>",
+      "maintainer": "ADMxTV <ADMsHUB@ABsUP.dev>",
       "synopsis": "Ad-Free Live TV, Sports, News & Movies",
       "artifactName": "LivefyIPTV-${version}-linux-${arch}.${ext}"
     }

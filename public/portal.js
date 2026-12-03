@@ -101,7 +101,7 @@
             Primary Author &amp; Contributor:
             <a href="https://github.com/ABsUP" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-weight:700;">@ABsUP</a>
             &bull;
-            <a href="mailto:LivefyIPTV@ABsUP.dev" style="color:var(--text-muted);">LivefyIPTV@ABsUP.dev</a>
+            <a href="mailto:ADMsHUB@ABsUP.dev" style="color:var(--text-muted);">ADMsHUB@ABsUP.dev</a>
           </div>
           <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
             <a href="${routeUrl('APPs/')}">APPs</a>
@@ -482,7 +482,7 @@
     applyLang(current);
   }
 
-  async function copyContactEmail(email = 'LivefyIPTV@ABsUP.dev') {
+  async function copyContactEmail(email = 'ADMsHUB@ABsUP.dev') {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(email);
