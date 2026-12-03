@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Livefy IPTV"
+rootProject.name = "ADMxTV"
 
 include(":app")

@@ -36,7 +36,7 @@ class AppUpdateRepository {
             val request = Request.Builder()
                 .url(LATEST_RELEASE_API)
                 .header("Accept", "application/vnd.github+json")
-                .header("User-Agent", "LivefyIPTV-Android/${currentVersion}")
+                .header("User-Agent", "ADMxTV-Android/${currentVersion}")
                 .build()
 
             client.newCall(request).execute().use { response ->

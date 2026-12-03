@@ -15,4 +15,4 @@ if (!fs.existsSync(path.join(destDir, 'WEB', 'index.html'))) {
   throw new Error(`Failed to stage WEB/index.html into ${destDir}`);
 }
 
-console.log('Copied full Livefy IPTV portal and web player bundle to', destDir);
+console.log('Copied full ADMxTV portal and web player bundle to', destDir);

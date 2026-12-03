@@ -299,8 +299,8 @@ jobs:
         run: |
           xcodegen generate
           xcodebuild \
-            -project LivefyIPTV.xcodeproj \
-            -scheme LivefyIPTV \
+            -project ADMxTV.xcodeproj \
+            -scheme ADMxTV \
             -sdk iphoneos \
             -configuration Release \
             MARKETING_VERSION="${{ needs.meta.outputs.semver }}" \
@@ -315,7 +315,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist ios/build/Payload
-          cp -R ios/build/Release-iphoneos/LivefyIPTV.app ios/build/Payload/
+          cp -R ios/build/Release-iphoneos/ADMxTV.app ios/build/Payload/
           (cd ios/build && zip -r "../../dist/ADMxTV-${{ needs.meta.outputs.tag }}-ios-unsigned.ipa" Payload)
 
       - name: Immediately publish iOS IPA to GitHub Release

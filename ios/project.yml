@@ -1,10 +1,10 @@
-name: LivefyIPTV
+name: ADMxTV
 options:
   bundleIdPrefix: com.aistudio
   deploymentTarget:
     iOS: "15.0"
 targets:
-  LivefyIPTV:
+  ADMxTV:
     type: application
     platform: iOS
     sources:
@@ -17,7 +17,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aistudio.livefyiptv.ios
-        PRODUCT_NAME: LivefyIPTV
+        PRODUCT_NAME: ADMxTV
         MARKETING_VERSION: "1.1.1"
         CURRENT_PROJECT_VERSION: "3"
         TARGETED_DEVICE_FAMILY: "1,2"

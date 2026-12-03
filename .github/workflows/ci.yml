@@ -97,8 +97,8 @@ jobs:
         run: |
           xcodegen generate
           xcodebuild \
-            -project LivefyIPTV.xcodeproj \
-            -scheme LivefyIPTV \
+            -project ADMxTV.xcodeproj \
+            -scheme ADMxTV \
             -sdk iphoneos \
             -configuration Release \
             CODE_SIGNING_ALLOWED=NO \

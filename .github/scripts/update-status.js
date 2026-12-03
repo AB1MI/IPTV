@@ -37,7 +37,7 @@ async function probeEndpoint(ep) {
     const res = await fetch(ep.url, {
       method: 'GET',
       signal: controller.signal,
-      headers: { 'User-Agent': 'LivefyIPTV-StatusMonitor/1.0' },
+      headers: { 'User-Agent': 'ADMxTV-StatusMonitor/1.0' },
     });
     const latencyMs = Math.max(1, Date.now() - start);
     const up = res.ok || res.status < 500;
@@ -71,7 +71,7 @@ async function fetchGitHubStats() {
   try {
     const headers = {
       Accept: 'application/vnd.github+json',
-      'User-Agent': 'LivefyIPTV-StatusMonitor/1.0',
+      'User-Agent': 'ADMxTV-StatusMonitor/1.0',
     };
     if (process.env.GITHUB_TOKEN) {
       headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

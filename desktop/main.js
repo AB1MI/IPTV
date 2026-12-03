@@ -86,7 +86,7 @@ function fetchLatestGitHubRelease() {
   return new Promise((resolve, reject) => {
     const req = https.get(GITHUB_RELEASES_API, {
       headers: {
-        'User-Agent': `LivefyIPTV-Desktop/${app.getVersion()}`,
+        'User-Agent': `ADMxTV-Desktop/${app.getVersion()}`,
         Accept: 'application/vnd.github+json'
       }
     }, (res) => {
