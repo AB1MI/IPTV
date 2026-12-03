@@ -10,8 +10,8 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 private const val TAG = "AppUpdateRepository"
-private const val LATEST_RELEASE_API = "https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases/latest"
-private const val RELEASES_PAGE_URL = "https://github.com/GIRLsAB/LivefyIPTV/releases/latest"
+private const val LATEST_RELEASE_API = "https://api.github.com/repos/ADMsHUB/IPTV/releases/latest"
+private const val RELEASES_PAGE_URL = "https://github.com/ADMsHUB/IPTV/releases/latest"
 
 data class AppUpdateInfo(
     val versionName: String,

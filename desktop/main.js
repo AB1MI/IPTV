@@ -11,8 +11,8 @@ try {
   autoUpdater = null;
 }
 
-const GITHUB_RELEASES_API = 'https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases/latest';
-const GITHUB_RELEASES_PAGE = 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest';
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/ADMsHUB/IPTV/releases/latest';
+const GITHUB_RELEASES_PAGE = 'https://github.com/ADMsHUB/IPTV/releases/latest';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -330,7 +330,7 @@ function createMenu() {
       submenu: [
         {
           label: 'ADMxTV Releases',
-          click: () => shell.openExternal('https://github.com/GIRLsAB/LivefyIPTV/releases')
+          click: () => shell.openExternal('https://github.com/ADMsHUB/IPTV/releases')
         }
       ]
     }

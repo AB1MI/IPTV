@@ -3,8 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const REPO_OWNER = 'GIRLsAB';
-const REPO_NAME = 'LivefyIPTV';
+const REPO_OWNER = 'ADMsHUB';
+const REPO_NAME = 'IPTV';
 const STATUS_FILE = path.resolve(__dirname, '..', '..', 'public', 'data', 'status.json');
 
 const ENDPOINTS = [

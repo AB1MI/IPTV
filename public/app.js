@@ -21,8 +21,8 @@ const APP_URL = (() => {
 })();
 const ITEMS_PER_PAGE = 24;
 const LIVEFY_APP_VERSION = '1.1.02';
-const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/GIRLsAB/LivefyIPTV/releases/latest';
-const GITHUB_RELEASES_URL = 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest';
+const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/ADMsHUB/IPTV/releases/latest';
+const GITHUB_RELEASES_URL = 'https://github.com/ADMsHUB/IPTV/releases/latest';
 
 let tmdbCache = JSON.parse(localStorage.getItem('sf_tmdb') || '{}');
 let favorites = JSON.parse(localStorage.getItem('sf_fav') || '[]');

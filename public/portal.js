@@ -9,8 +9,8 @@
     appId: '1:393236362373:web:bd930b5b9c1ff63bf725ec',
   };
   const FIRESTORE_DATABASE_ID = 'ai-studio-android-livefyip-9ed7463e-d4ae-44f6-8059-01ca3f252c79';
-  const REPO_OWNER = 'GIRLsAB';
-  const REPO_NAME = 'LivefyIPTV';
+  const REPO_OWNER = 'ADMsHUB';
+  const REPO_NAME = 'IPTV';
   const RELEASES_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=30`;
   const ABSUP_USER_API = 'https://api.github.com/users/ABsUP';
   const CONTRIBUTORS_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contributors?per_page=20`;
@@ -113,7 +113,7 @@
             <a href="${routeUrl('DMCA/')}">DMCA</a>
             <a href="https://admshub.github.io/IPTV/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);">Official Site</a>
             <a href="https://t.me/s/ABWEBS" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">Telegram</a>
-            <a href="https://github.com/GIRLsAB/LivefyIPTV" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/ADMsHUB/IPTV" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       `;

@@ -6,9 +6,9 @@
 
 **Ad-Free • Bufferless • Multi-Platform Live TV, Sports, News & Movies**
 
-[![Release](https://img.shields.io/github/v/release/GIRLsAB/LivefyIPTV?style=for-the-badge&color=ff0000&label=Latest%20Release)](https://github.com/GIRLsAB/LivefyIPTV/releases)
-[![Multi-Platform CI](https://img.shields.io/github/actions/workflow/status/GIRLsAB/LivefyIPTV/ci.yml?style=for-the-badge&label=CI%20Build)](https://github.com/GIRLsAB/LivefyIPTV/actions/workflows/ci.yml)
-[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/GIRLsAB/LivefyIPTV/deploy.yml?style=for-the-badge&label=Web%20Deploy)](https://admshub.github.io/IPTV/)
+[![Release](https://img.shields.io/github/v/release/ADMsHUB/IPTV?style=for-the-badge&color=ff0000&label=Latest%20Release)](https://github.com/ADMsHUB/IPTV/releases)
+[![Multi-Platform CI](https://img.shields.io/github/actions/workflow/status/ADMsHUB/IPTV/ci.yml?style=for-the-badge&label=CI%20Build)](https://github.com/ADMsHUB/IPTV/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/ADMsHUB/IPTV/deploy.yml?style=for-the-badge&label=Web%20Deploy)](https://admshub.github.io/IPTV/)
 
 [**Official Home**](https://admshub.github.io/IPTV/) • [**WEB Player**](https://admshub.github.io/IPTV/WEB) • [**APPs Hub**](https://admshub.github.io/IPTV/APPs) • [**RoadMap**](https://admshub.github.io/IPTV/RoadMap) • [**Status**](https://admshub.github.io/IPTV/Status) • [**💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️ (Telegram)**](https://t.me/s/ABWEBS)
 
@@ -48,7 +48,7 @@
 | **iPhone / iPad** | `-ios-unsigned.ipa` / **PWA** | Sideload via AltStore/Sideloadly, or use Safari **Share → Add to Home Screen** |
 | **Web Suite** | `-web.zip` / GitHub Pages | Self-hostable static bundle or instant browser streaming |
 
-> Grab the latest builds from the [**Releases Page**](https://github.com/GIRLsAB/LivefyIPTV/releases).
+> Grab the latest builds from the [**Releases Page**](https://github.com/ADMsHUB/IPTV/releases).
 
 ---
 
@@ -82,7 +82,7 @@
 ## Project Architecture
 
 ```text
-LivefyIPTV/
+IPTV/
 ├── app/                     # Native Android app (Kotlin, Jetpack Compose, Media3, Firebase)
 ├── public/                  # Responsive Web Suite, PWA manifest & Service Worker (sw.js)
 ├── desktop/                 # Electron desktop app (Windows, macOS, Linux via electron-builder)
@@ -136,4 +136,4 @@ LivefyIPTV/
 
 - **Maintainer & Primary Author:** [@ABsUP](https://github.com/ABsUP) (`LivefyIPTV@ABsUP.dev`)
 - **Telegram Channel:** [💻𝗔𝗕𝘀⚡𝗪𝗘𝗕🛡️](https://t.me/s/ABWEBS)
-- **Releases & Issue Tracker:** [github.com/GIRLsAB/LivefyIPTV](https://github.com/GIRLsAB/LivefyIPTV)
+- **Releases & Issue Tracker:** [github.com/ADMsHUB/IPTV](https://github.com/ADMsHUB/IPTV)

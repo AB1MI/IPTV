@@ -30,7 +30,7 @@
       </p>
       <div class="cta-row">
         <a href="../WEB/" class="btn btn-primary"><i class="fas fa-play-circle"></i> Launch WEB Player</a>
-        <a id="appsLatestReleaseLink" href="https://github.com/GIRLsAB/LivefyIPTV/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+        <a id="appsLatestReleaseLink" href="https://github.com/ADMsHUB/IPTV/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
           <i class="fab fa-github"></i> View GitHub Releases
         </a>
         <a href="../Status/" class="btn btn-ghost"><i class="fas fa-chart-bar"></i> Live Analytics</a>
@@ -147,7 +147,7 @@
       },
     ];
 
-    let ghSummary = { ok: false, latestTag: 'v1.1.02', latestUrl: 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest', perPlatform: {}, latestAssets: {}, releases: [] };
+    let ghSummary = { ok: false, latestTag: 'v1.1.02', latestUrl: 'https://github.com/ADMsHUB/IPTV/releases/latest', perPlatform: {}, latestAssets: {}, releases: [] };
     let statusFeed = null;
     let latestFsMetrics = {};
 
@@ -168,7 +168,7 @@
         const count = combined.perDevice[p.key] || 0;
         const pct = Math.min(100, Math.round((count / total) * 100));
         const asset = getAssetForPlatform(p.key);
-        const dlUrl = (asset && asset.url) || ghSummary.latestUrl || 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest';
+        const dlUrl = (asset && asset.url) || ghSummary.latestUrl || 'https://github.com/ADMsHUB/IPTV/releases/latest';
         const sizeLabel = asset ? P.formatBytes(asset.size) : 'GitHub Release';
 
         return `
@@ -279,7 +279,7 @@
       document.getElementById('appsGhDownloads').textContent = P.formatNumber(combined.githubDownloads);
       document.getElementById('appsPortalClicks').textContent = P.formatNumber(combined.livePortalClicks);
       document.getElementById('appsLatestTag').textContent = ghSummary.latestTag || 'v1.1.02';
-      document.getElementById('appsLatestReleaseLink').href = ghSummary.latestUrl || 'https://github.com/GIRLsAB/LivefyIPTV/releases/latest';
+      document.getElementById('appsLatestReleaseLink').href = ghSummary.latestUrl || 'https://github.com/ADMsHUB/IPTV/releases/latest';
       renderGrid(combined);
     }
 
