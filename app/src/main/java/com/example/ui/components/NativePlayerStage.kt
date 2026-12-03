@@ -84,7 +84,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.example.model.AppSettings
 import com.example.model.AspectFitMode
 import com.example.model.Channel
-import com.example.player.LivefyPlayerManager
+import com.example.player.ADMxTVPlayerManager
 import com.example.player.PlayerRuntimeState
 import com.example.ui.theme.BroadcastCrimson
 import com.example.ui.theme.CardBorder
@@ -100,7 +100,7 @@ import java.util.Locale
 
 @Composable
 fun NativePlayerStage(
-    playerManager: LivefyPlayerManager,
+    playerManager: ADMxTVPlayerManager,
     playerState: PlayerRuntimeState,
     currentChannel: Channel?,
     settings: AppSettings,

@@ -34,7 +34,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.util.concurrent.TimeUnit
 
-private const val TAG = "LivefyPlayerManager"
+private const val TAG = "ADMxTVPlayerManager"
 
 private const val DEFAULT_BROWSER_UA =
     "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
@@ -68,7 +68,7 @@ private sealed interface PreflightOutcome {
 }
 
 @OptIn(UnstableApi::class)
-class LivefyPlayerManager(context: Context) {
+class ADMxTVPlayerManager(context: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var preflightJob: Job? = null

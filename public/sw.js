@@ -1,16 +1,16 @@
 'use strict';
 
-const CACHE_VERSION = 'v1.1.08-legal-pages';
-const CORE_CACHE = `livefy-core-${CACHE_VERSION}`;
-const RUNTIME_CACHE = `livefy-runtime-${CACHE_VERSION}`;
-const META_CACHE = 'livefy-meta-v1';
+const CACHE_VERSION = 'v1.1.09-admxtv';
+const CORE_CACHE = `admxtv-core-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `admxtv-runtime-${CACHE_VERSION}`;
+const META_CACHE = 'admxtv-meta-v1';
 
 const SCOPE_URL = (self.registration && self.registration.scope)
   ? self.registration.scope
   : new URL('./', self.location.href).href;
 
 const toScopedUrl = (relPath) => new URL(relPath, SCOPE_URL).href;
-const LAST_CHANNEL_META_URL = toScopedUrl('__livefy_meta__/last-channel.json');
+const LAST_CHANNEL_META_URL = toScopedUrl('__admxtv_meta__/last-channel.json');
 
 const CORE_ASSETS = [
   toScopedUrl('./'),

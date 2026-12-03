@@ -3,7 +3,7 @@ import UIKit
 import WebKit
 
 @main
-struct LivefyIPTVApp: App {
+struct ADMxTVApp: App {
     @StateObject private var holder = WebServerHolder()
 
     var body: some Scene {
@@ -13,7 +13,7 @@ struct LivefyIPTVApp: App {
                     .ignoresSafeArea()
 
                 if let url = holder.entryURL {
-                    LivefyWebView(url: url)
+                    ADMxTVWebView(url: url)
                         .ignoresSafeArea(.container, edges: .bottom)
                 } else {
                     VStack(spacing: 12) {
@@ -52,7 +52,7 @@ final class WebServerHolder: ObservableObject {
     }
 }
 
-struct LivefyWebView: UIViewRepresentable {
+struct ADMxTVWebView: UIViewRepresentable {
     let url: URL
 
     func makeCoordinator() -> Coordinator {

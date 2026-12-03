@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/livefy_launcher_fg_1795972024637"
+        android:drawable="@drawable/admxtv_launcher_fg"
         android:gravity="center" />
 </layer-list>

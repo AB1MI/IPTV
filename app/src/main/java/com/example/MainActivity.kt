@@ -71,7 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.ai.LivefyAiRepository
+import com.example.ai.ADMxTVAiRepository
 import com.example.auth.attemptAutoSignIn
 import com.example.auth.authStateFlow
 import com.example.auth.onGoogleSignInClicked
@@ -80,8 +80,8 @@ import com.example.data.FavoritesSyncRepository
 import com.example.data.M3uRepository
 import com.example.data.PreferencesRepository
 import com.example.model.AppExperienceMode
-import com.example.player.LivefyPlayerManager
-import com.example.ui.LivefyViewModel
+import com.example.player.ADMxTVPlayerManager
+import com.example.ui.ADMxTVViewModel
 import com.example.ui.components.AddAndSettingsDialog
 import com.example.ui.components.AppUpdateBanner
 import com.example.ui.components.ChannelBrowserPanel
@@ -97,7 +97,7 @@ import com.example.ui.theme.ElevatedSlate
 import com.example.ui.theme.LiveEmerald
 import com.example.ui.theme.ObsidianBg
 import com.example.ui.theme.TextMuted
-import com.example.ui.theme.LivefyIptvTheme
+import com.example.ui.theme.ADMxTVTheme
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseUser
@@ -118,7 +118,7 @@ class MainActivity : ComponentActivity() {
             val windowSizeClass = calculateWindowSizeClass(this)
             val isWideLayout = windowSizeClass.widthSizeClass != WindowWidthSizeClass.Compact
 
-            LivefyIptvTheme {
+            ADMxTVTheme {
                 val context = LocalContext.current
                 val scope = rememberCoroutineScope()
                 val credentialManager = remember(context) { CredentialManager.create(context) }
@@ -170,7 +170,7 @@ class MainActivity : ComponentActivity() {
                 }
 
                 key(userKey) {
-                    val viewModel: LivefyViewModel = viewModel(
+                    val viewModel: ADMxTVViewModel = viewModel(
                         key = userKey,
                         factory = viewModelFactory {
                             initializer {
@@ -184,18 +184,18 @@ class MainActivity : ComponentActivity() {
                                     null
                                 }
                                 val auth = if (hasFirebase) Firebase.auth else null
-                                LivefyViewModel(
+                                ADMxTVViewModel(
                                     currentUserId = signedInUser?.uid,
                                     m3uRepo = M3uRepository(),
                                     prefsRepo = PreferencesRepository(app),
                                     favoritesSyncRepo = FavoritesSyncRepository(db, auth),
-                                    aiRepo = LivefyAiRepository(),
-                                    playerManager = LivefyPlayerManager(app)
+                                    aiRepo = ADMxTVAiRepository(),
+                                    playerManager = ADMxTVPlayerManager(app)
                                 )
                             }
                         }
                     )
-                    LivefyMainScreen(
+                    ADMxTVMainScreen(
                         viewModel = viewModel,
                         isSignedIn = signedInUser != null,
                         isSigningIn = isSigningIn,
@@ -243,8 +243,8 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun LivefyMainScreen(
-    viewModel: LivefyViewModel,
+private fun ADMxTVMainScreen(
+    viewModel: ADMxTVViewModel,
     isSignedIn: Boolean,
     isSigningIn: Boolean,
     authErrorMessage: String?,
@@ -332,7 +332,7 @@ private fun LivefyMainScreen(
         topBar = {
             if (!uiState.isFullscreen) {
                 Column {
-                    LivefyTopBar(
+                    ADMxTVTopBar(
                         experienceMode = uiState.experienceMode,
                         sleepRemainingSec = uiState.sleepRemainingSec,
                         onModeChange = viewModel::setExperienceMode,
@@ -588,7 +588,7 @@ private fun LivefyMainScreen(
 }
 
 @Composable
-private fun LivefyTopBar(
+private fun ADMxTVTopBar(
     experienceMode: AppExperienceMode,
     sleepRemainingSec: Int,
     onModeChange: (AppExperienceMode) -> Unit,
@@ -611,7 +611,7 @@ private fun LivefyTopBar(
                 modifier = Modifier.weight(1f)
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.livefy_launcher_fg_1795972024637),
+                    painter = painterResource(id = R.drawable.admxtv_launcher_fg),
                     contentDescription = "ADMxTV logo",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

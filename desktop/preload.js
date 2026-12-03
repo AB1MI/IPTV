@@ -1,12 +1,12 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('livefyDesktop', {
+contextBridge.exposeInMainWorld('admxtvDesktop', {
   platform: process.platform,
   arch: process.arch,
   isDesktop: true
 });
 
-contextBridge.exposeInMainWorld('livefyUpdater', {
+contextBridge.exposeInMainWorld('admxtvUpdater', {
   getVersion: () => ipcRenderer.invoke('updater:getVersion'),
   checkForUpdates: (manual = true) => ipcRenderer.invoke('updater:check', manual),
   installUpdate: () => ipcRenderer.invoke('updater:install'),

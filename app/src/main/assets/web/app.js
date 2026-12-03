@@ -20,7 +20,7 @@ const APP_URL = (() => {
   return `${PRIMARY_WEB_URL}/WEB`;
 })();
 const ITEMS_PER_PAGE = 24;
-const LIVEFY_APP_VERSION = '1.1.02';
+const ADMXTV_APP_VERSION = '1.1.02';
 const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/ADMsHUB/IPTV/releases/latest';
 const GITHUB_RELEASES_URL = 'https://github.com/ADMsHUB/IPTV/releases/latest';
 
@@ -52,7 +52,7 @@ let resolvedFirebaseConfigPromise = null;
 function resolveFirebaseWebConfig() {
   if (resolvedFirebaseConfigPromise) return resolvedFirebaseConfigPromise;
   resolvedFirebaseConfigPromise = (async () => {
-    const injected = typeof window !== 'undefined' ? window.__LIVEFY_FIREBASE_CONFIG__ : null;
+    const injected = typeof window !== 'undefined' ? window.__ADMXTV_FIREBASE_CONFIG__ : null;
     if (injected && injected.apiKey) {
       return { ...FIREBASE_BASE_CONFIG, ...injected, authDomain: 'livefyiptv.firebaseapp.com' };
     }
@@ -162,8 +162,8 @@ function formatTime(sec) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-const LIVEFY_META_CACHE = 'livefy-meta-v1';
-const LAST_CHANNEL_CACHE_PATH = '__livefy_meta__/last-channel.json';
+const ADMXTV_META_CACHE = 'admxtv-meta-v1';
+const LAST_CHANNEL_CACHE_PATH = '__admxtv_meta__/last-channel.json';
 let lastMetaPositionSyncSec = -1;
 
 function getLastChannelMetaRequestUrl() {
@@ -215,7 +215,7 @@ async function saveLastChannelMetadataToCache(ch, overrides = {}) {
 
   if (typeof caches !== 'undefined') {
     try {
-      const cache = await caches.open(LIVEFY_META_CACHE);
+      const cache = await caches.open(ADMXTV_META_CACHE);
       const req = new Request(getLastChannelMetaRequestUrl());
       const res = new Response(JSON.stringify(payload), {
         status: 200,
@@ -232,7 +232,7 @@ async function saveLastChannelMetadataToCache(ch, overrides = {}) {
 async function loadLastChannelMetadataFromCache() {
   if (typeof caches !== 'undefined') {
     try {
-      const cache = await caches.open(LIVEFY_META_CACHE);
+      const cache = await caches.open(ADMXTV_META_CACHE);
       const match = await cache.match(getLastChannelMetaRequestUrl());
       if (match) {
         const data = await match.json();
@@ -259,14 +259,14 @@ async function loadLastChannelMetadataFromCache() {
 
 function getRootPrefix() {
   if (typeof document === 'undefined') return './';
-  const depthMeta = document.querySelector('meta[name="livefy-depth"]');
+  const depthMeta = document.querySelector('meta[name="admxtv-depth"]');
   const depth = depthMeta ? Number(depthMeta.getAttribute('content') || 0) : 0;
   return depth > 0 ? '../'.repeat(depth) : './';
 }
 
-function registerLivefyServiceWorker() {
+function registerADMxTVServiceWorker() {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
-  if (window.AndroidLivefy) return;
+  if (window.AndroidADMxTV) return;
   if (!/^https?:$/i.test(location.protocol)) return;
 
   const rootPrefix = getRootPrefix();
@@ -493,7 +493,7 @@ async function loadMoviesInBackground() {
 
 async function enrichMoviesWithTMDB() {
   let updated = false;
-  const maxItems = window.AndroidLivefy ? 30 : 150;
+  const maxItems = window.AndroidADMxTV ? 30 : 150;
   for (let i = 0; i < Math.min(movieChannels.length, maxItems); i++) {
     const ch = movieChannels[i];
     const searchName = ch.name
@@ -636,7 +636,7 @@ function getSearchQuery() {
 function getCategoryChannels(category) {
   if (currentPlaylistId) return customPlaylistChannels;
   if (category === 'live') {
-    // Match Android LivefyViewModel: Live shows liveChannels + mainChannels together
+    // Match Android ADMxTVViewModel: Live shows liveChannels + mainChannels together
     return allChannels;
   }
   if (category === 'movies') {
@@ -1059,7 +1059,7 @@ async function signInWithGoogleIdToken(idToken) {
   }
 }
 
-window.__livefyOnNativeIdToken = async (idToken) => {
+window.__admxtvOnNativeIdToken = async (idToken) => {
   isWebSigningIn = false;
   if (idToken) {
     await signInWithGoogleIdToken(idToken);
@@ -1067,7 +1067,7 @@ window.__livefyOnNativeIdToken = async (idToken) => {
   updateCloudSyncUi();
 };
 
-window.__livefyOnNativeAuthError = (msg) => {
+window.__admxtvOnNativeAuthError = (msg) => {
   isWebSigningIn = false;
   if (msg) {
     fbSyncState = 'error';
@@ -1084,7 +1084,7 @@ function createGoogleAuthProvider(authMod) {
   return provider;
 }
 
-const TELEMETRY_VISITOR_KEY = 'livefy_telemetry_visitor_v1';
+const TELEMETRY_VISITOR_KEY = 'admxtv_telemetry_visitor_v1';
 const EMPTY_TELEMETRY_METRICS = {
   totalUsers: 0,
   guestUsers: 0,
@@ -1099,9 +1099,9 @@ const EMPTY_TELEMETRY_METRICS = {
 };
 
 function detectRuntimePlatform() {
-  if (window.AndroidLivefy) return 'android';
+  if (window.AndroidADMxTV) return 'android';
   const ua = typeof navigator !== 'undefined' ? (navigator.userAgent || '').toLowerCase() : '';
-  if (window.livefyUpdater) {
+  if (window.admxtvUpdater) {
     if (ua.includes('win')) return 'windows';
     if (ua.includes('mac')) return 'macos';
     return 'linux';
@@ -1376,14 +1376,14 @@ async function handleCloudSyncButton(skipConfirm = false) {
     return;
   }
 
-  if (window.AndroidLivefy && typeof window.AndroidLivefy.requestGoogleSignIn === 'function') {
+  if (window.AndroidADMxTV && typeof window.AndroidADMxTV.requestGoogleSignIn === 'function') {
     isWebSigningIn = true;
     const headerLabel = document.getElementById('cloudSyncLabel');
     const settingsBadge = document.getElementById('settingsCloudBadge');
     if (headerLabel) headerLabel.textContent = 'Signing in...';
     if (settingsBadge) settingsBadge.textContent = '...';
     try {
-      window.AndroidLivefy.requestGoogleSignIn();
+      window.AndroidADMxTV.requestGoogleSignIn();
     } catch (_) {
       isWebSigningIn = false;
       updateCloudSyncUi();
@@ -1664,7 +1664,7 @@ function loadStream(url, isMovie) {
     flvPlayer.on(flvjs.Events.ERROR, () => retryViaProxyOrShowError(url, isMovie));
   } else if (isHlsUrl(playUrl) && typeof Hls !== 'undefined' && Hls.isSupported()) {
     const lowData = localStorage.getItem('sf_lowdata') === 'true';
-    const inAndroidWebView = Boolean(window.AndroidLivefy);
+    const inAndroidWebView = Boolean(window.AndroidADMxTV);
     hlsPlayer = new Hls({
       enableWorker: !inAndroidWebView,
       lowLatencyMode: !isMovie,
@@ -2127,7 +2127,7 @@ function setupEvents() {
   const brandLink = document.getElementById('brandReloadLink');
   if (brandLink) {
     brandLink.onclick = (e) => {
-      if (window.AndroidLivefy || window.livefyUpdater) {
+      if (window.AndroidADMxTV || window.admxtvUpdater) {
         e.preventDefault();
         location.reload();
       }
@@ -2164,19 +2164,19 @@ function setupEvents() {
   document.getElementById('sleepOpenBtn').onclick = () => document.getElementById('sleepModal').classList.add('show');
 
   // Optional Android WebView AI bridge integration
-  if (window.AndroidLivefy) {
+  if (window.AndroidADMxTV) {
     const aiSearchBtn = document.getElementById('aiSearchBtn');
     const analyzeBtn = document.getElementById('analyzeStreamBtn');
     aiSearchBtn.style.display = 'inline-flex';
     analyzeBtn.style.display = 'inline-flex';
     aiSearchBtn.onclick = () => {
       const q = document.getElementById('channelSearch').value.trim();
-      window.AndroidLivefy.openAiSearch(q);
+      window.AndroidADMxTV.openAiSearch(q);
     };
     analyzeBtn.onclick = () => {
       const list = getCurrentChannelList();
       const ch = list[currentIndex];
-      window.AndroidLivefy.analyzeCurrentChannel(ch ? ch.name : 'Live Stream', ch ? ch.group : 'TV');
+      window.AndroidADMxTV.analyzeCurrentChannel(ch ? ch.name : 'Live Stream', ch ? ch.group : 'TV');
     };
   }
 
@@ -2370,7 +2370,7 @@ function setupEvents() {
       canvas.height = video.videoHeight || 720;
       canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
       const link = document.createElement('a');
-      link.download = `livefy-screenshot-${Date.now()}.png`;
+      link.download = `admxtv-screenshot-${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       showToast('Screenshot saved');
@@ -2820,7 +2820,7 @@ function populateFsDrawer(query = '') {
   }
 }
 
-window.__livefyCleanup = () => {
+window.__admxtvCleanup = () => {
   try { destroyActivePlayers(); } catch (_) {}
 };
 
@@ -2885,14 +2885,14 @@ function pickWebOrIosDownloadUrl(release) {
 }
 
 async function checkWebReleaseUpdate(manual = false) {
-  if (window.AndroidLivefy) return;
+  if (window.AndroidADMxTV) return;
 
   const badge = document.getElementById('updateCheckBadge');
   if (manual && badge) badge.textContent = '...';
 
-  if (window.livefyUpdater) {
+  if (window.admxtvUpdater) {
     try {
-      await window.livefyUpdater.checkForUpdates(manual);
+      await window.admxtvUpdater.checkForUpdates(manual);
     } catch (_) {
       if (manual) showToast('Unable to check updates');
     } finally {
@@ -2902,7 +2902,7 @@ async function checkWebReleaseUpdate(manual = false) {
   }
 
   try {
-    const cacheKey = 'livefy_release_cache_v1';
+    const cacheKey = 'admxtv_release_cache_v1';
     const now = Date.now();
     let release = null;
     if (!manual) {
@@ -2934,7 +2934,7 @@ async function checkWebReleaseUpdate(manual = false) {
     }
 
     const remoteVersion = String(release.tag_name || '').replace(/^v/i, '').trim();
-    if (remoteVersion && compareSemVerClient(remoteVersion, LIVEFY_APP_VERSION) > 0) {
+    if (remoteVersion && compareSemVerClient(remoteVersion, ADMXTV_APP_VERSION) > 0) {
       pendingWebUpdate = {
         version: remoteVersion,
         downloadUrl: pickWebOrIosDownloadUrl(release),
@@ -2952,7 +2952,7 @@ async function checkWebReleaseUpdate(manual = false) {
       if (badge) badge.textContent = `v${remoteVersion}`;
       if (manual) showToast(`Update v${remoteVersion} available!`);
     } else if (manual) {
-      showToast(`ADMxTV v${LIVEFY_APP_VERSION} is up to date`);
+      showToast(`ADMxTV v${ADMXTV_APP_VERSION} is up to date`);
     }
   } catch (_) {
     if (manual) showToast('Unable to check for updates');
@@ -2968,14 +2968,14 @@ function setupUpdateNotifier() {
   const dismissBtn = document.getElementById('updateDismissBtn');
 
   if (versionLabel) {
-    versionLabel.textContent = `Check for Updates (v${LIVEFY_APP_VERSION})`;
+    versionLabel.textContent = `Check for Updates (v${ADMXTV_APP_VERSION})`;
   }
-  if (window.livefyUpdater) {
-    window.livefyUpdater.getVersion().then((ver) => {
+  if (window.admxtvUpdater) {
+    window.admxtvUpdater.getVersion().then((ver) => {
       if (ver && versionLabel) versionLabel.textContent = `Check for Updates (v${ver})`;
     }).catch(() => {});
 
-    window.livefyUpdater.onStatus((status) => {
+    window.admxtvUpdater.onStatus((status) => {
       if (!status) return;
       const badge = document.getElementById('updateCheckBadge');
       if (status.state === 'available') {
@@ -3005,7 +3005,7 @@ function setupUpdateNotifier() {
         });
       } else if (status.state === 'up-to-date') {
         if (badge) badge.textContent = 'CHECK';
-        if (status.manual) showToast(`ADMxTV v${status.version || LIVEFY_APP_VERSION} is up to date`);
+        if (status.manual) showToast(`ADMxTV v${status.version || ADMXTV_APP_VERSION} is up to date`);
       } else if (status.state === 'error' && status.manual) {
         if (badge) badge.textContent = 'CHECK';
         showToast('Unable to check for updates');
@@ -3021,9 +3021,9 @@ function setupUpdateNotifier() {
   }
   if (updateNowBtn) {
     updateNowBtn.onclick = async () => {
-      if (window.livefyUpdater) {
+      if (window.admxtvUpdater) {
         updateNowBtn.disabled = true;
-        await window.livefyUpdater.installUpdate();
+        await window.admxtvUpdater.installUpdate();
         return;
       }
       if (pendingWebUpdate) {
@@ -3035,19 +3035,19 @@ function setupUpdateNotifier() {
     };
   }
 
-  if (!window.AndroidLivefy && !window.livefyUpdater) {
+  if (!window.AndroidADMxTV && !window.admxtvUpdater) {
     setTimeout(() => checkWebReleaseUpdate(false), 3500);
   }
 }
 
 async function init() {
-  registerLivefyServiceWorker();
+  registerADMxTVServiceWorker();
   bindVideoListeners();
   setupEvents();
   setupUpdateNotifier();
   renderContinueWatching();
   updateCloudSyncUi();
-  if (!window.AndroidLivefy) {
+  if (!window.AndroidADMxTV) {
     ensureFirebaseInitialized();
   }
   await loadPlaylists();

@@ -15,14 +15,14 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
 
-private const val TAG = "LivefyAiRepository"
+private const val TAG = "ADMxTVAiRepository"
 
 data class AiChannelSearchResult(
     val summary: String,
     val matchedNames: List<String>
 )
 
-class LivefyAiRepository {
+class ADMxTVAiRepository {
 
     private val searchSchema = Schema.obj(
         properties = mapOf(

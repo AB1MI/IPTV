@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
 
-private val Context.livefyDataStore by preferencesDataStore(name = "livefy_iptv_prefs")
+private val Context.admxtvDataStore by preferencesDataStore(name = "admxtv_prefs")
 
 class PreferencesRepository(private val context: Context) {
 
@@ -31,15 +31,15 @@ class PreferencesRepository(private val context: Context) {
         val LOCK_PIN = stringPreferencesKey("lock_pin")
     }
 
-    val favoritesFlow: Flow<List<String>> = context.livefyDataStore.data.map { prefs ->
+    val favoritesFlow: Flow<List<String>> = context.admxtvDataStore.data.map { prefs ->
         decodeStringList(prefs[Keys.FAVORITES])
     }
 
-    val recentFlow: Flow<List<String>> = context.livefyDataStore.data.map { prefs ->
+    val recentFlow: Flow<List<String>> = context.admxtvDataStore.data.map { prefs ->
         decodeStringList(prefs[Keys.RECENT])
     }
 
-    val customPlaylistsFlow: Flow<List<CustomPlaylist>> = context.livefyDataStore.data.map { prefs ->
+    val customPlaylistsFlow: Flow<List<CustomPlaylist>> = context.admxtvDataStore.data.map { prefs ->
         val raw = prefs[Keys.CUSTOM_PLAYLISTS] ?: return@map emptyList()
         try {
             val arr = JSONArray(raw)
@@ -57,7 +57,7 @@ class PreferencesRepository(private val context: Context) {
         }
     }
 
-    val positionsFlow: Flow<Map<String, PlaybackPosition>> = context.livefyDataStore.data.map { prefs ->
+    val positionsFlow: Flow<Map<String, PlaybackPosition>> = context.admxtvDataStore.data.map { prefs ->
         val raw = prefs[Keys.POSITIONS] ?: return@map emptyMap()
         try {
             val obj = JSONObject(raw)
@@ -78,7 +78,7 @@ class PreferencesRepository(private val context: Context) {
         }
     }
 
-    val settingsFlow: Flow<AppSettings> = context.livefyDataStore.data.map { prefs ->
+    val settingsFlow: Flow<AppSettings> = context.admxtvDataStore.data.map { prefs ->
         AppSettings(
             autoPlay = prefs[Keys.AUTO_PLAY] ?: true,
             autoSkipOnError = prefs[Keys.AUTO_SKIP] ?: false,
@@ -92,7 +92,7 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun toggleFavorite(channelName: String): Boolean {
         var added = false
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             val list = decodeStringList(prefs[Keys.FAVORITES]).toMutableList()
             if (list.any { it.equals(channelName, ignoreCase = true) }) {
                 list.removeAll { it.equals(channelName, ignoreCase = true) }
@@ -107,13 +107,13 @@ class PreferencesRepository(private val context: Context) {
     }
 
     suspend fun replaceFavorites(channelNames: List<String>) {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             prefs[Keys.FAVORITES] = JSONArray(channelNames.distinct()).toString()
         }
     }
 
     suspend fun addRecent(channelName: String) {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             val list = decodeStringList(prefs[Keys.RECENT]).toMutableList()
             list.remove(channelName)
             list.add(0, channelName)
@@ -122,7 +122,7 @@ class PreferencesRepository(private val context: Context) {
     }
 
     suspend fun saveCustomPlaylist(playlist: CustomPlaylist) {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             val current = decodePlaylists(prefs[Keys.CUSTOM_PLAYLISTS]).toMutableList()
             current.add(playlist)
             prefs[Keys.CUSTOM_PLAYLISTS] = encodePlaylists(current)
@@ -130,14 +130,14 @@ class PreferencesRepository(private val context: Context) {
     }
 
     suspend fun deleteCustomPlaylist(id: String) {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             val current = decodePlaylists(prefs[Keys.CUSTOM_PLAYLISTS]).filterNot { it.id == id }
             prefs[Keys.CUSTOM_PLAYLISTS] = encodePlaylists(current)
         }
     }
 
     suspend fun savePlaybackPosition(url: String, positionMs: Long, durationMs: Long) {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             val raw = prefs[Keys.POSITIONS]
             val obj = try {
                 if (raw.isNullOrBlank()) JSONObject() else JSONObject(raw)
@@ -150,14 +150,14 @@ class PreferencesRepository(private val context: Context) {
     }
 
     suspend fun clearHistory() {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             prefs.remove(Keys.RECENT)
             prefs.remove(Keys.POSITIONS)
         }
     }
 
     suspend fun updateSettings(transform: (AppSettings) -> AppSettings) {
-        context.livefyDataStore.edit { prefs ->
+        context.admxtvDataStore.edit { prefs ->
             val current = AppSettings(
                 autoPlay = prefs[Keys.AUTO_PLAY] ?: true,
                 autoSkipOnError = prefs[Keys.AUTO_SKIP] ?: false,

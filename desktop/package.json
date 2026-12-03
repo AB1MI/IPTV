@@ -18,7 +18,7 @@
     "build:linux": "npm run prepare-web && electron-builder --linux"
   },
   "build": {
-    "appId": "com.aistudio.livefyiptv.desktop",
+    "appId": "com.aistudio.admxtv.desktop",
     "productName": "ADMxTV",
     "asar": true,
     "directories": {

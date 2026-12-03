@@ -4,7 +4,7 @@ import android.graphics.Bitmap
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.ai.LivefyAiRepository
+import com.example.ai.ADMxTVAiRepository
 import com.example.data.AppUpdateInfo
 import com.example.data.AppUpdateRepository
 import com.example.data.FavoriteChannel
@@ -21,7 +21,7 @@ import com.example.model.CustomPlaylist
 import com.example.model.PlaybackPosition
 import com.example.model.SortMode
 import com.example.model.VideoAnalysisUiState
-import com.example.player.LivefyPlayerManager
+import com.example.player.ADMxTVPlayerManager
 import com.example.player.PlayerRuntimeState
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
@@ -34,13 +34,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-private const val TAG = "LivefyViewModel"
+private const val TAG = "ADMxTVViewModel"
 private const val STOP_TIMEOUT_MILLIS = 5_000L
 
 sealed interface FavoritesSyncUiState {
@@ -50,7 +49,7 @@ sealed interface FavoritesSyncUiState {
     data class Error(val message: String) : FavoritesSyncUiState
 }
 
-data class LivefyUiState(
+data class ADMxTVUiState(
     val isLoadingCatalog: Boolean = true,
     val isLoadingMovies: Boolean = false,
     val experienceMode: AppExperienceMode = AppExperienceMode.NATIVE_PLAYER,
@@ -85,13 +84,13 @@ data class LivefyUiState(
     val toastMessage: String? = null
 )
 
-class LivefyViewModel(
+class ADMxTVViewModel(
     private val currentUserId: String?,
     private val m3uRepo: M3uRepository,
     private val prefsRepo: PreferencesRepository,
     private val favoritesSyncRepo: FavoritesSyncRepository,
-    private val aiRepo: LivefyAiRepository,
-    val playerManager: LivefyPlayerManager,
+    private val aiRepo: ADMxTVAiRepository,
+    val playerManager: ADMxTVPlayerManager,
     private val updateRepo: AppUpdateRepository = AppUpdateRepository()
 ) : ViewModel() {
 
@@ -119,8 +118,8 @@ class LivefyViewModel(
             )
     }
 
-    private val _uiState = MutableStateFlow(LivefyUiState())
-    val uiState: StateFlow<LivefyUiState> = combine(
+    private val _uiState = MutableStateFlow(ADMxTVUiState())
+    val uiState: StateFlow<ADMxTVUiState> = combine(
         _uiState,
         prefsRepo.favoritesFlow,
         cloudFavoritesState,
@@ -129,7 +128,7 @@ class LivefyViewModel(
         prefsRepo.positionsFlow,
         prefsRepo.settingsFlow
     ) { values ->
-        val base = values[0] as LivefyUiState
+        val base = values[0] as ADMxTVUiState
         @Suppress("UNCHECKED_CAST")
         val localFavorites = values[1] as List<String>
         val cloudSyncState = values[2] as FavoritesSyncUiState
@@ -157,7 +156,7 @@ class LivefyViewModel(
             playbackPositions = positions,
             settings = settings
         )
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, LivefyUiState())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, ADMxTVUiState())
 
     private val _aiSearchState = MutableStateFlow<AiSearchUiState>(AiSearchUiState.Idle)
     val aiSearchState: StateFlow<AiSearchUiState> = _aiSearchState.asStateFlow()
@@ -361,7 +360,7 @@ class LivefyViewModel(
         }
     }
 
-    fun filteredChannelsFor(state: LivefyUiState): List<Channel> {
+    fun filteredChannelsFor(state: ADMxTVUiState): List<Channel> {
         val baseList: List<Channel> = when {
             state.activeCustomPlaylistId != null ->
                 state.customPlaylistChannels[state.activeCustomPlaylistId].orEmpty()
@@ -429,7 +428,7 @@ class LivefyViewModel(
             .distinctBy { "${it.name}_${it.streamUrl}" }
     }
 
-    fun recentChannels(state: LivefyUiState): List<Channel> {
+    fun recentChannels(state: ADMxTVUiState): List<Channel> {
         val all = (state.liveChannels + state.mainChannels + state.movieChannels)
         return state.recentNames.mapNotNull { name -> all.firstOrNull { it.name == name } }
     }

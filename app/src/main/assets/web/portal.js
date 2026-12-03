@@ -14,10 +14,10 @@
   const RELEASES_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=30`;
   const ABSUP_USER_API = 'https://api.github.com/users/ABsUP';
   const CONTRIBUTORS_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contributors?per_page=20`;
-  const TELEMETRY_VISITOR_KEY = 'livefy_telemetry_visitor_v1';
-  const RELEASES_CACHE_KEY = 'livefy_gh_releases_cache_v1';
+  const TELEMETRY_VISITOR_KEY = 'admxtv_telemetry_visitor_v1';
+  const RELEASES_CACHE_KEY = 'admxtv_gh_releases_cache_v1';
 
-  const depthMeta = document.querySelector('meta[name="livefy-depth"]');
+  const depthMeta = document.querySelector('meta[name="admxtv-depth"]');
   const DEPTH = depthMeta ? Number(depthMeta.getAttribute('content') || 0) : 0;
   const ROOT_PREFIX = DEPTH > 0 ? '../'.repeat(DEPTH) : './';
 
@@ -124,7 +124,7 @@
   function resolveFirebaseConfig() {
     if (resolvedConfigPromise) return resolvedConfigPromise;
     resolvedConfigPromise = (async () => {
-      const injected = typeof window !== 'undefined' ? window.__LIVEFY_FIREBASE_CONFIG__ : null;
+      const injected = typeof window !== 'undefined' ? window.__ADMXTV_FIREBASE_CONFIG__ : null;
       if (injected && injected.apiKey) {
         return { ...FIREBASE_BASE_CONFIG, ...injected, authDomain: 'livefyiptv.firebaseapp.com' };
       }
@@ -452,7 +452,7 @@
   }
 
   function initLegalLanguageSwitcher(defaultLang = 'en') {
-    const STORAGE_KEY = 'livefy_legal_lang';
+    const STORAGE_KEY = 'admxtv_legal_lang';
     let current = defaultLang;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -493,7 +493,7 @@
     }
   }
 
-  window.LivefyPortal = {
+  window.ADMxTVPortal = {
     routeUrl,
     mountPortalChrome,
     showPortalToast,

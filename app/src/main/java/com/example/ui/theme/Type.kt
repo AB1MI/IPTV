@@ -19,7 +19,7 @@ val PlusJakartaFontFamily = FontFamily(
     Font(R.font.plus_jakarta_sans, FontWeight.Bold)
 )
 
-val LivefyTypography = Typography(
+val ADMxTVTypography = Typography(
     displaySmall = TextStyle(
         fontFamily = OrbitronFontFamily,
         fontWeight = FontWeight.Bold,

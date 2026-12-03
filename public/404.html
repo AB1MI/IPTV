@@ -21,9 +21,9 @@
   <script>
     (function () {
       var pathname = window.location.pathname || '/';
-      var ghMatch = pathname.match(/^\/(IPTV|LivefyIPTV)(\/|$)/i);
+      var ghMatch = pathname.match(/^\/(IPTV|ADMxTV)(\/|$)/i);
       var base = ghMatch ? '/' + ghMatch[1] + '/' : '/';
-      var rel = ghMatch ? pathname.replace(/^\/(IPTV|LivefyIPTV)\/?/i, '') : pathname.replace(/^\/+/, '');
+      var rel = ghMatch ? pathname.replace(/^\/(IPTV|ADMxTV)\/?/i, '') : pathname.replace(/^\/+/, '');
       var clean = rel.replace(/\/+$/, '').toLowerCase();
 
       var routeMap = {
@@ -44,7 +44,6 @@
         'auth': 'auth.html',
         'auth.html': 'auth.html',
         'admxtvindex.html': 'WEB/',
-        'livefyiptvindex.html': 'WEB/',
       };
 
       var targetRel = routeMap[clean] !== undefined ? routeMap[clean] : '';

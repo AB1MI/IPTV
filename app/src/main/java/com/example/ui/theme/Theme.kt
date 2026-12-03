@@ -5,7 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val LivefyDarkColorScheme = darkColorScheme(
+private val ADMxTVDarkColorScheme = darkColorScheme(
     primary = BroadcastCrimson,
     onPrimary = Color.White,
     primaryContainer = Color(0xFF42060B),
@@ -28,12 +28,12 @@ private val LivefyDarkColorScheme = darkColorScheme(
 )
 
 @Composable
-fun LivefyIptvTheme(
+fun ADMxTVTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        colorScheme = LivefyDarkColorScheme,
-        typography = LivefyTypography,
+        colorScheme = ADMxTVDarkColorScheme,
+        typography = ADMxTVTypography,
         content = content
     )
 }

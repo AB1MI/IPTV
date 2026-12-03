@@ -3,7 +3,7 @@ import Network
 
 final class LocalWebServer {
     private var listener: NWListener?
-    private let queue = DispatchQueue(label: "com.aistudio.livefyiptv.webserver")
+    private let queue = DispatchQueue(label: "com.aistudio.admxtv.webserver")
     private let rootDirectory: URL
     private(set) var port: UInt16 = 0
 

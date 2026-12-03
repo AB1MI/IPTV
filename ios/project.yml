@@ -16,7 +16,7 @@ targets:
       path: Resources/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.aistudio.livefyiptv.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.aistudio.admxtv.ios
         PRODUCT_NAME: ADMxTV
         MARKETING_VERSION: "1.1.1"
         CURRENT_PROJECT_VERSION: "3"

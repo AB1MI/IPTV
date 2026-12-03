@@ -290,7 +290,7 @@ fun AuthScreen(
                 modifier = Modifier.padding(24.dp)
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.livefy_launcher_fg_1795972024637),
+                    painter = painterResource(id = R.drawable.admxtv_launcher_fg),
                     contentDescription = "ADMxTV",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

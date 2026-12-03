@@ -224,13 +224,13 @@ private fun WebSuiteInstance(
                                         if (!idToken.isNullOrBlank()) {
                                             val quoted = JSONObject.quote(idToken)
                                             evaluateJavascript(
-                                                "window.__livefyOnNativeIdToken && window.__livefyOnNativeIdToken($quoted);",
+                                                "window.__admxtvOnNativeIdToken && window.__admxtvOnNativeIdToken($quoted);",
                                                 null
                                             )
                                         } else {
                                             val quotedErr = JSONObject.quote(error ?: "")
                                             evaluateJavascript(
-                                                "window.__livefyOnNativeAuthError && window.__livefyOnNativeAuthError($quotedErr);",
+                                                "window.__admxtvOnNativeAuthError && window.__admxtvOnNativeAuthError($quotedErr);",
                                                 null
                                             )
                                         }
@@ -240,7 +240,7 @@ private fun WebSuiteInstance(
                         }
                     }
                 },
-                "AndroidLivefy"
+                "AndroidADMxTV"
             )
 
             loadUrl("https://appassets.androidplatform.net/assets/web/WEB/index.html")
@@ -260,7 +260,7 @@ private fun WebSuiteInstance(
             lifecycleOwner.lifecycle.removeObserver(observer)
             try {
                 webView.evaluateJavascript(
-                    "if (window.__livefyCleanup) window.__livefyCleanup();",
+                    "if (window.__admxtvCleanup) window.__admxtvCleanup();",
                     null
                 )
             } catch (_: Exception) {
