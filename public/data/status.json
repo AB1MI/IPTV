@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:36:02.626Z",
+  "generatedAt": "2026-12-05T01:29:06.391Z",
   "overallStatus": "operational",
   "uptimePercent": 100,
   "endpoints": [
@@ -9,7 +9,7 @@
       "url": "https://admshub.github.io/IPTV/",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 171
+      "latencyMs": 125
     },
     {
       "id": "gh_web",
@@ -17,7 +17,7 @@
       "url": "https://admshub.github.io/IPTV/WEB/",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 124
+      "latencyMs": 68
     },
     {
       "id": "gh_apps",
@@ -25,7 +25,7 @@
       "url": "https://admshub.github.io/IPTV/APPs/",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 134
+      "latencyMs": 53
     },
     {
       "id": "gh_roadmap",
@@ -33,7 +33,7 @@
       "url": "https://admshub.github.io/IPTV/RoadMap/",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 145
+      "latencyMs": 74
     },
     {
       "id": "gh_status",
@@ -41,7 +41,7 @@
       "url": "https://admshub.github.io/IPTV/Status/",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 149
+      "latencyMs": 60
     },
     {
       "id": "fb_home",
@@ -49,7 +49,7 @@
       "url": "https://livefyiptv.web.app/",
       "status": "up",
       "httpCode": 404,
-      "latencyMs": 95
+      "latencyMs": 74
     },
     {
       "id": "gh_api",
@@ -57,7 +57,7 @@
       "url": "https://api.github.com/repos/ADMsHUB/IPTV/releases?per_page=1",
       "status": "up",
       "httpCode": 200,
-      "latencyMs": 377
+      "latencyMs": 168
     },
     {
       "id": "hls_proxy",
@@ -65,14 +65,14 @@
       "url": "https://white-meadow-5b0f.sksuruj345.workers.dev/",
       "status": "up",
       "httpCode": 400,
-      "latencyMs": 148
+      "latencyMs": 85
     }
   ],
   "github": {
     "latestTag": "v1.1.05",
-    "totalReleaseDownloads": 59,
+    "totalReleaseDownloads": 60,
     "perPlatformDownloads": {
-      "android": 22,
+      "android": 23,
       "windows": 13,
       "macos": 0,
       "linux": 14,
@@ -221,6 +221,13 @@
       "timestamp": "2026-12-04T18:36:02.625Z",
       "status": "up",
       "avgLatencyMs": 168,
+      "upCount": 8,
+      "totalCount": 8
+    },
+    {
+      "timestamp": "2026-12-05T01:29:06.391Z",
+      "status": "up",
+      "avgLatencyMs": 88,
       "upCount": 8,
       "totalCount": 8
     }
