@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'v1.1.41-admxtv';
+const CACHE_VERSION = 'v1.1.42-admxtv';
 const CORE_CACHE = `admxtv-core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `admxtv-runtime-${CACHE_VERSION}`;
 const META_CACHE = 'admxtv-meta-v1';
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
   toScopedUrl('APPs/V/'),
   toScopedUrl('RoadMap/'),
   toScopedUrl('Status/'),
+  toScopedUrl('Status/Log/'),
   toScopedUrl('WEB/'),
   toScopedUrl('PrivacyPolicy/'),
   toScopedUrl('TermsAndConditions/'),
@@ -85,6 +86,7 @@ function shouldBypassCache(request, url) {
   if (url.pathname.startsWith('/__/')) return true;
   if (url.pathname.endsWith('/data/status.json') || url.pathname === '/data/status.json') return true;
   if (url.pathname.endsWith('/data/stream-status.json') || url.pathname === '/data/stream-status.json') return true;
+  if (url.pathname.endsWith('/data/change-logs.json') || url.pathname === '/data/change-logs.json') return true;
   if (url.pathname.endsWith('/data/ai-knowledge.json') || url.pathname === '/data/ai-knowledge.json') return true;
   if (url.pathname.endsWith('/firebase-config.json') || url.pathname === '/firebase-config.json') return true;
   if (url.pathname === '/auth' || url.pathname.startsWith('/auth/') || url.pathname === '/auth.html') return true;

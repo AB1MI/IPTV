@@ -14,6 +14,8 @@ on:
     paths-ignore:
       - "public/data/status.json"
       - "app/src/main/assets/web/data/status.json"
+      - "public/data/change-logs.json"
+      - "app/src/main/assets/web/data/change-logs.json"
       - "AUTHORS.md"
 
 permissions:
@@ -48,6 +50,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node .github/scripts/update-status.js
 
+      - name: 📝 Build unified change & commit diff log snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/update-logs.js
+
       - name: 🔐 Sync status snapshot attributed to @ABsUP
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -63,13 +70,13 @@ jobs:
           ")
           git config user.name "ABsUP"
           git config user.email "$ABSUP_EMAIL"
-          if [ -n "$(git status --porcelain public/data/status.json app/src/main/assets/web/data/status.json)" ]; then
-            git add public/data/status.json app/src/main/assets/web/data/status.json
-            git commit -m "chore(status): sync live traffic analytics & uptime (@ABsUP)" --author="ABsUP <$ABSUP_EMAIL>"
+          if [ -n "$(git status --porcelain public/data/status.json app/src/main/assets/web/data/status.json public/data/change-logs.json app/src/main/assets/web/data/change-logs.json)" ]; then
+            git add public/data/status.json app/src/main/assets/web/data/status.json public/data/change-logs.json app/src/main/assets/web/data/change-logs.json
+            git commit -m "chore(status): sync live traffic analytics, change logs & uptime (@ABsUP)" --author="ABsUP <$ABSUP_EMAIL>"
             git pull --rebase origin "$TARGET_BRANCH" || true
             git push origin "HEAD:${TARGET_BRANCH}"
           else
-            echo "No changes to status.json snapshots"
+            echo "No changes to status/log snapshots"
           fi
 
       - name: 📊 Publish ABxAG live status pulse report

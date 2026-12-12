@@ -636,5 +636,75 @@ test("Activity buckets enforce deterministic bucketId regex, immutable keys, +1 
   await assertFails(bucketRef.delete());
 });
 
+test("Live event logs allow bounded ordered queries and immutable zero-PII creation while rejecting PII, oversized fields, unbounded lists, updates, and deletes", async () => {
+  const guestDb = testEnv.unauthenticatedContext().firestore();
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const logId = "ev_1765545600000_ab12cd";
+  const logRef = guestDb.collection("live_event_logs").doc(logId);
+  const t1 = new Date(Date.now() - 2000);
 
+  await assertSucceeds(
+    logRef.set({
+      eventType: "stream_play",
+      route: "web",
+      label: "Stream Started",
+      detail: "T Sports HD",
+      platform: "web",
+      createdAt: t1,
+    })
+  );
 
+  // Get single valid document and bounded ordered list succeed
+  await assertSucceeds(logRef.get());
+  await assertSucceeds(guestDb.collection("live_event_logs").orderBy("createdAt", "desc").limit(60).get());
+
+  // Unbounded list and limit > 100 fail
+  await assertFails(guestDb.collection("live_event_logs").get());
+  await assertFails(guestDb.collection("live_event_logs").limit(120).get());
+
+  // Reject PII/ghost fields, invalid ID, future timestamp, invalid enum, update, and delete
+  await assertFails(
+    aliceDb.collection("live_event_logs").doc("ev_1765545600001_ab12ef").set({
+      eventType: "sign_in",
+      route: "auth",
+      label: "Google Sign-In",
+      detail: "Signed in",
+      platform: "web",
+      email: "user@example.com",
+      createdAt: t1,
+    })
+  );
+  await assertFails(
+    guestDb.collection("live_event_logs").doc("bad_log_id").set({
+      eventType: "page_view",
+      route: "home",
+      label: "Page View",
+      detail: "Home",
+      platform: "web",
+      createdAt: t1,
+    })
+  );
+  await assertFails(
+    guestDb.collection("live_event_logs").doc("ev_1765545600002_ab12gh").set({
+      eventType: "page_view",
+      route: "home",
+      label: "Page View",
+      detail: "Future",
+      platform: "web",
+      createdAt: new Date(Date.now() + 60000),
+    })
+  );
+  await assertFails(
+    guestDb.collection("live_event_logs").doc("ev_1765545600003_ab12ij").set({
+      eventType: "unknown_type",
+      route: "home",
+      label: "Page View",
+      detail: "Bad enum",
+      platform: "web",
+      createdAt: t1,
+    })
+  );
+
+  await assertFails(logRef.update({ detail: "Tampered" }));
+  await assertFails(logRef.delete());
+});

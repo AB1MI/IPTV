@@ -305,6 +305,48 @@
         "activeSessions",
         "updatedAt"
       ]
+    },
+    "LiveEventLog": {
+      "title": "LiveEventLog",
+      "description": "Immutable zero-PII audit log entry capturing real-time PageView, StreamPlay, Download, Sign-In, UI interaction, and service probe change events for /Status/Log.",
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": ["page_view", "stream_play", "download", "sign_in", "interaction", "probe_change"],
+          "description": "Categorized telemetry event type."
+        },
+        "route": {
+          "type": "string",
+          "description": "Portal or app route context (e.g., home, web, apps, status, status_log)."
+        },
+        "label": {
+          "type": "string",
+          "description": "Short human-readable summary of the event (1..100 chars)."
+        },
+        "detail": {
+          "type": "string",
+          "description": "Secondary metadata such as channel title, target download platform, or UI control (<= 180 chars)."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["web", "android", "windows", "macos", "linux", "ios", "system"],
+          "description": "Runtime platform that originated the event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the event was recorded."
+        }
+      },
+      "required": [
+        "eventType",
+        "route",
+        "label",
+        "detail",
+        "platform",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -355,6 +397,12 @@
         "$ref": "#/entities/ActivityBucket"
       },
       "description": "Deterministic 5-minute UTC activity buckets backing the Real-Time Event Activity chart and GitHub Actions hourly archival."
+    },
+    "/live_event_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/LiveEventLog"
+      },
+      "description": "Bounded immutable live event log feed displayed on /Status/Log."
     }
   }
 }

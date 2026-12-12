@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="admxtv-depth" content="2">
+  <meta name="theme-color" content="#050816">
+  <title>Live System &amp; Change Logs — ADMxTV</title>
+  <link rel="canonical" href="https://admshub.github.io/IPTV/Status/Log">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icon-512.png">
+  <link rel="apple-touch-icon" href="../../assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../portal.css?v=1.1.42">
+</head>
+<body>
+
+<header id="portalHeader"></header>
+
+<main class="portal-main">
+  <!-- Live Log Console Banner -->
+  <section class="status-banner" id="logConsoleBanner">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="../" class="btn btn-ghost" style="min-height:34px;padding:4px 12px;font-size:12px;" data-track-action="log_back_to_status">
+          <i class="fas fa-arrow-left"></i> Back to Status
+        </a>
+        <span class="log-live-badge" id="logStreamStateBadge">
+          <span class="pulse-dot" style="background:var(--live);box-shadow:0 0 8px var(--live);"></span>
+          <span id="logStreamStateText">LIVE STREAMING &bull; AUTO 30s</span>
+        </span>
+      </div>
+      <h1 style="font-size:clamp(22px,3vw,29px);font-weight:800;margin-top:10px;">
+        Live System &amp; Site Change Logs
+      </h1>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:4px;max-width:740px;">
+        Unified real-time audit console for <code style="color:var(--cyan);">admshub.github.io/IPTV/</code>: live code &amp; file diffs, site asset drift, GitHub Actions runs, endpoint/stream flips, and Cloud Firestore interactions.
+      </p>
+    </div>
+
+    <div class="log-hero-actions">
+      <button type="button" class="btn btn-ghost" id="toggleLogPauseBtn" data-track-action="log_toggle_pause">
+        <i class="fas fa-pause"></i> <span>Pause Live</span>
+      </button>
+      <button type="button" class="btn btn-cyan" id="syncLogsNowBtn" data-track-action="log_sync_now">
+        <i class="fas fa-sync-alt"></i> <span>Sync Now</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="exportLogsJsonBtn" data-track-action="log_export_json">
+        <i class="fas fa-file-export" style="color:var(--pink);"></i> <span>Export JSON</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4 Live Telemetry KPI Cards -->
+  <section class="log-kpi-grid" aria-label="Live Log Summary KPIs">
+    <article class="rt-kpi-card rt-kpi-highlight">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">Total Merged Logs</span>
+        <span class="rt-kpi-icon"><i class="fas fa-stream"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value" id="logKpiTotal">--</div>
+          <div class="rt-kpi-delta" id="logKpiTotalSub">Hydrating feeds...</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">Latest Code / Site Edit</span>
+        <span class="rt-kpi-icon" style="background:rgba(139,92,246,0.16);color:#c4b5fd;border-color:rgba(139,92,246,0.34);"><i class="fas fa-code-branch"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value" id="logKpiLatestCommit" style="font-size:clamp(18px,2vw,24px);">--</div>
+          <div class="rt-kpi-delta" id="logKpiLatestCommitSub">Scanning commits &amp; site hashes...</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">GitHub Actions CI</span>
+        <span class="rt-kpi-icon" style="background:rgba(59,130,246,0.16);color:#93c5fd;border-color:rgba(59,130,246,0.34);"><i class="fas fa-cogs"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value" id="logKpiCiStatus">--</div>
+          <div class="rt-kpi-delta" id="logKpiCiSub">Loading workflow runs...</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">Live Firestore Feed</span>
+        <span class="rt-kpi-icon" style="background:rgba(16,185,129,0.14);color:#6ee7b7;border-color:rgba(16,185,129,0.32);"><i class="fas fa-bolt"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value" id="logKpiLiveEvents">--</div>
+          <div class="rt-kpi-delta" id="logKpiLiveEventsSub">Connecting onSnapshot...</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Search, Category Chips & Severity Controls -->
+  <section class="log-toolbar-card" aria-label="Log Filters">
+    <div class="log-toolbar-top">
+      <div class="log-search-wrap">
+        <i class="fas fa-search"></i>
+        <input type="search" id="logSearchInput" class="log-search-input" placeholder="Search commit SHA, changed file path, workflow, channel, route, or message..." autocomplete="off">
+      </div>
+      <div class="log-toolbar-controls">
+        <select id="logSeverityFilter" class="status-select" aria-label="Filter by severity">
+          <option value="all">Severity: All</option>
+          <option value="success">Success / Added</option>
+          <option value="info">Info / Activity</option>
+          <option value="warning">Warning / Drift</option>
+          <option value="critical">Critical / Down</option>
+        </select>
+        <span class="log-mono-chip" id="logCountdownChip">Next sweep: 30s</span>
+      </div>
+    </div>
+
+    <div class="log-filter-pills" id="logCategoryPills" role="tablist" aria-label="Log categories">
+      <button type="button" class="log-cat-pill active" data-cat="all">
+        <i class="fas fa-layer-group"></i> All Logs <span class="log-cat-count" id="catCountAll">0</span>
+      </button>
+      <button type="button" class="log-cat-pill" data-cat="code">
+        <i class="fas fa-code"></i> Site &amp; Code Changes <span class="log-cat-count" id="catCountCode">0</span>
+      </button>
+      <button type="button" class="log-cat-pill" data-cat="ci">
+        <i class="fas fa-cogs"></i> GitHub Actions <span class="log-cat-count" id="catCountCi">0</span>
+      </button>
+      <button type="button" class="log-cat-pill" data-cat="event">
+        <i class="fas fa-user-clock"></i> User Events <span class="log-cat-count" id="catCountEvent">0</span>
+      </button>
+      <button type="button" class="log-cat-pill" data-cat="probe">
+        <i class="fas fa-heartbeat"></i> Endpoints &amp; Streams <span class="log-cat-count" id="catCountProbe">0</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Unified Live Log Stream -->
+  <section class="log-stream-shell" aria-label="Real-Time Event Stream">
+    <div class="log-stream-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong style="color:#fff;font-size:13px;"><i class="fas fa-terminal" style="color:var(--cyan);margin-right:6px;"></i> Unified Chronological Feed</strong>
+        <span id="logVisibleCountText">0 visible entries</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="logLastSyncLabel">Last synced: --</span>
+        <span id="logSiteWatchLabel" style="color:var(--cyan);">Site hash watch: Initializing...</span>
+      </div>
+    </div>
+    <div class="log-stream-list" id="logStreamList">
+      <div class="log-empty-state">
+        <i class="fas fa-spinner fa-spin" style="color:var(--cyan);margin-right:8px;"></i>
+        Connecting to Cloud Firestore live event stream, CI change log snapshot &amp; GitHub commits...
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="portalFooter"></footer>
+
+<script src="../../portal.js?v=1.1.42"></script>
+<script>
+  (function initStatusLogConsole() {
+    const P = window.ADMxTVPortal;
+    P.mountPortalChrome('status');
+
+    const REPO_OWNER = 'ADMsHUB';
+    const REPO_NAME = 'IPTV';
+    const AUTO_SWEEP_SEC = 30;
+    const WATCH_SITE_PATHS = [
+      { route: '/', url: '../../index.html' },
+      { route: '/portal.js', url: '../../portal.js' },
+      { route: '/portal.css', url: '../../portal.css' },
+      { route: '/WEB/', url: '../../WEB/index.html' },
+      { route: '/app.js', url: '../../app.js' },
+      { route: '/Status/', url: '../../Status/index.html' },
+      { route: '/data/status.json', url: '../../data/status.json' },
+      { route: '/data/stream-status.json', url: '../../data/stream-status.json' },
+    ];
+    const ENDPOINT_PROBE_LIST = [
+      { id: 'gh_home', name: 'GitHub Pages Home (/)', url: 'https://admshub.github.io/IPTV/' },
+      { id: 'gh_web', name: 'WEB Player (/WEB)', url: 'https://admshub.github.io/IPTV/WEB/' },
+      { id: 'gh_status', name: 'Status Hub (/Status)', url: 'https://admshub.github.io/IPTV/Status/' },
+      { id: 'fb_home', name: 'Firebase Hosting (livefyiptv)', url: 'https://livefyiptv.web.app/' },
+      { id: 'hls_proxy', name: 'HLS Proxy Worker', url: 'https://white-meadow-5b0f.sksuruj345.workers.dev/' },
+    ];
+
+    const entryMap = new Map();
+    const seenInitialIds = new Set();
+    const expandedIds = new Set();
+    const commitDiffCache = new Map();
+    const siteFingerprintMap = new Map();
+    const lastEndpointState = new Map();
+
+    let activeCategory = 'all';
+    let activeSeverity = 'all';
+    let searchQuery = '';
+    let isPaused = false;
+    let bufferedUpdates = 0;
+    let initialHydrated = false;
+    let countdownSec = AUTO_SWEEP_SEC;
+    let ghRateLimitedUntil = 0;
+    let prevStreamSummarySig = '';
+    let firestoreLogCount = 0;
+    let latestFirestoreTraffic = null;
+    let latestCiSnapshot = null;
+
+    function escapeHtml(val) {
+      return String(val == null ? '' : val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatClockTime(isoOrMs) {
+      const d = new Date(isoOrMs);
+      if (Number.isNaN(d.getTime())) return '--';
+      const now = new Date();
+      const sameDay =
+        d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate();
+      const timePart = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      if (sameDay) return timePart;
+      return `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${timePart}`;
+    }
+
+    function formatRelativeAgo(isoOrMs) {
+      const ms = new Date(isoOrMs).getTime();
+      if (!Number.isFinite(ms)) return '--';
+      const diffSec = Math.max(0, Math.round((Date.now() - ms) / 1000));
+      if (diffSec < 60) return `${diffSec}s ago`;
+      const min = Math.floor(diffSec / 60);
+      if (min < 60) return `${min}m ago`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr}h ago`;
+      return `${Math.floor(hr / 24)}d ago`;
+    }
+
+    async function sha256HexPrefix(text) {
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder === 'function') {
+          const data = new TextEncoder().encode(text);
+          const digest = await window.crypto.subtle.digest('SHA-256', data);
+          const bytes = Array.from(new Uint8Array(digest));
+          return bytes.slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i += 1) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function upsertEntry(entry, markFreshIfNew = true) {
+      if (!entry || !entry.id) return false;
+      const existed = entryMap.has(entry.id);
+      const tsMs = new Date(entry.timestamp).getTime() || Date.now();
+      const next = {
+        ...entry,
+        tsMs,
+        fresh: !existed && initialHydrated && markFreshIfNew,
+      };
+      entryMap.set(entry.id, next);
+      if (entryMap.size > 320) {
+        const sorted = Array.from(entryMap.values()).sort((a, b) => b.tsMs - a.tsMs).slice(0, 260);
+        entryMap.clear();
+        sorted.forEach((item) => entryMap.set(item.id, item));
+      }
+      return !existed;
+    }
+
+    function updateStreamStateBadge() {
+      const badge = document.getElementById('logStreamStateBadge');
+      const text = document.getElementById('logStreamStateText');
+      const btn = document.getElementById('toggleLogPauseBtn');
+      if (!badge || !text || !btn) return;
+      if (isPaused) {
+        badge.classList.add('is-paused');
+        text.textContent = bufferedUpdates > 0 ? `PAUSED (+${bufferedUpdates} QUEUED)` : 'LIVE STREAM PAUSED';
+        btn.innerHTML = `<i class="fas fa-play"></i> <span>Resume${bufferedUpdates > 0 ? ` (+${bufferedUpdates})` : ''}</span>`;
+      } else {
+        badge.classList.remove('is-paused');
+        text.textContent = `LIVE STREAMING • AUTO ${AUTO_SWEEP_SEC}s`;
+        btn.innerHTML = '<i class="fas fa-pause"></i> <span>Pause Live</span>';
+      }
+    }
+
+    function renderUnifiedDiffLines(patchText) {
+      const lines = String(patchText || '').split('\n');
+      return lines
+        .map((line) => {
+          const esc = escapeHtml(line);
+          if (line.startsWith('@@')) return `<span class="diff-line-hunk">${esc}</span>`;
+          if (line.startsWith('+') && !line.startsWith('+++')) return `<span class="diff-line-add">${esc}</span>`;
+          if (line.startsWith('-') && !line.startsWith('---')) return `<span class="diff-line-del">${esc}</span>`;
+          return `<span style="display:block;">${esc || ' '}</span>`;
+        })
+        .join('');
+    }
+
+    function renderCommitDrawerHtml(entry) {
+      const cached = entry.sha && commitDiffCache.has(entry.sha) ? commitDiffCache.get(entry.sha) : null;
+      const files = (cached && Array.isArray(cached.files) && cached.files.length > 0)
+        ? cached.files
+        : (Array.isArray(entry.files) ? entry.files : []);
+
+      const statsLine = entry.totalAdditions || entry.totalDeletions
+        ? `<span style="color:#6ee7b7;">+${entry.totalAdditions || 0}</span> / <span style="color:#fca5a5;">-${entry.totalDeletions || 0}</span> across ${files.length || entry.filesCount || 0} file(s)`
+        : `${files.length || entry.filesCount || 0} file(s) changed`;
+
+      let filesHtml = '';
+      if (files.length === 0 && entry.sha && !commitDiffCache.has(entry.sha)) {
+        filesHtml = `
+          <div style="padding:10px 0;font-size:12px;color:var(--text-muted);">
+            <i class="fas fa-spinner fa-spin" style="color:var(--cyan);margin-right:6px;"></i>
+            Fetching exact per-file diff from GitHub Commits API...
+          </div>
+        `;
+      } else if (files.length === 0) {
+        filesHtml = `<div style="padding:8px 0;font-size:12px;color:var(--text-muted);">No inline text diff available for this entry.</div>`;
+      } else {
+        filesHtml = files
+          .map((f) => {
+            const st = String(f.status || 'modified').toUpperCase();
+            const stColor = st === 'ADDED' ? '#34d399' : st === 'REMOVED' ? '#f87171' : '#a5f3fc';
+            return `
+              <div class="log-file-diff-card">
+                <div class="log-file-diff-head">
+                  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                    <span style="color:${stColor};font-weight:800;">[${escapeHtml(st)}]</span>
+                    <span style="color:#f8fafc;word-break:break-all;">${escapeHtml(f.path || f.filename || 'file')}</span>
+                  </div>
+                  <span>
+                    <span style="color:#34d399;">+${Number(f.additions) || 0}</span>
+                    <span style="color:#f87171;margin-left:6px;">-${Number(f.deletions) || 0}</span>
+                  </span>
+                </div>
+                ${f.patch ? `<pre class="log-diff-pre">${renderUnifiedDiffLines(f.patch)}</pre>` : ''}
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      return `
+        <div class="log-drawer-meta">
+          <div>
+            <strong>Commit:</strong> <code>${escapeHtml(entry.sha || entry.chip || '')}</code>
+            &bull; <strong>Author:</strong> ${escapeHtml(entry.actor || 'ABsUP')}
+            &bull; ${statsLine}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-ghost copy-sha-btn" data-copy-text="${escapeHtml(entry.sha || '')}" style="min-height:32px;padding:4px 10px;font-size:11px;">
+              <i class="fas fa-copy"></i> Copy SHA
+            </button>
+            ${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:11px;"><i class="fab fa-github"></i> View on GitHub</a>` : ''}
+          </div>
+        </div>
+        ${filesHtml}
+      `;
+    }
+
+    function renderGenericDrawerHtml(entry) {
+      const payload = JSON.stringify(entry.raw || {
+        id: entry.id,
+        category: entry.categoryLabel,
+        severity: entry.severity,
+        title: entry.title,
+        detail: entry.detail,
+        actor: entry.actor,
+        chip: entry.chip,
+        timestamp: entry.timestamp,
+      }, null, 2);
+      return `
+        <div class="log-drawer-meta">
+          <div>
+            <strong>Origin:</strong> ${escapeHtml(entry.categoryLabel)}
+            &bull; <strong>Actor/Platform:</strong> ${escapeHtml(entry.actor || 'system')}
+            &bull; <strong>Timestamp:</strong> ${escapeHtml(entry.timestamp || '')}
+          </div>
+          ${entry.url ? `<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="min-height:32px;padding:4px 10px;font-size:11px;"><i class="fas fa-external-link-alt"></i> Open Reference</a>` : ''}
+        </div>
+        <div class="log-file-diff-card">
+          <div class="log-file-diff-head">
+            <span style="color:var(--cyan);">Structured Event Payload</span>
+            <span>${escapeHtml(entry.chip || entry.id)}</span>
+          </div>
+          <pre class="log-diff-pre">${escapeHtml(payload)}</pre>
+        </div>
+      `;
+    }
+
+    async function ensureCommitDiffLoaded(entry) {
+      if (!entry || !entry.sha || commitDiffCache.has(entry.sha)) return;
+      if (Array.isArray(entry.files) && entry.files.length > 0 && entry.files.some((f) => f.patch)) {
+        commitDiffCache.set(entry.sha, { files: entry.files });
+        return;
+      }
+      if (Date.now() < ghRateLimitedUntil) return;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/commits/${encodeURIComponent(entry.sha)}`, {
+          cache: 'no-store',
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (res.status === 403 || res.status === 429) {
+          ghRateLimitedUntil = Date.now() + 5 * 60 * 1000;
+          return;
+        }
+        if (!res.ok) return;
+        const data = await res.json();
+        const files = (Array.isArray(data.files) ? data.files : []).map((f) => ({
+          path: f.filename,
+          status: f.status || 'modified',
+          additions: Number(f.additions) || 0,
+          deletions: Number(f.deletions) || 0,
+          patch: f.patch || '',
+        }));
+        commitDiffCache.set(entry.sha, {
+          files,
+          totalAdditions: data.stats ? data.stats.additions : files.reduce((a, b) => a + b.additions, 0),
+          totalDeletions: data.stats ? data.stats.deletions : files.reduce((a, b) => a + b.deletions, 0),
+        });
+        entry.files = files;
+        entry.filesCount = files.length;
+        if (data.stats) {
+          entry.totalAdditions = data.stats.additions;
+          entry.totalDeletions = data.stats.deletions;
+        }
+        renderConsole(true);
+      } catch (_) {}
+    }
+
+    function getFilteredEntries() {
+      const q = searchQuery.trim().toLowerCase();
+      return Array.from(entryMap.values())
+        .sort((a, b) => b.tsMs - a.tsMs)
+        .filter((item) => {
+          if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+          if (activeSeverity !== 'all' && item.severity !== activeSeverity) return false;
+          if (!q) return true;
+          const fileStr = Array.isArray(item.files) ? item.files.map((f) => f.path || f.filename || '').join(' ') : '';
+          const hay = `${item.title} ${item.detail} ${item.actor} ${item.chip} ${item.sha || ''} ${fileStr} ${item.categoryLabel}`.toLowerCase();
+          return hay.includes(q);
+        });
+    }
+
+    function updateKpisAndCounts() {
+      const all = Array.from(entryMap.values()).sort((a, b) => b.tsMs - a.tsMs);
+      const counts = { all: all.length, code: 0, ci: 0, event: 0, probe: 0 };
+      let latestCode = null;
+      let latestCi = null;
+      let ciSuccess = 0;
+
+      all.forEach((item) => {
+        if (item.category in counts) counts[item.category] += 1;
+        if (item.category === 'code' && !latestCode) latestCode = item;
+        if (item.category === 'ci') {
+          if (!latestCi) latestCi = item;
+          if (item.severity === 'success') ciSuccess += 1;
+        }
+      });
+
+      document.getElementById('catCountAll').textContent = counts.all;
+      document.getElementById('catCountCode').textContent = counts.code;
+      document.getElementById('catCountCi').textContent = counts.ci;
+      document.getElementById('catCountEvent').textContent = counts.event;
+      document.getElementById('catCountProbe').textContent = counts.probe;
+
+      document.getElementById('logKpiTotal').textContent = P.formatNumber(counts.all);
+      document.getElementById('logKpiTotalSub').textContent = `${counts.code} code • ${counts.ci} CI • ${counts.event} events`;
+
+      if (latestCode) {
+        document.getElementById('logKpiLatestCommit').textContent = latestCode.chip || 'Updated';
+        document.getElementById('logKpiLatestCommitSub').textContent = `${formatRelativeAgo(latestCode.tsMs)} — ${String(latestCode.title || '').slice(0, 38)}`;
+      }
+
+      if (latestCi) {
+        document.getElementById('logKpiCiStatus').textContent = latestCi.severity === 'success' ? 'HEALTHY' : latestCi.severity.toUpperCase();
+        document.getElementById('logKpiCiSub').textContent = `${ciSuccess}/${counts.ci} recent runs passed`;
+      } else {
+        document.getElementById('logKpiCiStatus').textContent = 'READY';
+        document.getElementById('logKpiCiSub').textContent = 'Awaiting workflow telemetry';
+      }
+
+      document.getElementById('logKpiLiveEvents').textContent = P.formatNumber(
+        latestFirestoreTraffic && latestFirestoreTraffic.totalEvents
+          ? latestFirestoreTraffic.totalEvents
+          : firestoreLogCount
+      );
+      const syncStatus = P.getTrafficSyncStatus ? P.getTrafficSyncStatus() : { state: 'connected' };
+      const stateLabel = syncStatus.state === 'connected'
+        ? `${firestoreLogCount} recent logs live`
+        : (syncStatus.state || 'Connecting');
+      document.getElementById('logKpiLiveEventsSub').textContent = stateLabel;
+    }
+
+    function renderConsole(force = false) {
+      updateKpisAndCounts();
+      if (isPaused && !force) {
+        updateStreamStateBadge();
+        return;
+      }
+      updateStreamStateBadge();
+
+      const filtered = getFilteredEntries();
+      document.getElementById('logVisibleCountText').textContent = `${filtered.length} visible entries`;
+      document.getElementById('logLastSyncLabel').textContent = `Last synced: ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+
+      const listEl = document.getElementById('logStreamList');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="log-empty-state">
+            <i class="fas fa-filter" style="color:var(--cyan);margin-right:8px;"></i>
+            No log entries match your current filter or search query.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .slice(0, 140)
+        .map((entry) => {
+          const isOpen = expandedIds.has(entry.id);
+          const catClass =
+            entry.category === 'code' ? 'cat-code' :
+            entry.category === 'ci' ? 'cat-ci' :
+            entry.category === 'event' ? 'cat-event' : 'cat-probe';
+          const catIcon =
+            entry.category === 'code' ? 'fa-code' :
+            entry.category === 'ci' ? 'fa-cogs' :
+            entry.category === 'event' ? 'fa-bolt' : 'fa-heartbeat';
+          const sevClass = `sev-${entry.severity || 'info'}`;
+          const sevLabel =
+            entry.severity === 'success' ? 'OK' :
+            entry.severity === 'warning' ? 'WARN' :
+            entry.severity === 'critical' ? 'ERR' : 'INFO';
+          const drawerHtml = isOpen
+            ? (entry.category === 'code' && entry.sha ? renderCommitDrawerHtml(entry) : renderGenericDrawerHtml(entry))
+            : '';
+
+          return `
+            <article class="log-entry ${isOpen ? 'is-open' : ''} ${entry.fresh ? 'is-fresh' : ''}" data-log-id="${escapeHtml(entry.id)}">
+              <button type="button" class="log-row-btn" aria-expanded="${isOpen ? 'true' : 'false'}">
+                <span class="log-ts">${escapeHtml(formatClockTime(entry.tsMs))}</span>
+                <span class="log-source-pill ${catClass}"><i class="fas ${catIcon}"></i> ${escapeHtml(entry.categoryLabel)}</span>
+                <span class="log-sev-pill ${sevClass}">${sevLabel}</span>
+                <div class="log-msg-col">
+                  <div class="log-msg-title">${escapeHtml(entry.title)}</div>
+                  <div class="log-msg-sub">${escapeHtml(entry.detail)}</div>
+                </div>
+                <div class="log-row-meta">
+                  ${entry.chip ? `<span class="log-mono-chip">${escapeHtml(entry.chip)}</span>` : ''}
+                  <i class="fas fa-chevron-down log-chevron"></i>
+                </div>
+              </button>
+              <div class="log-diff-drawer">${drawerHtml}</div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function ingestCiSnapshot(snapshot) {
+      if (!snapshot || typeof snapshot !== 'object') return;
+      latestCiSnapshot = snapshot;
+
+      const commits = Array.isArray(snapshot.commits) ? snapshot.commits : [];
+      commits.forEach((c) => {
+        if (!c || !c.sha) return;
+        if (Array.isArray(c.files) && c.files.some((f) => f.patch)) {
+          commitDiffCache.set(c.sha, {
+            files: c.files,
+            totalAdditions: c.totalAdditions,
+            totalDeletions: c.totalDeletions,
+          });
+        }
+        const added = upsertEntry({
+          id: `commit_${c.sha}`,
+          category: 'code',
+          categoryLabel: 'Code Commit',
+          severity: c.totalDeletions > c.totalAdditions && c.totalDeletions > 40 ? 'warning' : 'success',
+          title: c.message || `Commit ${c.shortSha}`,
+          detail: `${c.author || 'ABsUP'} changed ${c.filesCount || (c.files ? c.files.length : 0)} file(s) (+${c.totalAdditions || 0} / -${c.totalDeletions || 0})`,
+          actor: c.author || 'ABsUP',
+          chip: c.shortSha || c.sha.slice(0, 7),
+          sha: c.sha,
+          filesCount: c.filesCount || (c.files ? c.files.length : 0),
+          totalAdditions: c.totalAdditions || 0,
+          totalDeletions: c.totalDeletions || 0,
+          files: Array.isArray(c.files) ? c.files : [],
+          url: c.url,
+          timestamp: c.date || snapshot.generatedAt,
+          raw: c,
+        });
+        if (added && initialHydrated && isPaused) bufferedUpdates += 1;
+      });
+
+      const runs = Array.isArray(snapshot.workflowRuns) ? snapshot.workflowRuns : [];
+      runs.forEach((r) => {
+        if (!r || !r.id) return;
+        const conclusion = String(r.conclusion || r.status || 'completed').toLowerCase();
+        const sev = conclusion === 'success' ? 'success' : (conclusion === 'failure' || conclusion === 'cancelled') ? 'critical' : 'info';
+        const added = upsertEntry({
+          id: `ci_run_${r.id}`,
+          category: 'ci',
+          categoryLabel: 'GitHub Actions',
+          severity: sev,
+          title: `${r.name || 'Workflow'} — ${r.conclusion ? r.conclusion.toUpperCase() : r.status.toUpperCase()}`,
+          detail: `${r.displayTitle || r.name} • trigger: ${r.event || 'push'} on ${r.branch || 'AB'}`,
+          actor: r.actor || 'ABsUP',
+          chip: r.headSha || 'CI',
+          url: r.url,
+          timestamp: r.updatedAt || r.createdAt || snapshot.generatedAt,
+          raw: r,
+        });
+        if (added && initialHydrated && isPaused) bufferedUpdates += 1;
+      });
+
+      const transitions = Array.isArray(snapshot.probeTransitions) ? snapshot.probeTransitions : [];
+      transitions.forEach((t) => {
+        if (!t || !t.id) return;
+        const added = upsertEntry({
+          id: `transition_${t.id}`,
+          category: 'probe',
+          categoryLabel: t.kind === 'stream_health' ? 'Stream Probe' : 'Endpoint Probe',
+          severity: t.severity || 'info',
+          title: t.target || 'Service Transition',
+          detail: t.detail || 'Health state updated',
+          actor: '@ABsUP CI',
+          chip: t.kind === 'stream_health' ? 'STREAMS' : 'HTTP',
+          timestamp: t.timestamp || snapshot.generatedAt,
+          raw: t,
+        });
+        if (added && initialHydrated && isPaused) bufferedUpdates += 1;
+      });
+    }
+
+    async function pollLiveGitHubDeltas() {
+      if (Date.now() < ghRateLimitedUntil) return;
+      try {
+        const [commitsRes, runsRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/commits?per_page=12`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/vnd.github+json' },
+          }),
+          fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/runs?per_page=10`, {
+            cache: 'no-store',
+            headers: { Accept: 'application/vnd.github+json' },
+          }),
+        ]);
+
+        if (commitsRes.status === 403 || runsRes.status === 403 || commitsRes.status === 429) {
+          ghRateLimitedUntil = Date.now() + 5 * 60 * 1000;
+        }
+
+        if (commitsRes.ok) {
+          const commits = await commitsRes.json();
+          if (Array.isArray(commits)) {
+            commits.forEach((c) => {
+              const sha = String(c.sha || '');
+              if (!sha || entryMap.has(`commit_${sha}`)) return;
+              const commitObj = c.commit || {};
+              const authorObj = commitObj.author || {};
+              const msg = String(commitObj.message || '').split('\n')[0];
+              const author = (c.author && c.author.login) || authorObj.name || 'ABsUP';
+              const added = upsertEntry({
+                id: `commit_${sha}`,
+                category: 'code',
+                categoryLabel: 'Live Commit',
+                severity: 'success',
+                title: msg || `Commit ${sha.slice(0, 7)}`,
+                detail: `${author} pushed new commit — click row to inspect file diff`,
+                actor: author,
+                chip: sha.slice(0, 7),
+                sha,
+                filesCount: 0,
+                files: [],
+                url: c.html_url,
+                timestamp: authorObj.date || new Date().toISOString(),
+                raw: c,
+              });
+              if (added && isPaused) bufferedUpdates += 1;
+            });
+          }
+        }
+
+        if (runsRes.ok) {
+          const json = await runsRes.json();
+          const runs = Array.isArray(json.workflow_runs) ? json.workflow_runs : [];
+          runs.forEach((r) => {
+            if (!r || !r.id) return;
+            const id = `ci_run_${r.id}`;
+            const conclusion = String(r.conclusion || r.status || 'in_progress').toLowerCase();
+            const sev = conclusion === 'success' ? 'success' : (conclusion === 'failure' || conclusion === 'cancelled') ? 'critical' : 'info';
+            const existing = entryMap.get(id);
+            if (!existing || existing.severity !== sev || existing.raw?.status !== r.status) {
+              const added = upsertEntry({
+                id,
+                category: 'ci',
+                categoryLabel: 'GitHub Actions',
+                severity: sev,
+                title: `${r.name || 'Workflow'} — ${r.conclusion ? r.conclusion.toUpperCase() : r.status.toUpperCase()}`,
+                detail: `${r.display_title || r.name} • trigger: ${r.event || 'push'} on ${r.head_branch || 'AB'}`,
+                actor: (r.actor && r.actor.login) || 'ABsUP',
+                chip: String(r.head_sha || '').slice(0, 7) || 'CI',
+                url: r.html_url,
+                timestamp: r.updated_at || r.created_at || new Date().toISOString(),
+                raw: r,
+              });
+              if (added && isPaused) bufferedUpdates += 1;
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    async function sweepSiteFingerprints() {
+      const baseline = Array.isArray(latestCiSnapshot && latestCiSnapshot.siteBaseline)
+        ? latestCiSnapshot.siteBaseline
+        : [];
+      const watchLabel = document.getElementById('logSiteWatchLabel');
+      let watchedOk = 0;
+
+      await Promise.all(
+        WATCH_SITE_PATHS.map(async (target) => {
+          try {
+            const res = await fetch(`${target.url}?_logwatch=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) return;
+            const text = await res.text();
+            watchedOk += 1;
+            const hash = await sha256HexPrefix(text);
+            const bytes = text.length;
+            const prev = siteFingerprintMap.get(target.route);
+
+            if (!prev) {
+              siteFingerprintMap.set(target.route, { hash, bytes });
+              const baseItem = baseline.find((b) => b.route === target.route);
+              if (baseItem && baseItem.sha256Prefix && baseItem.sha256Prefix !== hash && Math.abs((baseItem.bytes || 0) - bytes) > 0) {
+                const delta = bytes - (baseItem.bytes || bytes);
+                const sign = delta >= 0 ? `+${delta}` : `${delta}`;
+                const added = upsertEntry({
+                  id: `drift_base_${target.route}_${hash}`,
+                  category: 'code',
+                  categoryLabel: 'Live Site Change',
+                  severity: 'warning',
+                  title: `Live deployment differs on ${target.route}`,
+                  detail: `Build baseline ${baseItem.sha256Prefix} -> live ${hash} (${sign} bytes detected)`,
+                  actor: 'Site Integrity Watch',
+                  chip: `${sign} B`,
+                  timestamp: new Date().toISOString(),
+                  raw: { route: target.route, baseline: baseItem, liveHash: hash, liveBytes: bytes },
+                });
+                if (added && initialHydrated && isPaused) bufferedUpdates += 1;
+              }
+            } else if (prev.hash !== hash) {
+              const delta = bytes - prev.bytes;
+              const sign = delta >= 0 ? `+${delta}` : `${delta}`;
+              siteFingerprintMap.set(target.route, { hash, bytes });
+              const added = upsertEntry({
+                id: `drift_live_${target.route}_${hash}_${Date.now()}`,
+                category: 'code',
+                categoryLabel: 'Live Site Change',
+                severity: 'warning',
+                title: `Micro-change detected on ${target.route}`,
+                detail: `Content fingerprint changed ${prev.hash} -> ${hash} (${sign} bytes live)`,
+                actor: 'Live Site Watcher',
+                chip: `${sign} B`,
+                timestamp: new Date().toISOString(),
+                raw: { route: target.route, prevHash: prev.hash, newHash: hash, byteDelta: delta },
+              });
+              if (added && isPaused) bufferedUpdates += 1;
+            }
+          } catch (_) {}
+        })
+      );
+
+      if (watchLabel) {
+        watchLabel.textContent = `Site hash watch: ${watchedOk}/${WATCH_SITE_PATHS.length} live targets guarded`;
+      }
+    }
+
+    async function sweepEndpointsAndStreams() {
+      await Promise.all(
+        ENDPOINT_PROBE_LIST.map(async (ep) => {
+          const result = await P.probeBrowserEndpoint(ep);
+          const prev = lastEndpointState.get(ep.id);
+          lastEndpointState.set(ep.id, result);
+          if (!prev) {
+            upsertEntry({
+              id: `ep_init_${ep.id}`,
+              category: 'probe',
+              categoryLabel: 'Endpoint Check',
+              severity: result.status === 'up' ? 'success' : result.status === 'degraded' ? 'warning' : 'critical',
+              title: `${ep.name} — ${String(result.status).toUpperCase()}`,
+              detail: `Live check responded in ${result.latencyMs}ms (HTTP ${result.httpCode})`,
+              actor: 'Browser Edge Probe',
+              chip: `${result.latencyMs}ms`,
+              url: ep.url,
+              timestamp: new Date().toISOString(),
+              raw: result,
+            }, false);
+          } else if (prev.status !== result.status || Math.abs(result.latencyMs - prev.latencyMs) >= 1200) {
+            const added = upsertEntry({
+              id: `ep_flip_${ep.id}_${Date.now()}`,
+              category: 'probe',
+              categoryLabel: 'Endpoint Transition',
+              severity: result.status === 'up' ? 'success' : result.status === 'degraded' ? 'warning' : 'critical',
+              title: `${ep.name}: ${String(prev.status).toUpperCase()} -> ${String(result.status).toUpperCase()}`,
+              detail: `Latency shifted ${prev.latencyMs}ms -> ${result.latencyMs}ms (HTTP ${result.httpCode})`,
+              actor: 'Browser Edge Probe',
+              chip: `${result.latencyMs}ms`,
+              url: ep.url,
+              timestamp: new Date().toISOString(),
+              raw: { previous: prev, current: result },
+            });
+            if (added && isPaused) bufferedUpdates += 1;
+          }
+        })
+      );
+
+      const streamFeed = await P.fetchStreamStatusFeed();
+      if (streamFeed && streamFeed.summary) {
+        const s = streamFeed.summary;
+        const sig = `${s.total}:${s.live}:${s.maintenance}:${s.offline}`;
+        if (!prevStreamSummarySig) {
+          prevStreamSummarySig = sig;
+          upsertEntry({
+            id: 'stream_baseline_snapshot',
+            category: 'probe',
+            categoryLabel: 'Stream Monitor',
+            severity: s.offline > s.live ? 'warning' : 'info',
+            title: `IPTV Stream Health Snapshot (${s.total} channels monitored)`,
+            detail: `Live: ${s.live} • Maintenance: ${s.maintenance} • Offline: ${s.offline}`,
+            actor: 'Stream Health Probe',
+            chip: `${s.live} LIVE`,
+            timestamp: streamFeed.generatedAt || new Date().toISOString(),
+            raw: s,
+          }, false);
+        } else if (prevStreamSummarySig !== sig) {
+          prevStreamSummarySig = sig;
+          const added = upsertEntry({
+            id: `stream_delta_${Date.now()}`,
+            category: 'probe',
+            categoryLabel: 'Stream Transition',
+            severity: 'warning',
+            title: `Channel health counts updated (${s.live} live / ${s.offline} offline)`,
+            detail: `Total ${s.total} streams • Live: ${s.live} • Maintenance: ${s.maintenance} • Offline: ${s.offline}`,
+            actor: 'Stream Health Probe',
+            chip: `${s.live} LIVE`,
+            timestamp: streamFeed.generatedAt || new Date().toISOString(),
+            raw: s,
+          });
+          if (added && isPaused) bufferedUpdates += 1;
+        }
+      }
+    }
+
+    async function runFullSyncSweep(manual = false) {
+      if (manual) P.showPortalToast('Syncing live logs, Git commits, and site hashes...');
+      const ciSnap = await P.fetchChangeLogsFeed();
+      if (ciSnap) ingestCiSnapshot(ciSnap);
+      await Promise.all([
+        pollLiveGitHubDeltas(),
+        sweepSiteFingerprints(),
+        sweepEndpointsAndStreams(),
+      ]);
+      initialHydrated = true;
+      renderConsole();
+      if (manual) P.showPortalToast('Live logs synchronized');
+    }
+
+    // Event bindings
+    document.getElementById('logCategoryPills').addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('.log-cat-pill[data-cat]') : null;
+      if (!btn) return;
+      activeCategory = btn.getAttribute('data-cat') || 'all';
+      document.querySelectorAll('#logCategoryPills .log-cat-pill').forEach((p) => {
+        p.classList.toggle('active', p === btn);
+      });
+      renderConsole(true);
+    });
+
+    document.getElementById('logSeverityFilter').addEventListener('change', (e) => {
+      activeSeverity = e.target.value || 'all';
+      renderConsole(true);
+    });
+
+    document.getElementById('logSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      renderConsole(true);
+    });
+
+    document.getElementById('toggleLogPauseBtn').addEventListener('click', () => {
+      isPaused = !isPaused;
+      if (!isPaused) bufferedUpdates = 0;
+      updateStreamStateBadge();
+      renderConsole(true);
+      P.showPortalToast(isPaused ? 'Live stream paused (events buffering)' : 'Live stream resumed');
+    });
+
+    document.getElementById('syncLogsNowBtn').addEventListener('click', () => {
+      countdownSec = AUTO_SWEEP_SEC;
+      runFullSyncSweep(true);
+    });
+
+    document.getElementById('exportLogsJsonBtn').addEventListener('click', () => {
+      const items = getFilteredEntries().map(({ tsMs, fresh, ...rest }) => rest);
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), count: items.length, logs: items }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `admxtv-status-logs-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      P.showPortalToast(`Exported ${items.length} log entries`);
+    });
+
+    document.getElementById('logStreamList').addEventListener('click', async (e) => {
+      const copyBtn = e.target && e.target.closest ? e.target.closest('.copy-sha-btn') : null;
+      if (copyBtn) {
+        const text = copyBtn.getAttribute('data-copy-text') || '';
+        if (text && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => P.showPortalToast(`Copied ${text.slice(0, 10)}`)).catch(() => {});
+        }
+        return;
+      }
+      const rowBtn = e.target && e.target.closest ? e.target.closest('.log-row-btn') : null;
+      if (!rowBtn) return;
+      const article = rowBtn.closest('.log-entry[data-log-id]');
+      if (!article) return;
+      const id = article.getAttribute('data-log-id');
+      if (!id) return;
+      if (expandedIds.has(id)) {
+        expandedIds.delete(id);
+        renderConsole(true);
+      } else {
+        expandedIds.add(id);
+        renderConsole(true);
+        const entry = entryMap.get(id);
+        if (entry && entry.category === 'code' && entry.sha) {
+          await ensureCommitDiffLoaded(entry);
+        }
+      }
+    });
+
+    // Real-time Cloud Firestore live_event_logs stream
+    if (typeof P.subscribeLiveEventLogs === 'function') {
+      P.subscribeLiveEventLogs(80, (logs) => {
+        firestoreLogCount = logs.length;
+        logs.forEach((ev) => {
+          const type = String(ev.eventType || 'interaction');
+          const sev =
+            type === 'sign_in' || type === 'download' || type === 'stream_play' ? 'success' :
+            type === 'probe_change' ? 'warning' : 'info';
+          const added = upsertEntry({
+            id: `fs_${ev.id}`,
+            category: type === 'probe_change' ? 'probe' : 'event',
+            categoryLabel: type === 'probe_change' ? 'Probe Transition' : 'Live Event',
+            severity: sev,
+            title: ev.label || `Event (${type})`,
+            detail: `${ev.detail || ''} • route: /${ev.route || ''}`,
+            actor: `${(ev.platform || 'web').toUpperCase()} client`,
+            chip: type.toUpperCase(),
+            timestamp: ev.createdAtIso || new Date().toISOString(),
+            raw: ev,
+          });
+          if (added && initialHydrated && isPaused) bufferedUpdates += 1;
+        });
+        renderConsole();
+      });
+    }
+
+    if (typeof P.subscribeTrafficMetrics === 'function') {
+      P.subscribeTrafficMetrics((traffic) => {
+        latestFirestoreTraffic = traffic;
+        updateKpisAndCounts();
+      });
+    }
+
+    if (typeof P.subscribeTrafficSyncStatus === 'function') {
+      P.subscribeTrafficSyncStatus(() => updateKpisAndCounts());
+    }
+
+    // Track current route page view cleanly
+    if (typeof P.trackTrafficEvent === 'function') {
+      P.trackTrafficEvent('page_view', {
+        route: 'status_log',
+        label: 'Status Log Console Opened',
+        detail: 'Viewing /Status/Log real-time monitor',
+      });
+    }
+
+    runFullSyncSweep(false);
+
+    setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      countdownSec -= 1;
+      if (countdownSec <= 0) {
+        countdownSec = AUTO_SWEEP_SEC;
+        runFullSyncSweep(false);
+      }
+      const chip = document.getElementById('logCountdownChip');
+      if (chip) chip.textContent = `Next sweep: ${countdownSec}s`;
+    }, 1000);
+  })();
+</script>
+</body>
+</html>

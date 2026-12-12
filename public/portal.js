@@ -650,9 +650,116 @@
       if (needsEngaged) sessionStorage.setItem(SESSION_ENGAGED_KEY, '1');
       if (needsBucketSession) sessionStorage.setItem(SESSION_ACTIVE_BUCKET_KEY, bucketInfo.bucketKey);
 
+      emitLiveEventLog(eventType, opts).catch(() => {});
+
       return true;
     } catch (_) {
       return false;
+    }
+  }
+
+  function detectClientPlatform() {
+    try {
+      if (typeof window !== 'undefined' && window.AndroidADMxTV) return 'android';
+      const ua = (typeof navigator !== 'undefined' ? navigator.userAgent : '') || '';
+      if (/Android/i.test(ua)) return 'android';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      if (/Win/i.test(ua)) return 'windows';
+      if (/Mac/i.test(ua)) return 'macos';
+      if (/Linux/i.test(ua)) return 'linux';
+    } catch (_) {}
+    return 'web';
+  }
+
+  function buildEventLogMeta(eventType, opts = {}) {
+    const route = String(opts.route || 'portal').trim().slice(0, 40) || 'portal';
+    let label = String(opts.label || '').trim();
+    let detail = String(opts.detail || '').trim();
+    if (!label) {
+      if (eventType === 'page_view') label = `Page View (${route})`;
+      else if (eventType === 'stream_play') label = 'Stream Playback';
+      else if (eventType === 'download') label = 'App Download Trigger';
+      else if (eventType === 'sign_in') label = 'User Sign-In';
+      else if (eventType === 'probe_change') label = 'Probe Status Change';
+      else label = 'UI Interaction';
+    }
+    if (!detail) {
+      if (eventType === 'page_view') detail = `Visited /${route === 'home' ? '' : route}`;
+      else if (eventType === 'download') detail = String(opts.device || opts.platformTarget || 'Portal package');
+      else if (eventType === 'sign_in') detail = 'Google Identity connected';
+      else if (eventType === 'interaction') detail = String(opts.action || 'Interactive control').replace(/\s+/g, ' ');
+      else detail = `Event on /${route}`;
+    }
+    return {
+      eventType: ['page_view', 'stream_play', 'download', 'sign_in', 'interaction', 'probe_change'].includes(eventType) ? eventType : 'interaction',
+      route,
+      label: label.slice(0, 100),
+      detail: detail.slice(0, 180),
+      platform: ['web', 'android', 'windows', 'macos', 'linux', 'ios', 'system'].includes(opts.platform) ? opts.platform : detectClientPlatform(),
+    };
+  }
+
+  async function emitLiveEventLog(eventType, opts = {}) {
+    try {
+      const bundle = await getFirestoreBundle();
+      if (!bundle) return false;
+      const { fsMod, db } = bundle;
+      const meta = buildEventLogMeta(eventType, opts);
+      const rand = Math.random().toString(36).replace(/[^a-z0-9]/g, '').slice(0, 8).padEnd(6, '0');
+      const logId = `ev_${Date.now()}_${rand}`;
+      await fsMod.setDoc(fsMod.doc(db, 'live_event_logs', logId), {
+        ...meta,
+        createdAt: fsMod.serverTimestamp(),
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function subscribeLiveEventLogs(limitCount = 80, callback) {
+    const cb = typeof limitCount === 'function' ? limitCount : callback;
+    const count = typeof limitCount === 'function' ? 80 : Math.min(100, Math.max(10, Number(limitCount) || 80));
+    if (typeof cb !== 'function') return () => {};
+    const bundle = await getFirestoreBundle();
+    if (!bundle) {
+      cb([]);
+      return () => {};
+    }
+    const { fsMod, db } = bundle;
+    try {
+      const q = fsMod.query(
+        fsMod.collection(db, 'live_event_logs'),
+        fsMod.orderBy('createdAt', 'desc'),
+        fsMod.limit(count)
+      );
+      return fsMod.onSnapshot(
+        q,
+        (snap) => {
+          setTrafficSyncStatus('connected');
+          const list = [];
+          snap.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            const ts = data.createdAt && typeof data.createdAt.toDate === 'function'
+              ? data.createdAt.toDate().toISOString()
+              : (typeof data.createdAt === 'string' ? data.createdAt : new Date().toISOString());
+            list.push({
+              id: docSnap.id,
+              ...data,
+              createdAtIso: ts,
+            });
+          });
+          cb(list);
+        },
+        (err) => {
+          handleTrafficFirestoreError(err);
+          cb([]);
+        }
+      );
+    } catch (err) {
+      handleTrafficFirestoreError(err);
+      cb([]);
+      return () => {};
     }
   }
 
@@ -935,7 +1042,7 @@
     };
     const field = keyMap[deviceKey];
     if (!field) return null;
-    trackTrafficEvent('download');
+    trackTrafficEvent('download', { route: 'apps', device: deviceKey, detail: `Downloaded ${deviceKey.toUpperCase()} package` });
     return incrementPublicMetric({ totalDownloads: 1, [field]: 1 });
   }
 
@@ -1082,6 +1189,16 @@
     try {
       const res = await fetch(`${routeUrl('data/stream-status.json')}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('stream status unavailable');
+      return await res.json();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function fetchChangeLogsFeed() {
+    try {
+      const res = await fetch(`${routeUrl('data/change-logs.json')}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('change logs unavailable');
       return await res.json();
     } catch (_) {
       return null;
@@ -1253,6 +1370,8 @@
     fetchLiveMetrics,
     subscribeLiveMetrics,
     trackTrafficEvent,
+    emitLiveEventLog,
+    subscribeLiveEventLogs,
     fetchTrafficMetrics,
     subscribeTrafficMetrics,
     fetchRecentActivityBuckets,
@@ -1265,6 +1384,7 @@
     fetchGitHubReleasesSummary,
     fetchStatusFeed,
     fetchStreamStatusFeed,
+    fetchChangeLogsFeed,
     fetchAbSupProfile,
     probeBrowserEndpoint,
     mergeCombinedMetrics,

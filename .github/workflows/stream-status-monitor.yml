@@ -15,6 +15,8 @@ on:
       - "public/data/stream-status.json"
       - "app/src/main/assets/web/data/stream-status.json"
       - "public/data/status.json"
+      - "public/data/change-logs.json"
+      - "app/src/main/assets/web/data/change-logs.json"
       - "AUTHORS.md"
 
 permissions:

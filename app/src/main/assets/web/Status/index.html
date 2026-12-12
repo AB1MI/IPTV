@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../portal.css?v=1.1.41">
+  <link rel="stylesheet" href="../portal.css?v=1.1.42">
 </head>
 <body>
 
@@ -37,6 +37,9 @@
         <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Recorded Uptime</div>
         <div style="font-family:'Orbitron',sans-serif;font-size:26px;font-weight:700;color:var(--live);" id="statusUptimePct">--</div>
       </div>
+      <a href="Log/" class="btn btn-ghost" id="viewLiveLogsBtn" data-track-action="open_status_logs">
+        <i class="fas fa-terminal" style="color:var(--cyan);"></i> View Live Logs
+      </a>
       <button type="button" class="btn btn-cyan" id="runLiveProbeBtn"><i class="fas fa-sync-alt"></i> Re-check Now</button>
     </div>
   </section>
@@ -476,7 +479,7 @@
 
 <footer id="portalFooter"></footer>
 
-<script src="../portal.js?v=1.1.41"></script>
+<script src="../portal.js?v=1.1.42"></script>
 <script>
   (function initStatusPage() {
     const P = window.ADMxTVPortal;
@@ -2848,12 +2851,28 @@
       drawEventActivityChart(animateChart);
     }
 
+    const lastProbeStatusMap = new Map();
+    function checkAndLogProbeTransition(ep, result) {
+      if (!ep || !result) return;
+      const prevStatus = lastProbeStatusMap.get(ep.id);
+      lastProbeStatusMap.set(ep.id, result.status);
+      if (prevStatus && prevStatus !== result.status && typeof P.emitLiveEventLog === 'function') {
+        P.emitLiveEventLog('probe_change', {
+          route: 'status',
+          label: `${ep.name} -> ${String(result.status || '').toUpperCase()}`,
+          detail: `Transitioned ${prevStatus.toUpperCase()} -> ${String(result.status).toUpperCase()} (${result.latencyMs}ms, HTTP ${result.httpCode})`,
+          platform: 'system',
+        });
+      }
+    }
+
     async function runLiveProbes() {
       renderServiceCards();
       await Promise.all(
         MONITORED_ENDPOINTS.map(async (ep) => {
           const result = await P.probeBrowserEndpoint(ep);
           if (ep.id === 'gh_api') lastGhApiProbeMs = Date.now();
+          checkAndLogProbeTransition(ep, result);
           browserProbeResults.set(ep.id, result);
           if (result.status !== 'down') {
             pushRttSample(ep.id, result.latencyMs);
@@ -2876,6 +2895,7 @@
         const ep = REALTIME_RTT_ENDPOINTS[rttTickerCursor % REALTIME_RTT_ENDPOINTS.length];
         rttTickerCursor += 1;
         const result = await P.probeBrowserEndpoint(ep);
+        checkAndLogProbeTransition(ep, result);
         browserProbeResults.set(ep.id, result);
         if (result.status !== 'down') {
           pushRttSample(ep.id, result.latencyMs);
@@ -2886,6 +2906,7 @@
           const ghEp = MONITORED_ENDPOINTS.find((item) => item.id === 'gh_api');
           if (ghEp) {
             P.probeBrowserEndpoint(ghEp).then((ghRes) => {
+              checkAndLogProbeTransition(ghEp, ghRes);
               browserProbeResults.set('gh_api', ghRes);
               if (ghRes.status !== 'down') pushRttSample('gh_api', ghRes.latencyMs);
               renderServiceCards();

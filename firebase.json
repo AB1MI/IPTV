@@ -50,6 +50,18 @@
         "destination": "/RoadMap/index.html"
       },
       {
+        "source": "/Status/Log",
+        "destination": "/Status/Log/index.html"
+      },
+      {
+        "source": "/Status/Log/**",
+        "destination": "/Status/Log/index.html"
+      },
+      {
+        "source": "/status/log",
+        "destination": "/Status/Log/index.html"
+      },
+      {
         "source": "/Status",
         "destination": "/Status/index.html"
       },

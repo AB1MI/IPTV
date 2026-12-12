@@ -106,6 +106,7 @@
     import {
       getFirestore,
       doc,
+      setDoc,
       runTransaction,
       serverTimestamp,
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
@@ -268,6 +269,17 @@
               tx.update(ref, patch);
             }
           }),
+          setDoc(
+            doc(db, 'live_event_logs', `ev_${Date.now()}_${Math.random().toString(36).replace(/[^a-z0-9]/g, '').slice(0, 6).padEnd(4, '0')}`),
+            {
+              eventType: 'sign_in',
+              route: 'auth',
+              label: 'Google Sign-In Completed',
+              detail: 'Authenticated via OAuth handoff',
+              platform: /Android/i.test(navigator.userAgent || '') ? 'android' : 'web',
+              createdAt: serverTimestamp(),
+            }
+          ).catch(() => {}),
         ]);
 
         sessionStorage.setItem(signKey, '1');

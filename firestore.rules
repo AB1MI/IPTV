@@ -477,5 +477,35 @@ service cloud.firestore {
       allow update: if isValidBucketId(bucketId) && isValidActivityBucketUpdate(incoming(), existing());
       allow delete: if false;
     }
+
+    function isValidEventLogId(id) {
+      return id is string && id.size() >= 18 && id.size() <= 40 && id.matches('^ev_[0-9]{13}_[a-z0-9]{4,16}$');
+    }
+
+    function isValidLiveEventLog(data) {
+      return data.keys().hasAll(['eventType', 'route', 'label', 'detail', 'platform', 'createdAt']) &&
+             data.keys().hasOnly(['eventType', 'route', 'label', 'detail', 'platform', 'createdAt']) &&
+             data.eventType is string &&
+             data.eventType in ['page_view', 'stream_play', 'download', 'sign_in', 'interaction', 'probe_change'] &&
+             data.route is string &&
+             data.route.size() >= 1 &&
+             data.route.size() <= 40 &&
+             data.label is string &&
+             data.label.size() >= 1 &&
+             data.label.size() <= 100 &&
+             data.detail is string &&
+             data.detail.size() <= 180 &&
+             data.platform is string &&
+             data.platform in ['web', 'android', 'windows', 'macos', 'linux', 'ios', 'system'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time;
+    }
+
+    match /live_event_logs/{logId} {
+      allow get: if isValidEventLogId(logId);
+      allow list: if request.query.limit != null && request.query.limit <= 100;
+      allow create: if isValidEventLogId(logId) && isValidLiveEventLog(incoming());
+      allow update, delete: if false;
+    }
   }
 }

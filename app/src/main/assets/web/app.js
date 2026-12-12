@@ -2016,6 +2016,34 @@ async function runTrackWebTrafficEvent(eventType, meta = {}) {
     if (needsEngaged) sessionStorage.setItem('admxtv_session_engaged_v1', '1');
     if (needsBucketSession) sessionStorage.setItem('admxtv_active_bucket_v1', bucketInfo.bucketKey);
 
+    try {
+      const rand = Math.random().toString(36).replace(/[^a-z0-9]/g, '').slice(0, 8).padEnd(6, '0');
+      const logId = `ev_${Date.now()}_${rand}`;
+      const plat = ['web', 'android', 'windows', 'macos', 'linux', 'ios'].includes(detectRuntimePlatform())
+        ? detectRuntimePlatform()
+        : 'web';
+      const labelMap = {
+        page_view: 'WEB Player Opened',
+        stream_play: 'Channel Stream Started',
+        sign_in: 'Player Sign-In Synced',
+        download: 'Player Download Trigger',
+        interaction: 'Player UI Interaction',
+      };
+      const detail = eventType === 'stream_play'
+        ? String(meta.channelName || 'Live TV Stream').trim().slice(0, 180)
+        : eventType === 'interaction'
+          ? String(meta.action || 'Player control').trim().slice(0, 180)
+          : (eventType === 'sign_in' ? 'Account authenticated in WEB player' : 'Visited /WEB/ player');
+      fsMod.setDoc(fsMod.doc(fbDb, 'live_event_logs', logId), {
+        eventType: ['page_view', 'stream_play', 'download', 'sign_in', 'interaction'].includes(eventType) ? eventType : 'interaction',
+        route: 'web',
+        label: String(labelMap[eventType] || 'WEB Activity').slice(0, 100),
+        detail: String(detail || 'WEB player activity').slice(0, 180),
+        platform: plat,
+        createdAt: fsMod.serverTimestamp(),
+      }).catch(() => {});
+    } catch (_) {}
+
     return true;
   } catch (_) {
     return false;

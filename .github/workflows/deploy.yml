@@ -32,13 +32,22 @@ jobs:
 
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: 🟢 Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
       - name: 📦 Prepare static web bundle
         env:
           FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p _site
           cp -r public/. _site/
+          node .github/scripts/update-logs.js --out=_site/data/change-logs.json || true
           if [ -n "$FIREBASE_WEB_API_KEY" ]; then
             node -e "
               const fs = require('fs');
