@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T04:47:47.946Z",
-  "catalogCount": 6756,
+  "generatedAt": "2026-12-12T21:16:36.148Z",
+  "catalogCount": 6749,
   "learnedCount": 0,
   "synonyms": {
     "cricket": [
@@ -679,17 +679,25 @@
       "1st t20i - 10 dec 2026 [eng] - bangladesh women's tour of new zealand 2026",
       "ac milan vs sunderland afc - 11 dec 2026 [eng] - uefa europa league 2026-27",
       "2nd t20i - 12 dec 2026 [eng] - bangladesh women's tour of new zealand 2026"
+    ],
+    "mma": [
+      "boris esperanca vs samuel - pfl africa - pfl 2026"
     ]
   },
   "groupKeywords": {
-    "cricket": [
-      "Australia vs New Zealand - 1st Test - New Zealand Tour of Australia 2026/27"
+    "mma": [
+      "Boris Esperanca vs Samuel - PFL Africa - PFL 2026"
+    ],
+    "football": [
+      "Angers vs Strasbourg - MATCHDAY 14 - French Ligue 1 2026/27",
+      "Nice vs Lens - MATCHDAY 14 - French Ligue 1 2026/27",
+      "Brest vs Troyes - MATCHDAY 14 - French Ligue 1 2026/27",
+      "Le Havre vs Le Mans - MATCHDAY 14 - French Ligue 1 2026/27",
+      "Betis vs Racing Santander - MATCHDAY 16 - LaLiga 2026/27",
+      "PTV Sports"
     ],
     "welcome to playz tv | new app": [
       "Welcome to PlayZ TV"
-    ],
-    "live event": [
-      "2nd T20I - 12 Dec 2026 [ENG] - Bangladesh Women's Tour of New Zealand 2026"
     ],
     "akash go": [
       "Ekushey TV",
@@ -867,7 +875,8 @@
       "Rongeen TV",
       "DD Bangla",
       "Enter 10 Bangla",
-      "Zee Bangla Sonar"
+      "Zee Bangla Sonar",
+      "Sananda TV"
     ],
     "radio": [
       "Spice FM",
@@ -879,13 +888,10 @@
       "Saudia Radio",
       "Radio BBC"
     ],
-    "football": [
-      "PTV Sports"
-    ],
     "unknown": [
       "Deshi TV (720p)",
-      "M3U World 4K (1080p)",
       "Rajdhani TV (1080p)",
+      "M3U World 4K (1080p)",
       "Ekushey TV (480p)"
     ],
     "india": [
@@ -1288,19 +1294,7 @@
       "Fallback Channel"
     ],
     "bd": [
-      "India vs Indonesia - 11 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026",
-      "AfrAsia Bank Mauritius Open - Day 2 - 11 Dec 2026 [ENG] - DP World Tour",
-      "T Sports (1080p) (1) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2)",
-      "T Sports (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3)",
-      "T Sports HD (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4) (4)",
-      "T Sports HD (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5) (5)",
-      "T Sports 7 (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6) (6)",
-      "T Sports HD (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7) (7)",
-      "T Sports HD (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8) (8)",
-      "T Sports HD (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9) (9)",
-      "T Sports (720p) (10) (10) (10) (10) (10) (10) (10) (10) (10) (10) (10) (10) (10) (10) (10)",
-      "T Sports HD (11) (11) (11) (11) (11) (11) (11) (11) (11) (11) (11)",
-      "Sananda TV"
+      "2nd T20I - 12 Dec 2026 [ENG] - Bangladesh Women's Tour of New Zealand 2026"
     ],
     "samsungtvplus-all": [
       "X-MAS Mix",
