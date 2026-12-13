@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="admxtv-depth" content="1">
   <meta name="theme-color" content="#050816">
-  <title>ADsWEB Sandbox &mdash; Monetag Rewarded Ad &amp; 24h Gate Lab | ADMxTV</title>
+  <meta http-equiv="Delegate-CH" content="Sec-CH-UA https://s.magsrv.com; Sec-CH-UA-Mobile https://s.magsrv.com; Sec-CH-UA-Arch https://s.magsrv.com; Sec-CH-UA-Model https://s.magsrv.com; Sec-CH-UA-Platform https://s.magsrv.com; Sec-CH-UA-Platform-Version https://s.magsrv.com; Sec-CH-UA-Bitness https://s.magsrv.com; Sec-CH-UA-Full-Version-List https://s.magsrv.com; Sec-CH-UA-Full-Version https://s.magsrv.com;">
+  <title>ADsWEB Sandbox &mdash; Monetag Rewarded Ad, VAST Pre-Roll &amp; 24h Gate Lab | ADMxTV</title>
   <link rel="canonical" href="https://admshub.github.io/IPTV/ADsWEB">
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" type="image/png" href="../assets/icon-512.png">
@@ -14,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../portal.css?v=1.1.43">
+  <link rel="stylesheet" href="../portal.css?v=1.1.44">
   <script src="https://libtl.com/sdk.js" data-zone="12481441" data-sdk="show_12481441" async id="monetagSdkTag"></script>
 </head>
 <body>
@@ -198,6 +199,48 @@
               Mode: Demo Simulator (5s simulated ad)
             </div>
           </div>
+
+          <!-- VAST Pre-Roll Video Ad Overlay (Runs on Channel Start / Switch) -->
+          <div class="adsweb-vast-overlay" id="vastPrerollOverlay" aria-live="polite">
+            <video class="adsweb-vast-video" id="vastVideoEl" playsinline muted preload="auto"></video>
+
+            <div class="adsweb-vast-demo-card" id="vastDemoCard">
+              <span class="log-mono-chip">DEMO VAST 4.3 PRE-ROLL &bull; IDZ 6134246</span>
+              <div class="adsweb-sim-ring" id="vastDemoRing">5</div>
+              <h3 id="vastDemoHeading" style="font-size:18px;font-weight:800;color:#ffffff;">Pre-Roll Ad Playing</h3>
+              <p id="vastDemoSub" style="font-size:12px;color:#cbd5e1;max-width:340px;">
+                Simulating ExoClick / MagSrv VAST Pre-Roll before channel starts.
+              </p>
+            </div>
+
+            <div class="adsweb-vast-topbar">
+              <span class="adsweb-vast-badge" id="vastBadgeText">
+                <i class="fas fa-film"></i> SPONSORED VAST PRE-ROLL &bull; 00:05
+              </span>
+              <span class="adsweb-stage-pill adsweb-mono-timer" id="vastTargetChannelPill">
+                Starting: T Sports HD
+              </span>
+            </div>
+
+            <div class="adsweb-vast-bottomwrap">
+              <div class="adsweb-vast-progress-track">
+                <div class="adsweb-vast-progress-fill" id="vastProgressFill"></div>
+              </div>
+              <div class="adsweb-vast-actions">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="adsweb-vast-btn" id="vastMuteBtn">
+                    <i class="fas fa-volume-mute"></i> <span>Unmute</span>
+                  </button>
+                  <a class="adsweb-vast-btn is-cta" id="vastClickThroughLink" href="https://s.magsrv.com/v1/vast.php?idz=6134246" target="_blank" rel="noopener noreferrer" style="display:none;">
+                    <i class="fas fa-external-link-alt"></i> <span>Visit Advertiser</span>
+                  </a>
+                </div>
+                <button type="button" class="adsweb-vast-skip" id="vastSkipBtn" disabled>
+                  <i class="fas fa-forward"></i> <span id="vastSkipText">Skip Ad in 5s</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- QA Time-Travel & Reset Controls -->
@@ -212,6 +255,9 @@
             </button>
             <button type="button" class="adsweb-qa-btn" id="qaFastForwardPassBtn">
               <i class="fas fa-fast-forward"></i> 24h Pass &rarr; 00:05
+            </button>
+            <button type="button" class="adsweb-qa-btn" id="qaReplayVastBtn" style="border-color:rgba(245,158,11,0.45);color:#fde68a;">
+              <i class="fas fa-film"></i> Replay VAST Pre-Roll
             </button>
             <button type="button" class="adsweb-qa-btn" id="qaForceRunAdBtn">
               <i class="fas fa-ad"></i> Test Ad Call Directly
@@ -446,6 +492,79 @@
     </div>
   </section>
 
+  <!-- Channel-Start VAST Pre-Roll Lab (ExoClick / MagSrv idz=6134246) -->
+  <section class="adsweb-card" style="margin-top:18px;" aria-label="VAST Pre-Roll Channel Start Lab">
+    <div class="adsweb-card-head">
+      <div class="adsweb-card-title">
+        <i class="fas fa-film" style="color:var(--amber);"></i>
+        <span>VAST Pre-Roll Ad on Channel Start (<code style="color:var(--cyan);">idz=6134246</code>)</span>
+      </div>
+      <span class="adsweb-scheduler-pill" id="vastLabStatusPill">READY</span>
+    </div>
+    <div class="adsweb-card-body">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:end;">
+        <div>
+          <label for="vastTagUrlInput" class="adsweb-field-label">VAST Tag XML URL (GET)</label>
+          <input type="url" id="vastTagUrlInput" class="adsweb-input" value="https://s.magsrv.com/v1/vast.php?idz=6134246">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label class="adsweb-toggle-row" for="vastEnabledCheck" style="cursor:pointer;">
+            <div>
+              <div style="font-size:12.5px;font-weight:800;color:#f8fafc;">Play VAST Pre-Roll on Channel Start</div>
+              <div style="font-size:11px;color:var(--text-muted);">Runs automatically on initial load &amp; channel switch</div>
+            </div>
+            <input type="checkbox" id="vastEnabledCheck" checked style="width:20px;height:20px;accent-color:#22d3ee;">
+          </label>
+          <label class="adsweb-toggle-row" for="vastSkipOnPassCheck" style="cursor:pointer;">
+            <div>
+              <div style="font-size:12.5px;font-weight:800;color:#f8fafc;">Bypass VAST when 24h Pass Active</div>
+              <div style="font-size:11px;color:var(--text-muted);">Unchecked = VAST still plays on every channel start</div>
+            </div>
+            <input type="checkbox" id="vastSkipOnPassCheck" style="width:20px;height:20px;accent-color:#22d3ee;">
+          </label>
+        </div>
+      </div>
+
+      <div class="adsweb-kv-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+        <div class="adsweb-kv-box">
+          <div class="adsweb-kv-label">VAST Engine / Version</div>
+          <div class="adsweb-kv-val" id="vastKvVersion">IDLE</div>
+        </div>
+        <div class="adsweb-kv-box">
+          <div class="adsweb-kv-label">Creative Media File</div>
+          <div class="adsweb-kv-val" id="vastKvMedia">--</div>
+        </div>
+        <div class="adsweb-kv-box">
+          <div class="adsweb-kv-label">Duration / Skip Offset</div>
+          <div class="adsweb-kv-val" id="vastKvTiming">--</div>
+        </div>
+        <div class="adsweb-kv-box">
+          <div class="adsweb-kv-label">Beacons Fired</div>
+          <div class="adsweb-kv-val" id="vastKvBeacons">0</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="vastPlayNowBtn" style="min-height:46px;font-size:13px;">
+          <i class="fas fa-play"></i> <span id="vastPlayNowText">Play Pre-Roll on Active Channel</span>
+        </button>
+        <button type="button" class="adsweb-qa-btn" id="vastInspectBtn">
+          <i class="fas fa-search"></i> Inspect Live MagSrv VAST XML
+        </button>
+        <button type="button" class="adsweb-qa-btn" id="vastResetUrlBtn">
+          <i class="fas fa-undo"></i> Restore Default VAST URL
+        </button>
+      </div>
+
+      <div class="adsweb-code-box" id="vastInspectBox" style="display:none;">
+        <div class="adsweb-code-head">
+          <span style="font-size:11.5px;font-weight:800;color:#e2e8f0;" id="vastInspectHead">VAST XML Inspector</span>
+        </div>
+        <pre class="adsweb-code-pre is-source" id="vastInspectPre"></pre>
+      </div>
+    </div>
+  </section>
+
   <!-- Live Sandbox Event Console -->
   <section class="adsweb-card" style="margin-top:18px;" aria-label="Sandbox Event Log">
     <div class="adsweb-card-head">
@@ -489,7 +608,7 @@
 
 <footer id="portalFooter"></footer>
 
-<script src="../portal.js?v=1.1.43"></script>
+<script src="../portal.js?v=1.1.44"></script>
 <script>
   (function () {
     'use strict';
@@ -503,6 +622,7 @@
     const ZONE_ID = '12481441';
     const PREVIEW_MAX_SEC = 300;
     const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
+    const VAST_DEFAULT_URL = 'https://s.magsrv.com/v1/vast.php?idz=6134246';
     const CF_DEFAULT_ENDPOINT = 'https://axtv.xup.workers.dev/ADsWEB/';
     const FB_DEFAULT_ENDPOINT = 'https://us-central1-gen-lang-client-0569752142.cloudfunctions.net/monetagPostback';
 
@@ -572,6 +692,9 @@
         activeYmid: generateYmid(),
         lastReceipt: null,
         tickPaused: false,
+        vastEnabled: true,
+        vastSkipOnPass: false,
+        vastTagUrl: VAST_DEFAULT_URL,
       };
     }
 
@@ -608,6 +731,11 @@
             : fresh.activeYmid,
           lastReceipt: parsed.lastReceipt || null,
           tickPaused: Boolean(parsed.tickPaused),
+          vastEnabled: parsed.vastEnabled !== false,
+          vastSkipOnPass: Boolean(parsed.vastSkipOnPass),
+          vastTagUrl: typeof parsed.vastTagUrl === 'string' && /^https?:\/\//i.test(parsed.vastTagUrl.trim())
+            ? parsed.vastTagUrl.trim()
+            : VAST_DEFAULT_URL,
         };
       } catch (_) {
         return fresh;
@@ -1037,6 +1165,7 @@
       saveState();
       renderAllUi();
       renderInAppSummaryAndCode();
+      updateVastLabUi();
       addConsoleLog('MODE', 'Switched to Demo Simulator Mode', 'info');
     });
 
@@ -1046,6 +1175,7 @@
       renderAllUi();
       renderInAppSummaryAndCode();
       refreshSdkHealth();
+      updateVastLabUi();
       addConsoleLog('MODE', 'Switched to Live Monetag SDK Mode (Zone 12481441)', 'info');
     });
 
@@ -1079,6 +1209,7 @@
       renderAllUi();
       const ch = getActiveChannel();
       addConsoleLog('CHANNEL', `Switched to ${ch.name} (preview remaining: ${state.previews[ch.id]}s)`, 'info');
+      maybeStartVastOnChannel(ch, 'channel_switch');
     });
 
     document.getElementById('togglePlayPauseBtn').addEventListener('click', () => {
@@ -1102,6 +1233,7 @@
 
     document.getElementById('qaExpireChannelBtn').addEventListener('click', () => {
       const ch = getActiveChannel();
+      stopVastPlayback('silent');
       state.passExpiresAtMs = 0;
       state.previews[ch.id] = 0;
       saveState();
@@ -1117,10 +1249,12 @@
     });
 
     document.getElementById('qaResetAllBtn').addEventListener('click', () => {
+      stopVastPlayback('silent');
       state = createInitialState();
       saveState();
       attachFirestoreListener(state.activeYmid);
       renderAllUi();
+      updateVastLabUi();
       addConsoleLog('QA', 'Reset all 4 channels to 05:00 first-visit preview & cleared 24h pass', 'info');
     });
 
@@ -1633,6 +1767,660 @@
       renderConsole();
     });
 
+    // =========================================================================
+    // VAST 2.0 - 4.3 Pre-Roll Engine (Runs on Channel Start & Channel Switch)
+    // =========================================================================
+    let vastSession = {
+      active: false,
+      mode: 'demo',
+      runId: 0,
+      channelName: '',
+      ad: null,
+      beaconsFired: 0,
+      firedEvents: new Set(),
+      firedProgressIds: new Set(),
+      demoTimerId: null,
+      demoElapsedSec: 0,
+      demoDurationSec: 5,
+      demoSkipAfterSec: 3,
+      muted: true,
+    };
+
+    function isVastPlaying() {
+      return Boolean(vastSession.active);
+    }
+
+    function parseVastClockSec(raw, totalDurationSec) {
+      const val = String(raw || '').trim();
+      if (!val) return null;
+      if (val.endsWith('%')) {
+        const pct = Number.parseFloat(val.slice(0, -1));
+        if (Number.isFinite(pct) && Number.isFinite(totalDurationSec) && totalDurationSec > 0) {
+          return (pct / 100) * totalDurationSec;
+        }
+        return null;
+      }
+      const parts = val.split(':').map((x) => Number.parseFloat(x));
+      if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+      if (parts.length === 2 && parts.every((n) => Number.isFinite(n))) {
+        return parts[0] * 60 + parts[1];
+      }
+      const n = Number.parseFloat(val);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function fireVastBeacons(urls, eventLabel, errorCode) {
+      if (!Array.isArray(urls) || !urls.length) return;
+      urls.forEach((rawUrl) => {
+        const cleaned = String(rawUrl || '').trim();
+        if (!cleaned || !/^https?:\/\//i.test(cleaned)) return;
+        const target = errorCode
+          ? cleaned.replace(/\[ERRORCODE\]/g, encodeURIComponent(String(errorCode)))
+          : cleaned;
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(target);
+          } else {
+            const img = new Image();
+            img.referrerPolicy = 'no-referrer-when-downgrade';
+            img.src = target;
+          }
+          vastSession.beaconsFired += 1;
+        } catch (_) {
+          try {
+            fetch(target, { method: 'GET', mode: 'no-cors', cache: 'no-store', keepalive: true }).catch(() => {});
+            vastSession.beaconsFired += 1;
+          } catch (__) {}
+        }
+      });
+      if (eventLabel) {
+        updateVastLabUi();
+      }
+    }
+
+    function textNodesList(parent, selector) {
+      if (!parent) return [];
+      const out = [];
+      const nodes = parent.getElementsByTagName(selector);
+      for (let i = 0; i < nodes.length; i += 1) {
+        const txt = String(nodes[i].textContent || '').trim();
+        if (txt) out.push(txt);
+      }
+      return out;
+    }
+
+    async function fetchAndParseVastChain(url, depth = 0, inherited = null) {
+      if (depth > 3) {
+        throw new Error('VAST wrapper redirect depth exceeded (>3)');
+      }
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        credentials: 'same-origin',
+      });
+      if (!res.ok) {
+        throw new Error(`VAST HTTP ${res.status} ${res.statusText || ''}`.trim());
+      }
+      const xmlText = await res.text();
+      const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const parseErr = doc.getElementsByTagName('parsererror')[0];
+      if (parseErr) {
+        throw new Error('Invalid VAST XML document');
+      }
+      const vastRoot = doc.getElementsByTagName('VAST')[0];
+      const version = vastRoot ? (vastRoot.getAttribute('version') || '4.x') : '4.x';
+      const ads = doc.getElementsByTagName('Ad');
+      if (!ads || !ads.length) {
+        return { filled: false, version, xmlText };
+      }
+
+      const adNode = ads[0];
+      const wrapperNode = adNode.getElementsByTagName('Wrapper')[0];
+      const inlineNode = adNode.getElementsByTagName('InLine')[0];
+      const base = inherited || {
+        impressions: [],
+        errors: [],
+        clickTrackings: [],
+        trackingEvents: {},
+        progressEvents: [],
+      };
+
+      const node = wrapperNode || inlineNode;
+      if (!node) {
+        return { filled: false, version, xmlText };
+      }
+
+      base.impressions.push(...textNodesList(node, 'Impression'));
+      base.errors.push(...textNodesList(node, 'Error'));
+      base.clickTrackings.push(...textNodesList(node, 'ClickTracking'));
+
+      const trackingNodes = node.getElementsByTagName('Tracking');
+      for (let i = 0; i < trackingNodes.length; i += 1) {
+        const tn = trackingNodes[i];
+        const evt = String(tn.getAttribute('event') || '').trim();
+        const tUrl = String(tn.textContent || '').trim();
+        if (!evt || !tUrl) continue;
+        if (evt === 'progress') {
+          base.progressEvents.push({
+            id: tn.getAttribute('id') || `p_${i}`,
+            offsetRaw: tn.getAttribute('offset') || '',
+            url: tUrl,
+          });
+        } else {
+          if (!base.trackingEvents[evt]) base.trackingEvents[evt] = [];
+          base.trackingEvents[evt].push(tUrl);
+        }
+      }
+
+      if (wrapperNode) {
+        const nextTag = textNodesList(wrapperNode, 'VASTAdTagURI')[0];
+        if (!nextTag) {
+          return { filled: false, version, xmlText };
+        }
+        return fetchAndParseVastChain(nextTag, depth + 1, base);
+      }
+
+      const adSystem = textNodesList(inlineNode, 'AdSystem')[0] || 'ExoClick/MagSrv';
+      const adTitle = textNodesList(inlineNode, 'AdTitle')[0] || 'Sponsored Video';
+      const linearNode = inlineNode.getElementsByTagName('Linear')[0];
+      const durText = textNodesList(linearNode || inlineNode, 'Duration')[0] || '00:00:15';
+      const durationSec = Math.max(1, parseVastClockSec(durText, 15) || 15);
+      const skipAttr = linearNode ? linearNode.getAttribute('skipoffset') : null;
+      const parsedSkip = parseVastClockSec(skipAttr, durationSec);
+      const skipOffsetSec = parsedSkip !== null ? Math.max(1, Math.min(durationSec, Math.ceil(parsedSkip))) : Math.min(5, Math.ceil(durationSec));
+      const clickThrough = textNodesList(inlineNode, 'ClickThrough')[0] || '';
+
+      const mediaNodes = inlineNode.getElementsByTagName('MediaFile');
+      const mediaCandidates = [];
+      for (let i = 0; i < mediaNodes.length; i += 1) {
+        const mn = mediaNodes[i];
+        const src = String(mn.textContent || '').trim();
+        const type = String(mn.getAttribute('type') || '').toLowerCase();
+        if (src && /^https?:\/\//i.test(src)) {
+          mediaCandidates.push({
+            src,
+            type,
+            delivery: String(mn.getAttribute('delivery') || 'progressive').toLowerCase(),
+            width: Number(mn.getAttribute('width')) || 0,
+          });
+        }
+      }
+      mediaCandidates.sort((a, b) => {
+        const score = (m) => (m.type.includes('mp4') ? 40 : m.type.includes('webm') ? 30 : 10) + (m.delivery === 'progressive' ? 10 : 0);
+        return score(b) - score(a);
+      });
+
+      return {
+        filled: Boolean(mediaCandidates.length),
+        version,
+        adSystem,
+        adTitle,
+        durationSec,
+        skipOffsetSec,
+        clickThrough,
+        mediaFile: mediaCandidates[0] || null,
+        impressions: base.impressions,
+        errors: base.errors,
+        clickTrackings: base.clickTrackings,
+        trackingEvents: base.trackingEvents,
+        progressEvents: base.progressEvents,
+        xmlText,
+      };
+    }
+
+    function updateVastLabUi(statusLabel) {
+      const pill = document.getElementById('vastLabStatusPill');
+      const kvVer = document.getElementById('vastKvVersion');
+      const kvMedia = document.getElementById('vastKvMedia');
+      const kvTiming = document.getElementById('vastKvTiming');
+      const kvBeacons = document.getElementById('vastKvBeacons');
+      const enabledCheck = document.getElementById('vastEnabledCheck');
+      const skipPassCheck = document.getElementById('vastSkipOnPassCheck');
+      const urlInput = document.getElementById('vastTagUrlInput');
+      const playNowText = document.getElementById('vastPlayNowText');
+
+      if (enabledCheck) enabledCheck.checked = Boolean(state.vastEnabled);
+      if (skipPassCheck) skipPassCheck.checked = Boolean(state.vastSkipOnPass);
+      if (urlInput && document.activeElement !== urlInput) {
+        urlInput.value = state.vastTagUrl || VAST_DEFAULT_URL;
+      }
+      if (playNowText) {
+        playNowText.textContent = state.mode === 'live'
+          ? 'Play Live VAST Pre-Roll Now'
+          : 'Simulate VAST Pre-Roll Now';
+      }
+
+      if (pill) {
+        pill.className = 'adsweb-scheduler-pill';
+        if (vastSession.active) {
+          pill.classList.add('is-running');
+          pill.textContent = `PLAYING (${vastSession.mode.toUpperCase()})`;
+        } else {
+          pill.textContent = statusLabel || (state.vastEnabled ? 'ARMED ON START' : 'DISABLED');
+        }
+      }
+
+      const ad = vastSession.ad;
+      if (kvVer) {
+        kvVer.textContent = ad
+          ? `VAST ${ad.version || '4.3'} (${vastSession.mode.toUpperCase()})`
+          : (state.mode === 'live' ? 'LIVE VAST 4.3' : 'DEMO SIMULATOR');
+      }
+      if (kvMedia) {
+        if (ad && ad.mediaFile && ad.mediaFile.src) {
+          try {
+            const u = new URL(ad.mediaFile.src);
+            kvMedia.textContent = `${u.hostname} (${ad.mediaFile.type || 'video/mp4'})`;
+          } catch (_) {
+            kvMedia.textContent = ad.mediaFile.src.slice(0, 40);
+          }
+        } else {
+          kvMedia.textContent = vastSession.active && vastSession.mode === 'demo' ? 'Simulated 5s Pre-Roll' : '--';
+        }
+      }
+      if (kvTiming) {
+        if (ad) {
+          kvTiming.textContent = `${Math.round(ad.durationSec)}s / Skip @ ${ad.skipOffsetSec}s`;
+        } else if (vastSession.active && vastSession.mode === 'demo') {
+          kvTiming.textContent = `${vastSession.demoDurationSec}s / Skip @ ${vastSession.demoSkipAfterSec}s`;
+        } else {
+          kvTiming.textContent = 'Default Skip 5s';
+        }
+      }
+      if (kvBeacons) {
+        kvBeacons.textContent = String(vastSession.beaconsFired || 0);
+      }
+    }
+
+    function updateVastMuteBtnUi() {
+      const btn = document.getElementById('vastMuteBtn');
+      if (!btn) return;
+      btn.innerHTML = vastSession.muted
+        ? '<i class="fas fa-volume-mute"></i> <span>Unmute</span>'
+        : '<i class="fas fa-volume-up"></i> <span>Mute</span>';
+    }
+
+    function updateVastOverlayProgress(elapsedSec, totalSec, skipAfterSec) {
+      const badge = document.getElementById('vastBadgeText');
+      const fill = document.getElementById('vastProgressFill');
+      const skipBtn = document.getElementById('vastSkipBtn');
+      const skipText = document.getElementById('vastSkipText');
+      const demoRing = document.getElementById('vastDemoRing');
+
+      const safeTotal = Math.max(1, totalSec || 5);
+      const safeElapsed = Math.max(0, Math.min(safeTotal, elapsedSec || 0));
+      const remSec = Math.max(0, Math.ceil(safeTotal - safeElapsed));
+      const pct = Math.min(100, (safeElapsed / safeTotal) * 100);
+
+      if (badge) {
+        badge.innerHTML = `<i class="fas fa-film"></i> SPONSORED VAST PRE-ROLL &bull; ${fmtMmSs(remSec)}`;
+      }
+      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+      if (demoRing) demoRing.textContent = remSec > 0 ? String(remSec) : '0';
+
+      if (skipBtn && skipText) {
+        const untilSkip = Math.max(0, Math.ceil((skipAfterSec || 3) - safeElapsed));
+        if (untilSkip <= 0) {
+          skipBtn.disabled = false;
+          skipBtn.classList.add('is-ready');
+          skipText.textContent = 'Skip Ad >>';
+        } else {
+          skipBtn.disabled = true;
+          skipBtn.classList.remove('is-ready');
+          skipText.textContent = `Skip Ad in ${untilSkip}s`;
+        }
+      }
+    }
+
+    function stopVastPlayback(reason) {
+      vastSession.runId += 1;
+      clearInterval(vastSession.demoTimerId);
+      vastSession.demoTimerId = null;
+      vastSession.active = false;
+
+      const overlay = document.getElementById('vastPrerollOverlay');
+      const video = document.getElementById('vastVideoEl');
+      if (overlay) {
+        overlay.classList.remove('visible', 'is-demo');
+      }
+      if (video) {
+        try { video.pause(); } catch (_) {}
+        video.onloadedmetadata = null;
+        video.ontimeupdate = null;
+        video.onended = null;
+        video.onerror = null;
+        video.removeAttribute('src');
+        try { video.load(); } catch (_) {}
+      }
+      if (reason && reason !== 'silent') {
+        updateVastLabUi('CHANNEL PLAYING');
+      } else {
+        updateVastLabUi();
+      }
+      renderAllUi();
+    }
+
+    function finishVastAndPlayChannel(reason, fireSkipBeacon) {
+      const ad = vastSession.ad;
+      if (fireSkipBeacon && ad && ad.trackingEvents && ad.trackingEvents.skip) {
+        fireVastBeacons(ad.trackingEvents.skip, 'skip');
+      }
+      if (!fireSkipBeacon && ad && ad.trackingEvents && ad.trackingEvents.complete && !vastSession.firedEvents.has('complete')) {
+        vastSession.firedEvents.add('complete');
+        fireVastBeacons(ad.trackingEvents.complete, 'complete');
+      }
+      const chName = vastSession.channelName || getActiveChannel().name;
+      stopVastPlayback(reason);
+      addConsoleLog('VAST DONE', `${reason} -> Starting ${chName} playback`, 'success');
+    }
+
+    function startDemoVastPreRoll(channel, triggerSource) {
+      stopVastPlayback('silent');
+      const myRun = vastSession.runId;
+      vastSession.active = true;
+      vastSession.mode = 'demo';
+      vastSession.channelName = channel.name;
+      vastSession.ad = null;
+      vastSession.beaconsFired = 1;
+      vastSession.firedEvents = new Set(['impression', 'start']);
+      vastSession.firedProgressIds = new Set();
+      vastSession.demoElapsedSec = 0;
+      vastSession.demoDurationSec = 5;
+      vastSession.demoSkipAfterSec = 3;
+      vastSession.muted = true;
+
+      const overlay = document.getElementById('vastPrerollOverlay');
+      const targetPill = document.getElementById('vastTargetChannelPill');
+      const demoHead = document.getElementById('vastDemoHeading');
+      const demoSub = document.getElementById('vastDemoSub');
+      const ctaLink = document.getElementById('vastClickThroughLink');
+
+      if (targetPill) targetPill.textContent = `Starting: ${channel.name}`;
+      if (demoHead) demoHead.textContent = `Pre-Roll Before ${channel.name}`;
+      if (demoSub) demoSub.textContent = `Trigger: ${triggerSource} • Simulating idz=6134246 (Skip unlocks in 3s)`;
+      if (ctaLink) {
+        ctaLink.href = state.vastTagUrl || VAST_DEFAULT_URL;
+        ctaLink.style.display = 'inline-flex';
+      }
+      updateVastMuteBtnUi();
+      updateVastOverlayProgress(0, vastSession.demoDurationSec, vastSession.demoSkipAfterSec);
+      if (overlay) {
+        overlay.classList.add('is-demo', 'visible');
+      }
+      updateVastLabUi();
+      addConsoleLog('VAST DEMO', `Started 5s pre-roll before ${channel.name} (${triggerSource})`, 'info');
+
+      vastSession.demoTimerId = setInterval(() => {
+        if (!vastSession.active || vastSession.runId !== myRun) return;
+        vastSession.demoElapsedSec += 1;
+        if (vastSession.demoElapsedSec === 2) vastSession.beaconsFired += 1; // firstQuartile/midpoint sim
+        if (vastSession.demoElapsedSec === 4) vastSession.beaconsFired += 1; // thirdQuartile sim
+        updateVastOverlayProgress(vastSession.demoElapsedSec, vastSession.demoDurationSec, vastSession.demoSkipAfterSec);
+        updateVastLabUi();
+
+        if (vastSession.demoElapsedSec >= vastSession.demoDurationSec) {
+          vastSession.beaconsFired += 1;
+          finishVastAndPlayChannel('Demo VAST completed', false);
+        }
+      }, 1000);
+    }
+
+    async function startLiveVastPreRoll(channel, triggerSource) {
+      stopVastPlayback('silent');
+      const myRun = vastSession.runId;
+      const vastUrl = (document.getElementById('vastTagUrlInput')?.value || state.vastTagUrl || VAST_DEFAULT_URL).trim();
+
+      vastSession.active = true;
+      vastSession.mode = 'live';
+      vastSession.channelName = channel.name;
+      vastSession.ad = null;
+      vastSession.beaconsFired = 0;
+      vastSession.firedEvents = new Set();
+      vastSession.firedProgressIds = new Set();
+      vastSession.muted = true;
+
+      const overlay = document.getElementById('vastPrerollOverlay');
+      const video = document.getElementById('vastVideoEl');
+      const targetPill = document.getElementById('vastTargetChannelPill');
+      const ctaLink = document.getElementById('vastClickThroughLink');
+
+      if (targetPill) targetPill.textContent = `Starting: ${channel.name}`;
+      if (ctaLink) ctaLink.style.display = 'none';
+      if (overlay) {
+        overlay.classList.remove('is-demo');
+        overlay.classList.add('visible');
+      }
+      updateVastMuteBtnUi();
+      updateVastOverlayProgress(0, 5, 5);
+      updateVastLabUi();
+      addConsoleLog('VAST LIVE', `Fetching ${vastUrl} before ${channel.name} (${triggerSource})...`, 'info');
+
+      try {
+        const parsed = await fetchAndParseVastChain(vastUrl);
+        if (vastSession.runId !== myRun) return;
+
+        if (!parsed.filled || !parsed.mediaFile) {
+          stopVastPlayback('NO_FILL');
+          addConsoleLog('VAST NO-FILL', `MagSrv returned empty VAST ${parsed.version} (frequency/geo cap or no fill) -> Playing ${channel.name}`, 'warning');
+          updateVastLabUi('NO-FILL -> STREAMING');
+          return;
+        }
+
+        vastSession.ad = parsed;
+        if (ctaLink) {
+          if (parsed.clickThrough) {
+            ctaLink.href = parsed.clickThrough;
+            ctaLink.style.display = 'inline-flex';
+          } else {
+            ctaLink.style.display = 'none';
+          }
+        }
+        updateVastLabUi();
+
+        if (!video) {
+          stopVastPlayback('NO_VIDEO_EL');
+          return;
+        }
+        video.muted = true;
+        video.src = parsed.mediaFile.src;
+
+        video.onloadedmetadata = () => {
+          if (vastSession.runId !== myRun) return;
+          const total = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : parsed.durationSec;
+          parsed.durationSec = total;
+          updateVastOverlayProgress(0, total, parsed.skipOffsetSec);
+          updateVastLabUi();
+        };
+
+        video.ontimeupdate = () => {
+          if (vastSession.runId !== myRun) return;
+          const total = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : parsed.durationSec;
+          const cur = video.currentTime || 0;
+          updateVastOverlayProgress(cur, total, parsed.skipOffsetSec);
+
+          const ratio = total > 0 ? cur / total : 0;
+          const te = parsed.trackingEvents || {};
+          if (cur >= 0.1 && !vastSession.firedEvents.has('start')) {
+            vastSession.firedEvents.add('start');
+            fireVastBeacons(te.start, 'start');
+          }
+          if (ratio >= 0.25 && !vastSession.firedEvents.has('firstQuartile')) {
+            vastSession.firedEvents.add('firstQuartile');
+            fireVastBeacons(te.firstQuartile, 'firstQuartile');
+          }
+          if (ratio >= 0.5 && !vastSession.firedEvents.has('midpoint')) {
+            vastSession.firedEvents.add('midpoint');
+            fireVastBeacons(te.midpoint, 'midpoint');
+          }
+          if (ratio >= 0.75 && !vastSession.firedEvents.has('thirdQuartile')) {
+            vastSession.firedEvents.add('thirdQuartile');
+            fireVastBeacons(te.thirdQuartile, 'thirdQuartile');
+          }
+          (parsed.progressEvents || []).forEach((pe) => {
+            if (vastSession.firedProgressIds.has(pe.id)) return;
+            const atSec = parseVastClockSec(pe.offsetRaw, total);
+            if (atSec !== null && cur >= atSec) {
+              vastSession.firedProgressIds.add(pe.id);
+              fireVastBeacons([pe.url], `progress(${pe.offsetRaw})`);
+            }
+          });
+        };
+
+        video.onended = () => {
+          if (vastSession.runId !== myRun) return;
+          finishVastAndPlayChannel('Live VAST completed', false);
+        };
+
+        video.onerror = () => {
+          if (vastSession.runId !== myRun) return;
+          fireVastBeacons(parsed.errors, 'error', 405);
+          stopVastPlayback('MEDIA_ERR');
+          addConsoleLog('VAST ERR', `Video playback failed -> Proceeding straight to ${channel.name}`, 'warning');
+          updateVastLabUi('MEDIA ERR -> STREAMING');
+        };
+
+        fireVastBeacons(parsed.impressions, 'impression');
+        await video.play();
+        addConsoleLog('VAST LIVE', `Playing ${parsed.mediaFile.type || 'mp4'} creative (${Math.round(parsed.durationSec)}s, skip @ ${parsed.skipOffsetSec}s)`, 'success');
+      } catch (err) {
+        if (vastSession.runId !== myRun) return;
+        stopVastPlayback('FETCH_ERR');
+        addConsoleLog('VAST ERR', `${err && err.message ? err.message : 'VAST fetch failed'} -> Starting ${channel.name}`, 'warning');
+        updateVastLabUi('FETCH ERR -> STREAMING');
+      }
+    }
+
+    function maybeStartVastOnChannel(channel, triggerSource) {
+      if (!state.vastEnabled) return false;
+      const ch = channel || getActiveChannel();
+      const passOn = isGlobalPassActive();
+      const chRemSec = Math.max(0, Number(state.previews[ch.id] || 0));
+      const locked = !passOn && chRemSec <= 0;
+      if (locked) return false;
+      if (passOn && state.vastSkipOnPass) {
+        addConsoleLog('VAST BYPASS', `Skipped VAST pre-roll for ${ch.name} (24h pass active)`, 'info');
+        return false;
+      }
+      if (document.getElementById('demoAdModal')?.classList.contains('open')) return false;
+
+      if (state.mode === 'live') {
+        startLiveVastPreRoll(ch, triggerSource);
+      } else {
+        startDemoVastPreRoll(ch, triggerSource);
+      }
+      return true;
+    }
+
+    document.getElementById('vastMuteBtn')?.addEventListener('click', () => {
+      vastSession.muted = !vastSession.muted;
+      const video = document.getElementById('vastVideoEl');
+      if (video) video.muted = vastSession.muted;
+      updateVastMuteBtnUi();
+    });
+
+    document.getElementById('vastClickThroughLink')?.addEventListener('click', () => {
+      if (vastSession.ad && vastSession.ad.clickTrackings) {
+        fireVastBeacons(vastSession.ad.clickTrackings, 'click');
+      }
+      addConsoleLog('VAST CLICK', 'Advertiser CTA clicked & ClickTracking beacons fired', 'info');
+    });
+
+    document.getElementById('vastSkipBtn')?.addEventListener('click', () => {
+      if (!vastSession.active) return;
+      finishVastAndPlayChannel('User skipped VAST pre-roll', true);
+    });
+
+    document.getElementById('qaReplayVastBtn')?.addEventListener('click', () => {
+      const ch = getActiveChannel();
+      if (state.mode === 'live') {
+        startLiveVastPreRoll(ch, 'manual_replay');
+      } else {
+        startDemoVastPreRoll(ch, 'manual_replay');
+      }
+    });
+
+    document.getElementById('vastPlayNowBtn')?.addEventListener('click', () => {
+      const ch = getActiveChannel();
+      if (state.mode === 'live') {
+        startLiveVastPreRoll(ch, 'lab_trigger');
+      } else {
+        startDemoVastPreRoll(ch, 'lab_trigger');
+      }
+    });
+
+    document.getElementById('vastEnabledCheck')?.addEventListener('change', (e) => {
+      state.vastEnabled = Boolean(e.target.checked);
+      saveState();
+      updateVastLabUi();
+      addConsoleLog('VAST CFG', `Channel-start VAST Pre-Roll ${state.vastEnabled ? 'ENABLED' : 'DISABLED'}`, 'info');
+    });
+
+    document.getElementById('vastSkipOnPassCheck')?.addEventListener('change', (e) => {
+      state.vastSkipOnPass = Boolean(e.target.checked);
+      saveState();
+      updateVastLabUi();
+      addConsoleLog('VAST CFG', `Bypass VAST during 24h pass: ${state.vastSkipOnPass}`, 'info');
+    });
+
+    document.getElementById('vastTagUrlInput')?.addEventListener('change', (e) => {
+      const val = String(e.target.value || '').trim();
+      state.vastTagUrl = /^https?:\/\//i.test(val) ? val : VAST_DEFAULT_URL;
+      e.target.value = state.vastTagUrl;
+      saveState();
+      addConsoleLog('VAST URL', `Updated VAST tag URL: ${state.vastTagUrl}`, 'info');
+    });
+
+    document.getElementById('vastResetUrlBtn')?.addEventListener('click', () => {
+      state.vastTagUrl = VAST_DEFAULT_URL;
+      saveState();
+      const input = document.getElementById('vastTagUrlInput');
+      if (input) input.value = VAST_DEFAULT_URL;
+      addConsoleLog('VAST URL', `Restored default MagSrv VAST URL (${VAST_DEFAULT_URL})`, 'info');
+    });
+
+    document.getElementById('vastInspectBtn')?.addEventListener('click', async () => {
+      const box = document.getElementById('vastInspectBox');
+      const head = document.getElementById('vastInspectHead');
+      const pre = document.getElementById('vastInspectPre');
+      const vastUrl = (document.getElementById('vastTagUrlInput')?.value || state.vastTagUrl || VAST_DEFAULT_URL).trim();
+
+      if (box) box.style.display = 'block';
+      if (head) head.textContent = 'Fetching live VAST XML...';
+      if (pre) pre.textContent = `GET ${vastUrl}`;
+
+      try {
+        const parsed = await fetchAndParseVastChain(vastUrl);
+        if (!parsed.filled) {
+          if (head) head.textContent = `VAST ${parsed.version} — Empty / No-Fill Response`;
+          if (pre) pre.textContent = parsed.xmlText || '<VAST/>';
+          addConsoleLog('VAST INSPECT', `Fetched VAST ${parsed.version} (no active fill for current IP/cap)`, 'warning');
+          return;
+        }
+        if (head) head.textContent = `VAST ${parsed.version} • ${parsed.adSystem} • Skip @ ${parsed.skipOffsetSec}s`;
+        if (pre) {
+          pre.textContent = JSON.stringify({
+            version: parsed.version,
+            adSystem: parsed.adSystem,
+            adTitle: parsed.adTitle,
+            durationSec: parsed.durationSec,
+            skipOffsetSec: parsed.skipOffsetSec,
+            mediaFile: parsed.mediaFile,
+            clickThrough: parsed.clickThrough,
+            impressionCount: parsed.impressions.length,
+            trackingEventKeys: Object.keys(parsed.trackingEvents),
+            progressMilestones: parsed.progressEvents.map((p) => p.offsetRaw),
+          }, null, 2);
+        }
+        addConsoleLog('VAST INSPECT', `Parsed live VAST ${parsed.version} creative (${parsed.mediaFile?.type || 'video'})`, 'success');
+      } catch (err) {
+        if (head) head.textContent = 'VAST Fetch Error / CORS Notice';
+        if (pre) pre.textContent = `${err && err.message ? err.message : 'Request failed'}\n\nVerify Delegate-CH meta header and disable ad-blocker for s.magsrv.com.`;
+        addConsoleLog('VAST INSPECT', `Failed: ${err && err.message ? err.message : 'error'}`, 'error');
+      }
+    });
+
     // Attach SDK load/error listeners for initial tag
     const initTag = document.getElementById('monetagSdkTag');
     if (initTag) {
@@ -1662,7 +2450,7 @@
         renderInAppSummaryAndCode();
       }
 
-      if (state.tickPaused) return;
+      if (state.tickPaused || isVastPlaying()) return;
       const modalOpen = document.getElementById('demoAdModal').classList.contains('open');
       if (modalOpen) return;
 
@@ -1689,8 +2477,10 @@
     attachFirestoreListener(state.activeYmid);
     renderCodeViewer();
     renderInAppSummaryAndCode();
+    updateVastLabUi();
     renderAllUi();
-    addConsoleLog('BOOT', 'ADsWEB Sandbox ready (Rewarded Interstitial + Rewarded Popup + In-App Interstitial). Production /WEB/ remains untouched.', 'info');
+    addConsoleLog('BOOT', 'ADsWEB Sandbox ready (VAST Pre-Roll idz=6134246 + Monetag Rewarded/Popup/In-App). Production /WEB/ remains untouched.', 'info');
+    maybeStartVastOnChannel(getActiveChannel(), 'initial_channel_start');
   })();
 </script>
 </body>

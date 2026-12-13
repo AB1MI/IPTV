@@ -4772,6 +4772,170 @@ body[data-legal-lang="bn"] [data-lang-block="en"] {
   }
 }
 
+/* VAST Pre-Roll Overlay & Inspector (/ADsWEB) */
+.adsweb-vast-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #02040d;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.adsweb-vast-overlay.visible {
+  display: flex;
+}
+
+.adsweb-vast-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #02040d;
+}
+
+.adsweb-vast-demo-card {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(34, 211, 238, 0.2), transparent 55%),
+    radial-gradient(circle at 78% 78%, rgba(245, 158, 11, 0.18), transparent 55%),
+    linear-gradient(150deg, #050816 0%, #0f172a 100%);
+}
+
+.adsweb-vast-overlay.is-demo .adsweb-vast-demo-card {
+  display: flex;
+}
+
+.adsweb-vast-overlay.is-demo .adsweb-vast-video {
+  display: none;
+}
+
+.adsweb-vast-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(2, 4, 13, 0.88) 0%, rgba(2, 4, 13, 0) 100%);
+}
+
+.adsweb-vast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.adsweb-vast-bottomwrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(0deg, rgba(2, 4, 13, 0.92) 0%, rgba(2, 4, 13, 0) 100%);
+}
+
+.adsweb-vast-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adsweb-vast-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(11, 16, 38, 0.86);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.adsweb-vast-btn:hover {
+  border-color: var(--cyan);
+  color: #ffffff;
+}
+
+.adsweb-vast-btn.is-cta {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: rgba(34, 211, 238, 0.52);
+  color: #a5f3fc;
+}
+
+.adsweb-vast-skip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 22, 48, 0.92);
+  color: #cbd5e1;
+  font-family: 'Orbitron', sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: not-allowed;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.16s ease;
+}
+
+.adsweb-vast-skip.is-ready {
+  cursor: pointer;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+  border-color: transparent;
+  color: #050816;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+}
+
+.adsweb-vast-progress-track {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.adsweb-vast-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #22d3ee);
+  transition: width 0.25s linear;
+}
+
 
 
 
