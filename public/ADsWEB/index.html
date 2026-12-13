@@ -327,6 +327,125 @@
     </div>
   </section>
 
+  <!-- Monetag Multi-Format Lab: Rewarded Popup ('pop') & In-App Interstitial (type: 'inApp') -->
+  <section class="adsweb-formats-grid" aria-label="Monetag Rewarded Popup and In-App Interstitial Lab">
+    <!-- Left Card: Rewarded Popup show_12481441('pop') -->
+    <div class="adsweb-card">
+      <div class="adsweb-card-head">
+        <div class="adsweb-card-title">
+          <i class="fas fa-external-link-alt" style="color:var(--amber);"></i>
+          <span>Rewarded Popup Format (<code style="color:var(--cyan);">'pop'</code>)</span>
+        </div>
+        <span class="log-mono-chip">show_12481441('pop')</span>
+      </div>
+      <div class="adsweb-card-body">
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.55;">
+          Opens Monetag Rewarded Popup format. Resolves <code style="color:var(--cyan);">.then()</code> after user watches until the end or closes in interstitial format, and catches playback errors cleanly via <code style="color:var(--pink);">.catch(e)</code>.
+        </p>
+
+        <div class="adsweb-kv-grid">
+          <div class="adsweb-kv-box">
+            <div class="adsweb-kv-label">Last Popup Result</div>
+            <div class="adsweb-kv-val" id="popupLastStatus">NOT_TESTED</div>
+          </div>
+          <div class="adsweb-kv-box">
+            <div class="adsweb-kv-label">Popup Rewards Count</div>
+            <div class="adsweb-kv-val" id="popupRewardCount">0</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="runRewardedPopupBtn" style="min-height:46px;font-size:13px;">
+            <i class="fas fa-bolt"></i> <span id="runRewardedPopupText">Test Rewarded Popup ('pop')</span>
+          </button>
+          <button type="button" class="adsweb-qa-btn" id="simPopupErrorBtn" style="border-color:rgba(239,68,68,0.42);color:#fca5a5;">
+            <i class="fas fa-bug"></i> Test .catch(error)
+          </button>
+        </div>
+
+        <div class="adsweb-code-box">
+          <div class="adsweb-code-head">
+            <span style="font-size:11.5px;font-weight:800;color:#e2e8f0;">Rewarded Popup SDK Call</span>
+            <button type="button" class="adsweb-qa-btn" id="copyPopupCodeBtn" style="min-height:32px;padding:3px 10px;font-size:11px;">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre class="adsweb-code-pre" id="popupCodePre"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: In-App Interstitial show_12481441({ type: 'inApp', inAppSettings }) -->
+    <div class="adsweb-card">
+      <div class="adsweb-card-head">
+        <div class="adsweb-card-title">
+          <i class="fas fa-layer-group" style="color:var(--accent);"></i>
+          <span>In-App Interstitial Scheduler (<code style="color:var(--cyan);">inApp</code>)</span>
+        </div>
+        <span class="adsweb-scheduler-pill" id="inAppStatusPill">IDLE</span>
+      </div>
+      <div class="adsweb-card-body">
+        <div class="adsweb-inapp-grid">
+          <div>
+            <label for="inAppFreqInput" class="adsweb-field-label">frequency (Max Ads)</label>
+            <input type="number" min="1" max="20" step="1" id="inAppFreqInput" class="adsweb-input" value="2">
+          </div>
+          <div>
+            <label for="inAppCappingInput" class="adsweb-field-label">capping (Hours, 0.1 = 6m)</label>
+            <input type="number" min="0.01" max="24" step="0.05" id="inAppCappingInput" class="adsweb-input" value="0.1">
+          </div>
+          <div>
+            <label for="inAppIntervalInput" class="adsweb-field-label">interval (Seconds Between Ads)</label>
+            <input type="number" min="5" max="3600" step="1" id="inAppIntervalInput" class="adsweb-input" value="30">
+          </div>
+          <div>
+            <label for="inAppTimeoutInput" class="adsweb-field-label">timeout (Initial Delay Sec)</label>
+            <input type="number" min="0" max="600" step="1" id="inAppTimeoutInput" class="adsweb-input" value="5">
+          </div>
+        </div>
+
+        <label class="adsweb-toggle-row" for="inAppEveryPageCheck" style="cursor:pointer;">
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:#f8fafc;">
+              everyPage: <span id="inAppEveryPageLabel" style="color:var(--cyan);">false (0 — Save session)</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);">
+              false = keeps session capping across page changes &bull; true = resets and restarts on page navigation
+            </div>
+          </div>
+          <input type="checkbox" id="inAppEveryPageCheck" style="width:20px;height:20px;accent-color:#22d3ee;">
+        </label>
+
+        <div class="adsweb-decode-box" id="inAppDecodeSummary"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan" id="startInAppBtn" style="min-height:46px;font-size:13px;">
+            <i class="fas fa-play"></i> <span id="startInAppText">Start In-App Interstitial</span>
+          </button>
+          <button type="button" class="adsweb-qa-btn" id="inAppFastWaitBtn">
+            <i class="fas fa-forward"></i> Fast-Forward Wait (2s)
+          </button>
+          <button type="button" class="adsweb-qa-btn" id="inAppSimNavBtn">
+            <i class="fas fa-route"></i> Simulate Page Nav
+          </button>
+          <button type="button" class="adsweb-qa-btn" id="inAppResetBtn" style="border-color:rgba(236,72,153,0.42);color:#fbcfe8;">
+            <i class="fas fa-stop-circle"></i> Stop / Reset
+          </button>
+        </div>
+
+        <div class="adsweb-code-box">
+          <div class="adsweb-code-head">
+            <span style="font-size:11.5px;font-weight:800;color:#e2e8f0;">Live In-App Interstitial SDK Snippet</span>
+            <button type="button" class="adsweb-qa-btn" id="copyInAppCodeBtn" style="min-height:32px;padding:3px 10px;font-size:11px;">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+          <pre class="adsweb-code-pre" id="inAppCodePre"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Live Sandbox Event Console -->
   <section class="adsweb-card" style="margin-top:18px;" aria-label="Sandbox Event Log">
     <div class="adsweb-card-head">
@@ -342,11 +461,11 @@
   </section>
 </main>
 
-<!-- Demo Mode 5-Second Simulated Rewarded Interstitial Modal -->
+<!-- Demo Mode Simulated Ad Modal (Rewarded Interstitial / Rewarded Popup / In-App Interstitial) -->
 <div class="adsweb-sim-modal" id="demoAdModal" role="dialog" aria-modal="true" aria-labelledby="demoAdTitle">
   <div class="adsweb-sim-dialog">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span class="log-mono-chip">DEMO INTERSTITIAL &bull; ZONE 12481441</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="log-mono-chip" id="demoAdFormatChip">DEMO INTERSTITIAL &bull; ZONE 12481441</span>
       <span class="log-mono-chip" id="demoAdYmidBadge">ymid_...</span>
     </div>
     <div class="adsweb-sim-ring" id="demoAdTimerRing">5</div>
@@ -362,7 +481,7 @@
         Close Early (No Reward)
       </button>
       <button type="button" class="btn btn-primary" id="demoAdClaimBtn" disabled style="min-height:44px;opacity:0.55;">
-        <i class="fas fa-gift"></i> Claim 24h Unlock
+        <i class="fas fa-gift"></i> <span id="demoAdClaimText">Claim 24h Unlock</span>
       </button>
     </div>
   </div>
@@ -917,6 +1036,7 @@
       state.mode = 'demo';
       saveState();
       renderAllUi();
+      renderInAppSummaryAndCode();
       addConsoleLog('MODE', 'Switched to Demo Simulator Mode', 'info');
     });
 
@@ -924,6 +1044,7 @@
       state.mode = 'live';
       saveState();
       renderAllUi();
+      renderInAppSummaryAndCode();
       refreshSdkHealth();
       addConsoleLog('MODE', 'Switched to Live Monetag SDK Mode (Zone 12481441)', 'info');
     });
@@ -1013,8 +1134,21 @@
     document.getElementById('demoAdClaimBtn').addEventListener('click', async () => {
       const modal = document.getElementById('demoAdModal');
       const ymid = modal.dataset.ymid || generateYmid();
+      const simKind = modal.dataset.simKind || 'interstitial';
       clearInterval(demoTimerId);
       modal.classList.remove('open');
+
+      if (simKind === 'inApp') {
+        handleInAppAdDismissed();
+        return;
+      }
+
+      if (simKind === 'popup') {
+        popupRewardCount += 1;
+        setPopupStatus('REWARDED_POPUP_OK');
+        addConsoleLog('DEMO POPUP', `show_12481441('pop') resolved .then() — unlocking 24h pass!`, 'success');
+      }
+
       await grant24hUnlock({
         ymid,
         mode: 'demo',
@@ -1022,8 +1156,387 @@
         estimatedPrice: 0,
       });
       if (typeof P.showPortalToast === 'function') {
-        P.showPortalToast('Demo 24h Unlock Activated!');
+        P.showPortalToast(simKind === 'popup' ? 'Popup Reward Claimed (24h)!' : 'Demo 24h Unlock Activated!');
       }
+    });
+
+    // =========================================================================
+    // Rewarded Popup ('pop') & In-App Interstitial (type: 'inApp') Lab Logic
+    // =========================================================================
+    const POPUP_SNIPPET = [
+      "show_12481441('pop').then(() => {",
+      '  // user watch ad till the end or close it in interstitial format',
+      '  // your code to reward user for rewarded format',
+      '}).catch(e => {',
+      '  // user get error during playing ad',
+      '});',
+    ].join('\n');
+
+    let popupRewardCount = 0;
+    const INAPP_SESSION_KEY = 'admxtv_adsweb_inapp_v1';
+    let inAppPhase = 'idle'; // 'idle' | 'timeout_wait' | 'showing' | 'interval_wait' | 'capped'
+    let inAppCountdownSec = 0;
+    let inAppSession = {
+      shownCount: 0,
+      windowStartedAtMs: 0,
+    };
+
+    try {
+      const savedInApp = sessionStorage.getItem(INAPP_SESSION_KEY);
+      if (savedInApp) {
+        const parsed = JSON.parse(savedInApp);
+        if (parsed && typeof parsed === 'object') {
+          inAppSession.shownCount = Math.max(0, Number(parsed.shownCount) || 0);
+          inAppSession.windowStartedAtMs = Math.max(0, Number(parsed.windowStartedAtMs) || 0);
+        }
+      }
+    } catch (_) {}
+
+    function saveInAppSession() {
+      try {
+        sessionStorage.setItem(INAPP_SESSION_KEY, JSON.stringify(inAppSession));
+      } catch (_) {}
+    }
+
+    function readInAppSettings() {
+      const freq = Math.max(1, Math.min(20, Math.round(Number(document.getElementById('inAppFreqInput').value) || 2)));
+      const capping = Math.max(0.01, Math.min(24, Number(document.getElementById('inAppCappingInput').value) || 0.1));
+      const interval = Math.max(5, Math.min(3600, Math.round(Number(document.getElementById('inAppIntervalInput').value) || 30)));
+      const timeout = Math.max(0, Math.min(600, Math.round(Number(document.getElementById('inAppTimeoutInput').value) || 5)));
+      const everyPage = Boolean(document.getElementById('inAppEveryPageCheck').checked);
+      return { frequency: freq, capping, interval, timeout, everyPage };
+    }
+
+    function setPopupStatus(label) {
+      const st = document.getElementById('popupLastStatus');
+      const cnt = document.getElementById('popupRewardCount');
+      if (st) st.textContent = label;
+      if (cnt) cnt.textContent = String(popupRewardCount);
+    }
+
+    function renderInAppSummaryAndCode() {
+      const cfg = readInAppSettings();
+      const capMin = Math.round(cfg.capping * 60 * 10) / 10;
+      const everyLabel = document.getElementById('inAppEveryPageLabel');
+      const decodeBox = document.getElementById('inAppDecodeSummary');
+      const codePre = document.getElementById('inAppCodePre');
+      const popupPre = document.getElementById('popupCodePre');
+      const pill = document.getElementById('inAppStatusPill');
+      const capMs = cfg.capping * 3600 * 1000;
+
+      if (inAppSession.windowStartedAtMs > 0 && Date.now() - inAppSession.windowStartedAtMs >= capMs) {
+        inAppSession.shownCount = 0;
+        inAppSession.windowStartedAtMs = 0;
+        saveInAppSession();
+        if (inAppPhase === 'capped') inAppPhase = 'idle';
+      }
+
+      if (everyLabel) {
+        everyLabel.textContent = cfg.everyPage ? 'true (1 — Reset per page)' : 'false (0 — Save session)';
+      }
+      if (decodeBox) {
+        decodeBox.innerHTML =
+          `Decoded: Show automatically <strong>${cfg.frequency}</strong> ads within <strong>${cfg.capping}h (${capMin}m)</strong>, ` +
+          `with a <strong>${cfg.interval}s</strong> interval between them and a <strong>${cfg.timeout}s</strong> initial delay. ` +
+          `<strong>${cfg.everyPage ? 'Resets on page transitions (1)' : 'Saves session across pages (0)'}</strong>.`;
+      }
+      if (codePre) {
+        codePre.textContent = [
+          'show_12481441({',
+          "  type: 'inApp',",
+          '  inAppSettings: {',
+          `    frequency: ${cfg.frequency},`,
+          `    capping: ${cfg.capping},`,
+          `    interval: ${cfg.interval},`,
+          `    timeout: ${cfg.timeout},`,
+          `    everyPage: ${cfg.everyPage}`,
+          '  }',
+          '});',
+        ].join('\n');
+      }
+      if (popupPre) popupPre.textContent = POPUP_SNIPPET;
+
+      if (pill) {
+        pill.className = 'adsweb-scheduler-pill';
+        if (inAppPhase === 'timeout_wait') {
+          pill.classList.add('is-running');
+          pill.textContent = `TIMEOUT ${inAppCountdownSec}s (${inAppSession.shownCount}/${cfg.frequency})`;
+        } else if (inAppPhase === 'interval_wait') {
+          pill.classList.add('is-running');
+          pill.textContent = `NEXT IN ${inAppCountdownSec}s (${inAppSession.shownCount}/${cfg.frequency})`;
+        } else if (inAppPhase === 'showing') {
+          pill.classList.add('is-running');
+          pill.textContent = `AD #${inAppSession.shownCount}/${cfg.frequency} LIVE`;
+        } else if (inAppPhase === 'capped') {
+          const remCapSec = Math.max(0, Math.ceil((inAppSession.windowStartedAtMs + capMs - Date.now()) / 1000));
+          pill.classList.add('is-capped');
+          pill.textContent = `CAPPED ${inAppSession.shownCount}/${cfg.frequency} (${fmtMmSs(remCapSec)})`;
+        } else {
+          pill.textContent = `IDLE (${inAppSession.shownCount}/${cfg.frequency} SHOWN)`;
+        }
+      }
+
+      const startInAppText = document.getElementById('startInAppText');
+      if (startInAppText) {
+        startInAppText.textContent = state.mode === 'live'
+          ? "Call Live In-App ('inApp')"
+          : 'Start Demo In-App Scheduler';
+      }
+      const popupBtnText = document.getElementById('runRewardedPopupText');
+      if (popupBtnText) {
+        popupBtnText.textContent = state.mode === 'live'
+          ? "Call Live Rewarded Popup ('pop')"
+          : "Simulate Rewarded Popup ('pop')";
+      }
+    }
+
+    function openDemoFormatModal({ kind, title, desc, badgeChip, durationSec, claimText, allowCloseEarly, ymid }) {
+      const modal = document.getElementById('demoAdModal');
+      const ring = document.getElementById('demoAdTimerRing');
+      const prog = document.getElementById('demoAdProgress');
+      const claimBtn = document.getElementById('demoAdClaimBtn');
+      const claimSpan = document.getElementById('demoAdClaimText');
+      const closeBtn = document.getElementById('demoAdCloseEarlyBtn');
+      const badge = document.getElementById('demoAdYmidBadge');
+      const chip = document.getElementById('demoAdFormatChip');
+      const titleEl = document.getElementById('demoAdTitle');
+      const descEl = document.getElementById('demoAdDesc');
+      if (!modal || !ring || !prog || !claimBtn) return;
+
+      clearInterval(demoTimerId);
+      const total = Math.max(1, durationSec || 5);
+      let remaining = total;
+      ring.textContent = String(remaining);
+      prog.style.width = '0%';
+      claimBtn.disabled = true;
+      claimBtn.style.opacity = '0.55';
+      if (claimSpan) claimSpan.textContent = claimText || 'Claim 24h Unlock';
+      if (closeBtn) closeBtn.style.display = allowCloseEarly === false ? 'none' : '';
+      if (badge) badge.textContent = ymid;
+      if (chip) chip.textContent = badgeChip;
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+
+      modal.dataset.ymid = ymid;
+      modal.dataset.simKind = kind;
+      modal.classList.add('open');
+
+      demoTimerId = setInterval(() => {
+        remaining -= 1;
+        const elapsedPct = ((total - Math.max(0, remaining)) / total) * 100;
+        prog.style.width = `${elapsedPct}%`;
+        if (remaining > 0) {
+          ring.textContent = String(remaining);
+        } else {
+          clearInterval(demoTimerId);
+          ring.innerHTML = '<i class="fas fa-check" style="color:#34d399;"></i>';
+          claimBtn.disabled = false;
+          claimBtn.style.opacity = '1';
+        }
+      }, 1000);
+    }
+
+    function openDemoAdModal(ymid) {
+      addConsoleLog('DEMO AD', `Started 5s Demo Rewarded Interstitial for ymid=${ymid}`, 'info');
+      openDemoFormatModal({
+        kind: 'interstitial',
+        badgeChip: 'DEMO REWARDED INTERSTITIAL • ZONE 12481441',
+        title: 'Simulated Rewarded Interstitial Playing',
+        desc: 'Simulating Monetag show_12481441(). Wait until countdown finishes to unlock 24h access.',
+        durationSec: 5,
+        claimText: 'Claim 24h Unlock',
+        allowCloseEarly: true,
+        ymid,
+      });
+    }
+
+    function triggerDemoInAppAd() {
+      const cfg = readInAppSettings();
+      if (!inAppSession.windowStartedAtMs) inAppSession.windowStartedAtMs = Date.now();
+      inAppSession.shownCount += 1;
+      saveInAppSession();
+      inAppPhase = 'showing';
+      renderInAppSummaryAndCode();
+      addConsoleLog('IN-APP DEMO', `Showing In-App Interstitial #${inAppSession.shownCount}/${cfg.frequency} (capping=${cfg.capping}h)`, 'info');
+      openDemoFormatModal({
+        kind: 'inApp',
+        badgeChip: `IN-APP INTERSTITIAL #${inAppSession.shownCount}/${cfg.frequency}`,
+        title: `Simulated In-App Interstitial (${inAppSession.shownCount}/${cfg.frequency})`,
+        desc: `Triggered by inAppSettings (timeout=${cfg.timeout}s, interval=${cfg.interval}s, capping=${cfg.capping}h).`,
+        durationSec: 3,
+        claimText: 'Close In-App Ad',
+        allowCloseEarly: false,
+        ymid: state.activeYmid || generateYmid(),
+      });
+    }
+
+    function handleInAppAdDismissed() {
+      const cfg = readInAppSettings();
+      if (inAppSession.shownCount >= cfg.frequency) {
+        inAppPhase = 'capped';
+        inAppCountdownSec = 0;
+        addConsoleLog('IN-APP CAPPED', `Reached frequency limit (${cfg.frequency}/${cfg.frequency}) for ${cfg.capping}h capping window.`, 'warning');
+      } else {
+        inAppPhase = 'interval_wait';
+        inAppCountdownSec = cfg.interval;
+        addConsoleLog('IN-APP WAIT', `Waiting ${cfg.interval}s interval before In-App Ad #${inAppSession.shownCount + 1}/${cfg.frequency}...`, 'info');
+      }
+      renderInAppSummaryAndCode();
+    }
+
+    document.getElementById('runRewardedPopupBtn').addEventListener('click', async () => {
+      const ymid = generateYmid();
+      state.activeYmid = ymid;
+      saveState();
+      renderAllUi();
+
+      if (state.mode === 'demo') {
+        setPopupStatus('DEMO_PLAYING');
+        addConsoleLog('DEMO POPUP', `Started simulated Rewarded Popup ('pop') for ${ymid}`, 'info');
+        openDemoFormatModal({
+          kind: 'popup',
+          badgeChip: "REWARDED POPUP ('pop') • ZONE 12481441",
+          title: "Simulated Rewarded Popup ('pop')",
+          desc: "Simulating Monetag show_12481441('pop'). Finish watch to resolve .then(), or close early to reject.",
+          durationSec: 4,
+          claimText: 'Complete Watch (.then)',
+          allowCloseEarly: true,
+          ymid,
+        });
+        return;
+      }
+
+      if (typeof window.show_12481441 !== 'function') {
+        setPopupStatus('SDK_BLOCKED');
+        addConsoleLog('SDK ERR', "Cannot call show_12481441('pop'): Monetag SDK script blocked or not loaded.", 'error');
+        return;
+      }
+
+      setPopupStatus('CALLING_LIVE');
+      addConsoleLog('MONETAG POPUP', "Invoking window.show_12481441('pop')...", 'info');
+      window.show_12481441('pop').then(async () => {
+        popupRewardCount += 1;
+        setPopupStatus('LIVE_REWARDED');
+        addConsoleLog('MONETAG POPUP', "show_12481441('pop') resolved .then() — granting 24h reward!", 'success');
+        await grant24hUnlock({
+          ymid,
+          mode: 'sdk',
+          rewardEventType: 'pending',
+          estimatedPrice: 0,
+        });
+        if (typeof P.showPortalToast === 'function') {
+          P.showPortalToast("Rewarded Popup ('pop') completed!");
+        }
+      }).catch((e) => {
+        setPopupStatus('CATCH_ERR');
+        addConsoleLog('MONETAG POPUP', `show_12481441('pop').catch(): ${(e && e.message) || e || 'closed/error'}`, 'warning');
+      });
+    });
+
+    document.getElementById('simPopupErrorBtn').addEventListener('click', () => {
+      setPopupStatus('CATCH_SIMULATED');
+      addConsoleLog('DEMO POPUP', "show_12481441('pop').catch(e): Simulated ad playback error — handled gracefully without crashing.", 'warning');
+      if (typeof P.showPortalToast === 'function') {
+        P.showPortalToast("Simulated Popup .catch(e) handled");
+      }
+    });
+
+    document.getElementById('copyPopupCodeBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(POPUP_SNIPPET);
+        if (typeof P.showPortalToast === 'function') P.showPortalToast('Rewarded Popup code copied!');
+      } catch (_) {}
+    });
+
+    ['inAppFreqInput', 'inAppCappingInput', 'inAppIntervalInput', 'inAppTimeoutInput', 'inAppEveryPageCheck'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', renderInAppSummaryAndCode);
+        el.addEventListener('change', renderInAppSummaryAndCode);
+      }
+    });
+
+    document.getElementById('startInAppBtn').addEventListener('click', () => {
+      const cfg = readInAppSettings();
+      if (state.mode === 'live') {
+        if (typeof window.show_12481441 !== 'function') {
+          addConsoleLog('SDK ERR', "Cannot start In-App Interstitial: window.show_12481441 not loaded.", 'error');
+          return;
+        }
+        addConsoleLog('MONETAG IN-APP', `Calling show_12481441({ type: 'inApp', inAppSettings: ${JSON.stringify(cfg)} })`, 'success');
+        try {
+          const maybePromise = window.show_12481441({ type: 'inApp', inAppSettings: cfg });
+          if (maybePromise && typeof maybePromise.catch === 'function') {
+            maybePromise.catch((err) => {
+              addConsoleLog('MONETAG IN-APP', `In-App error: ${(err && err.message) || 'rejected'}`, 'warning');
+            });
+          }
+          inAppPhase = 'timeout_wait';
+          inAppCountdownSec = cfg.timeout;
+          renderInAppSummaryAndCode();
+        } catch (err) {
+          addConsoleLog('MONETAG IN-APP', `Call failed: ${(err && err.message) || 'error'}`, 'error');
+        }
+        return;
+      }
+
+      if (inAppSession.shownCount >= cfg.frequency) {
+        inAppPhase = 'capped';
+        renderInAppSummaryAndCode();
+        addConsoleLog('IN-APP CAPPED', `Session already reached ${cfg.frequency}/${cfg.frequency} ads inside ${cfg.capping}h capping. Click Stop/Reset or Simulate Page Nav (with everyPage: true).`, 'warning');
+        return;
+      }
+      if (cfg.timeout === 0) {
+        triggerDemoInAppAd();
+        return;
+      }
+      inAppPhase = 'timeout_wait';
+      inAppCountdownSec = cfg.timeout;
+      renderInAppSummaryAndCode();
+      addConsoleLog('IN-APP DEMO', `Scheduler armed: first In-App Ad in timeout=${cfg.timeout}s (freq=${cfg.frequency}, interval=${cfg.interval}s)`, 'info');
+    });
+
+    document.getElementById('inAppFastWaitBtn').addEventListener('click', () => {
+      if (inAppPhase === 'timeout_wait' || inAppPhase === 'interval_wait') {
+        inAppCountdownSec = Math.min(inAppCountdownSec, 2);
+        renderInAppSummaryAndCode();
+        addConsoleLog('IN-APP QA', 'Fast-forwarded scheduler countdown to 2s', 'warning');
+      } else {
+        addConsoleLog('IN-APP QA', 'Start the In-App scheduler first before fast-forwarding wait.', 'info');
+      }
+    });
+
+    document.getElementById('inAppSimNavBtn').addEventListener('click', () => {
+      const cfg = readInAppSettings();
+      if (cfg.everyPage) {
+        inAppSession.shownCount = 0;
+        inAppSession.windowStartedAtMs = 0;
+        saveInAppSession();
+        inAppPhase = 'timeout_wait';
+        inAppCountdownSec = cfg.timeout;
+        renderInAppSummaryAndCode();
+        addConsoleLog('IN-APP NAV', `everyPage=true (1): Session reset on page navigation! Restarting timeout=${cfg.timeout}s.`, 'success');
+      } else {
+        renderInAppSummaryAndCode();
+        addConsoleLog('IN-APP NAV', `everyPage=false (0): Session preserved (${inAppSession.shownCount}/${cfg.frequency} shown so far).`, 'info');
+      }
+    });
+
+    document.getElementById('inAppResetBtn').addEventListener('click', () => {
+      inAppPhase = 'idle';
+      inAppCountdownSec = 0;
+      inAppSession = { shownCount: 0, windowStartedAtMs: 0 };
+      saveInAppSession();
+      renderInAppSummaryAndCode();
+      addConsoleLog('IN-APP RESET', 'Stopped In-App scheduler & cleared capping quota.', 'info');
+    });
+
+    document.getElementById('copyInAppCodeBtn').addEventListener('click', async () => {
+      const pre = document.getElementById('inAppCodePre');
+      try {
+        await navigator.clipboard.writeText(pre ? pre.textContent : '');
+        if (typeof P.showPortalToast === 'function') P.showPortalToast('In-App Interstitial code copied!');
+      } catch (_) {}
     });
 
     // Postback Builder & Probe
@@ -1134,8 +1647,21 @@
       });
     }
 
-    // 1-second timer tick for active channel preview OR 24h unlock countdown
+    // 1-second timer tick for active channel preview, 24h unlock countdown & Demo In-App scheduler
     setInterval(() => {
+      if (state.mode === 'demo' && (inAppPhase === 'timeout_wait' || inAppPhase === 'interval_wait')) {
+        if (!document.getElementById('demoAdModal').classList.contains('open')) {
+          inAppCountdownSec -= 1;
+          if (inAppCountdownSec <= 0) {
+            triggerDemoInAppAd();
+          } else {
+            renderInAppSummaryAndCode();
+          }
+        }
+      } else if (inAppPhase === 'capped') {
+        renderInAppSummaryAndCode();
+      }
+
       if (state.tickPaused) return;
       const modalOpen = document.getElementById('demoAdModal').classList.contains('open');
       if (modalOpen) return;
@@ -1162,8 +1688,9 @@
     setTimeout(refreshSdkHealth, 1500);
     attachFirestoreListener(state.activeYmid);
     renderCodeViewer();
+    renderInAppSummaryAndCode();
     renderAllUi();
-    addConsoleLog('BOOT', 'ADsWEB Sandbox ready. Production /WEB/ remains untouched.', 'info');
+    addConsoleLog('BOOT', 'ADsWEB Sandbox ready (Rewarded Interstitial + Rewarded Popup + In-App Interstitial). Production /WEB/ remains untouched.', 'info');
   })();
 </script>
 </body>
