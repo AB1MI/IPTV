@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_VERSION = 'v1.1.42-admxtv';
+const CACHE_VERSION = 'v1.1.43-admxtv';
 const CORE_CACHE = `admxtv-core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `admxtv-runtime-${CACHE_VERSION}`;
 const META_CACHE = 'admxtv-meta-v1';
@@ -24,6 +24,7 @@ const CORE_ASSETS = [
   toScopedUrl('Status/'),
   toScopedUrl('Status/Log/'),
   toScopedUrl('WEB/'),
+  toScopedUrl('ADsWEB/'),
   toScopedUrl('PrivacyPolicy/'),
   toScopedUrl('TermsAndConditions/'),
   toScopedUrl('DMCA/'),
@@ -102,7 +103,11 @@ function shouldBypassCache(request, url) {
     host.includes('firebasevertexai.googleapis.com') ||
     host.includes('firebaseai.googleapis.com') ||
     host === 'www.googleapis.com' ||
-    host === 'api.github.com'
+    host === 'api.github.com' ||
+    host === 'libtl.com' ||
+    host.endsWith('.libtl.com') ||
+    url.pathname.includes('monetag-postback') ||
+    url.pathname.includes('monetagPostback')
   ) {
     return true;
   }

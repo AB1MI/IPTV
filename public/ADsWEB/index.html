@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="admxtv-depth" content="1">
+  <meta name="theme-color" content="#050816">
+  <title>ADsWEB Sandbox &mdash; Monetag Rewarded Ad &amp; 24h Gate Lab | ADMxTV</title>
+  <link rel="canonical" href="https://admshub.github.io/IPTV/ADsWEB">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icon-512.png">
+  <link rel="apple-touch-icon" href="../assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../portal.css?v=1.1.43">
+  <script src="https://libtl.com/sdk.js" data-zone="12481441" data-sdk="show_12481441" async id="monetagSdkTag"></script>
+</head>
+<body>
+
+<header id="portalHeader"></header>
+
+<main class="portal-main">
+  <!-- Isolated Staging Guard Banner -->
+  <section class="adsweb-staging-banner" aria-label="Staging Environment Notice">
+    <div class="adsweb-staging-copy">
+      <div class="adsweb-staging-icon"><i class="fas fa-shield-alt"></i></div>
+      <div>
+        <div class="adsweb-staging-title">Isolated Monetag Verification Sandbox (/ADsWEB) &bull; Production /WEB Untouched</div>
+        <div class="adsweb-staging-sub">
+          Zone <code style="color:var(--cyan);">12481441</code> &bull; First-time visitors get <strong>5:00 free preview per channel</strong>, then 1 Rewarded Interstitial unlocks <strong>all channels for 24 hours</strong>.
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="../WEB/" class="btn btn-ghost" style="min-height:42px;padding:6px 14px;font-size:12px;">
+        <i class="fas fa-play-circle"></i> Open Untouched /WEB
+      </a>
+      <a href="../Status/" class="btn btn-ghost" style="min-height:42px;padding:6px 14px;font-size:12px;">
+        <i class="fas fa-wave-square"></i> Status
+      </a>
+    </div>
+  </section>
+
+  <!-- Mode Switcher & Live SDK Telemetry Header -->
+  <section class="adsweb-control-header" aria-label="Sandbox Mode Switcher">
+    <div>
+      <h1 style="font-size:clamp(20px,2.8vw,27px);font-weight:800;">
+        Monetag Rewarded Ad &amp; 24h Gate Tester
+      </h1>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-top:3px;">
+        Switch seamlessly between Demo Simulator Countdown, Live Monetag SDK (<code style="color:var(--cyan);">show_12481441</code>), and S2S Postback verification.
+      </p>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="adsweb-mode-tabs" role="tablist" aria-label="Ad Execution Mode">
+        <button type="button" class="adsweb-mode-tab active" id="modeDemoBtn" data-mode="demo" role="tab" aria-selected="true">
+          <i class="fas fa-flask"></i> Demo Simulator
+        </button>
+        <button type="button" class="adsweb-mode-tab" id="modeLiveBtn" data-mode="live" role="tab" aria-selected="false">
+          <i class="fas fa-bolt"></i> Live Monetag SDK
+        </button>
+      </div>
+
+      <span class="adsweb-sdk-pill is-loading" id="sdkHealthPill" title="Monetag //libtl.com/sdk.js availability">
+        <i class="fas fa-circle-notch fa-spin"></i>
+        <span id="sdkHealthText">Checking SDK...</span>
+      </span>
+
+      <button type="button" class="adsweb-qa-btn" id="reloadSdkBtn" title="Reload Monetag SDK script tag">
+        <i class="fas fa-sync-alt"></i> Reload SDK
+      </button>
+    </div>
+  </section>
+
+  <!-- 4-Card Live Countdown & Gate HUD -->
+  <section class="adsweb-hud-grid" aria-label="Gate Countdown Telemetry">
+    <article class="rt-kpi-card rt-kpi-highlight">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">24h Global Access</span>
+        <span class="rt-kpi-icon"><i class="fas fa-unlock-alt"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value adsweb-mono-timer" id="hudPassTimer">LOCKED</div>
+          <div class="rt-kpi-delta" id="hudPassSub">Using per-channel 5:00 preview</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">Channel Free Preview</span>
+        <span class="rt-kpi-icon" style="background:rgba(34,211,238,0.14);color:#67e8f9;border-color:rgba(34,211,238,0.34);"><i class="fas fa-hourglass-half"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value adsweb-mono-timer" id="hudPreviewTimer">05:00</div>
+          <div class="rt-kpi-delta" id="hudPreviewSub">T Sports HD &bull; 1st Visit Allowance</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">Postback Status</span>
+        <span class="rt-kpi-icon" style="background:rgba(16,185,129,0.14);color:#6ee7b7;border-color:rgba(16,185,129,0.34);"><i class="fas fa-server"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value" id="hudPostbackState" style="font-size:clamp(17px,1.9vw,22px);">IDLE</div>
+          <div class="rt-kpi-delta" id="hudPostbackSub">Firestore ad_unlocks listener</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="rt-kpi-card">
+      <div class="rt-kpi-top">
+        <span class="rt-kpi-title">Active Session YMID</span>
+        <span class="rt-kpi-icon" style="background:rgba(236,72,153,0.14);color:#f9a8d4;border-color:rgba(236,72,153,0.34);"><i class="fas fa-fingerprint"></i></span>
+      </div>
+      <div class="rt-kpi-body">
+        <div>
+          <div class="rt-kpi-value" id="hudYmidShort" style="font-size:clamp(15px,1.7vw,19px);">--</div>
+          <div class="rt-kpi-delta" id="hudYmidSub">Matches Zone 12481441</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Main Workspace: Simulated Multi-Channel Player + Postback & SDK Inspector -->
+  <section class="adsweb-workspace">
+    <!-- Left Pane: Multi-Channel Preview Player & 24h Gate -->
+    <div class="adsweb-card">
+      <div class="adsweb-card-head">
+        <div class="adsweb-card-title">
+          <i class="fas fa-tv" style="color:var(--cyan);"></i>
+          <span>Simulated Player &amp; Per-Channel 5-Min Gate</span>
+        </div>
+        <button type="button" class="adsweb-qa-btn" id="togglePlayPauseBtn">
+          <i class="fas fa-pause"></i> <span>Pause Tick</span>
+        </button>
+      </div>
+
+      <div class="adsweb-card-body">
+        <!-- 4 Independent Test Channels -->
+        <div>
+          <span class="adsweb-field-label">Select Test Channel (Each First-Time Channel Starts at 05:00)</span>
+          <div class="adsweb-channel-grid" id="channelGrid"></div>
+        </div>
+
+        <!-- Simulated Broadcast Stage + Frosted Ad Gate -->
+        <div class="adsweb-stage" id="playerStage">
+          <div class="adsweb-stage-top">
+            <span class="adsweb-stage-pill" id="stageLiveBadge">
+              <span class="pulse-dot" style="background:var(--live);box-shadow:0 0 8px var(--live);"></span>
+              <span id="stageChannelLabel">T Sports HD</span>
+            </span>
+            <span class="adsweb-stage-pill adsweb-mono-timer" id="stageTimerBadge">
+              FREE PREVIEW 05:00
+            </span>
+          </div>
+
+          <div class="adsweb-stage-center">
+            <div class="adsweb-stage-waves" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h2 id="stageHeading" style="font-size:20px;font-weight:800;color:#ffffff;">T Sports HD &mdash; Simulated Stream</h2>
+            <p id="stageDesc" style="font-size:12.5px;color:#cbd5e1;margin-top:5px;">
+              Free preview active. Switching channels preserves each channel&rsquo;s own 5-minute counter until you unlock 24h access.
+            </p>
+          </div>
+
+          <div style="z-index:2;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-bottom:6px;">
+              <span id="stageBarLeft">Channel Preview Allowance</span>
+              <span class="adsweb-mono-timer" id="stageBarRight">300s / 300s</span>
+            </div>
+            <div class="adsweb-progress-track">
+              <div class="adsweb-progress-fill" id="stageProgressFill" style="width:100%;"></div>
+            </div>
+          </div>
+
+          <!-- Frosted 24h Rewarded Ad Gate Overlay -->
+          <div class="adsweb-gate-overlay" id="adGateOverlay" aria-live="polite">
+            <div class="adsweb-gate-icon"><i class="fas fa-lock"></i></div>
+            <h3 style="font-size:19px;font-weight:800;color:#ffffff;" id="gateTitle">5-Minute Free Preview Ended</h3>
+            <p style="font-size:12.5px;color:#cbd5e1;max-width:360px;" id="gateDesc">
+              Watch one quick Monetag Rewarded Ad to unlock <strong>all channels ad-free for 24 hours</strong>.
+            </p>
+            <button type="button" class="btn btn-primary" id="watchAdUnlockBtn" style="min-height:48px;padding:10px 22px;font-size:14px;">
+              <i class="fas fa-play-circle"></i>
+              <span id="watchAdUnlockText">Watch Ad &amp; Unlock 24h Access</span>
+            </button>
+            <div style="font-size:11.5px;color:var(--text-muted);" id="gateModeHint">
+              Mode: Demo Simulator (5s simulated ad)
+            </div>
+          </div>
+        </div>
+
+        <!-- QA Time-Travel & Reset Controls -->
+        <div>
+          <span class="adsweb-field-label">QA Testing &amp; Countdown Time-Travel Controls</span>
+          <div class="adsweb-qa-strip">
+            <button type="button" class="adsweb-qa-btn" id="qaFiveSecBtn">
+              <i class="fas fa-stopwatch"></i> Set Preview 00:05
+            </button>
+            <button type="button" class="adsweb-qa-btn" id="qaExpireChannelBtn">
+              <i class="fas fa-lock"></i> Trigger Gate Now
+            </button>
+            <button type="button" class="adsweb-qa-btn" id="qaFastForwardPassBtn">
+              <i class="fas fa-fast-forward"></i> 24h Pass &rarr; 00:05
+            </button>
+            <button type="button" class="adsweb-qa-btn" id="qaForceRunAdBtn">
+              <i class="fas fa-ad"></i> Test Ad Call Directly
+            </button>
+            <button type="button" class="adsweb-qa-btn" id="qaResetAllBtn" style="border-color:rgba(236,72,153,0.42);color:#fbcfe8;">
+              <i class="fas fa-undo"></i> Reset First-Visit State
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Pane: Monetag Postback URL Builder, S2S Verification & Code -->
+    <div class="adsweb-card">
+      <div class="adsweb-card-head">
+        <div class="adsweb-card-title">
+          <i class="fas fa-satellite-dish" style="color:var(--pink);"></i>
+          <span>Monetag Postback URL &amp; Firestore Sync</span>
+        </div>
+        <span class="log-mono-chip">Zone 12481441</span>
+      </div>
+
+      <div class="adsweb-card-body">
+        <!-- Preset Selector for Postback Backend -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="adsweb-qa-btn active" id="presetCfBtn" style="border-color:var(--cyan);">
+            <i class="fas fa-cloud"></i> Cloudflare Worker URL
+          </button>
+          <button type="button" class="adsweb-qa-btn" id="presetFbBtn">
+            <i class="fas fa-fire"></i> Firebase Cloud Function URL
+          </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+          <div>
+            <label for="postbackEndpointInput" class="adsweb-field-label">Postback Receiver Endpoint (HTTPS)</label>
+            <input type="url" id="postbackEndpointInput" class="adsweb-input" value="https://white-meadow-5b0f.sksuruj345.workers.dev/monetag-postback">
+          </div>
+          <div>
+            <label for="postbackSecretInput" class="adsweb-field-label">Shared Secret Query Parameter (Set Same in Cloudflare / Firebase Secret)</label>
+            <input type="text" id="postbackSecretInput" class="adsweb-input" value="YOUR_MONETAG_SECRET" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Copyable Monetag Dashboard Postback URL Template -->
+        <div class="adsweb-code-box">
+          <div class="adsweb-code-head">
+            <span style="font-size:11.5px;font-weight:800;color:#e2e8f0;">
+              Monetag Publisher Postback URL (Paste into Monetag Dashboard)
+            </span>
+            <button type="button" class="adsweb-qa-btn" id="copyPostbackTemplateBtn" style="min-height:34px;padding:4px 10px;font-size:11px;">
+              <i class="fas fa-copy"></i> Copy URL
+            </button>
+          </div>
+          <pre class="adsweb-code-pre" id="postbackTemplatePre"></pre>
+        </div>
+
+        <!-- Live Firestore Receipt Telemetry -->
+        <div class="adsweb-kv-grid" aria-label="Firestore Ad Unlock Receipt">
+          <div class="adsweb-kv-box">
+            <div class="adsweb-kv-label">Firestore Doc Path</div>
+            <div class="adsweb-kv-val" id="kvDocPath">ad_unlocks/--</div>
+          </div>
+          <div class="adsweb-kv-box">
+            <div class="adsweb-kv-label">Mode / Valuation</div>
+            <div class="adsweb-kv-val" id="kvModeValuation">not_written</div>
+          </div>
+          <div class="adsweb-kv-box">
+            <div class="adsweb-kv-label">Estimated Revenue</div>
+            <div class="adsweb-kv-val" id="kvPrice">$0.0000</div>
+          </div>
+          <div class="adsweb-kv-box">
+            <div class="adsweb-kv-label">Pass Expires (UTC)</div>
+            <div class="adsweb-kv-val" id="kvExpires">--</div>
+          </div>
+        </div>
+
+        <!-- Postback Verification Buttons -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-cyan" id="simulatePostbackBtn" style="min-height:44px;font-size:12.5px;">
+            <i class="fas fa-check-double"></i> Simulate S2S Postback Upgrade (Firestore)
+          </button>
+          <button type="button" class="adsweb-qa-btn" id="probePostbackUrlBtn">
+            <i class="fas fa-paper-plane"></i> Send Test GET Probe
+          </button>
+        </div>
+
+        <div class="adsweb-code-box" id="probeResponseBox" style="display:none;">
+          <div class="adsweb-code-head">
+            <span style="font-size:11.5px;font-weight:800;color:#e2e8f0;" id="probeResponseHead">HTTP Response</span>
+          </div>
+          <pre class="adsweb-code-pre" id="probeResponsePre"></pre>
+        </div>
+
+        <!-- Copyable Deployable Receiver Code Viewer -->
+        <div class="adsweb-code-box">
+          <div class="adsweb-code-head">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="adsweb-qa-btn" id="codeTabCfBtn" style="min-height:32px;padding:3px 10px;font-size:11px;border-color:var(--cyan);">
+                worker/monetag-postback-worker.js
+              </button>
+              <button type="button" class="adsweb-qa-btn" id="codeTabFbBtn" style="min-height:32px;padding:3px 10px;font-size:11px;">
+                functions/monetag-postback.js
+              </button>
+            </div>
+            <button type="button" class="adsweb-qa-btn" id="copyReceiverCodeBtn" style="min-height:32px;padding:3px 10px;font-size:11px;">
+              <i class="fas fa-copy"></i> Copy Code
+            </button>
+          </div>
+          <pre class="adsweb-code-pre is-source" id="receiverCodePre"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Sandbox Event Console -->
+  <section class="adsweb-card" style="margin-top:18px;" aria-label="Sandbox Event Log">
+    <div class="adsweb-card-head">
+      <div class="adsweb-card-title">
+        <i class="fas fa-terminal" style="color:var(--live);"></i>
+        <span>Live Sandbox Event &amp; SDK Trace</span>
+      </div>
+      <button type="button" class="adsweb-qa-btn" id="clearConsoleBtn" style="min-height:36px;padding:4px 11px;font-size:11.5px;">
+        <i class="fas fa-trash-alt"></i> Clear
+      </button>
+    </div>
+    <div class="adsweb-console-list" id="sandboxConsoleList"></div>
+  </section>
+</main>
+
+<!-- Demo Mode 5-Second Simulated Rewarded Interstitial Modal -->
+<div class="adsweb-sim-modal" id="demoAdModal" role="dialog" aria-modal="true" aria-labelledby="demoAdTitle">
+  <div class="adsweb-sim-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="log-mono-chip">DEMO INTERSTITIAL &bull; ZONE 12481441</span>
+      <span class="log-mono-chip" id="demoAdYmidBadge">ymid_...</span>
+    </div>
+    <div class="adsweb-sim-ring" id="demoAdTimerRing">5</div>
+    <h3 id="demoAdTitle" style="font-size:19px;font-weight:800;color:#ffffff;">Simulated Rewarded Ad Playing</h3>
+    <p id="demoAdDesc" style="font-size:12.5px;color:#cbd5e1;">
+      Simulating Monetag <code style="color:var(--cyan);">show_12481441()</code> watch duration. Wait until countdown finishes to earn your 24h all-channel pass.
+    </p>
+    <div class="adsweb-progress-track">
+      <div class="adsweb-progress-fill" id="demoAdProgress" style="width:0%;"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
+      <button type="button" class="adsweb-qa-btn" id="demoAdCloseEarlyBtn" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;">
+        Close Early (No Reward)
+      </button>
+      <button type="button" class="btn btn-primary" id="demoAdClaimBtn" disabled style="min-height:44px;opacity:0.55;">
+        <i class="fas fa-gift"></i> Claim 24h Unlock
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer id="portalFooter"></footer>
+
+<script src="../portal.js?v=1.1.43"></script>
+<script>
+  (function () {
+    'use strict';
+
+    const P = window.ADMxTVPortal || {};
+    if (typeof P.mountPortalChrome === 'function') {
+      P.mountPortalChrome('adsweb');
+    }
+
+    const STORAGE_KEY = 'admxtv_adsweb_state_v1';
+    const ZONE_ID = '12481441';
+    const PREVIEW_MAX_SEC = 300;
+    const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
+    const CF_DEFAULT_ENDPOINT = 'https://white-meadow-5b0f.sksuruj345.workers.dev/monetag-postback';
+    const FB_DEFAULT_ENDPOINT = 'https://us-central1-gen-lang-client-0569752142.cloudfunctions.net/monetagPostback';
+
+    const TEST_CHANNELS = [
+      { id: 'sports_hd', name: 'T Sports HD', group: 'Sports & Cricket' },
+      { id: 'news_24', name: 'BBC World News', group: 'Global News' },
+      { id: 'cinema_fhd', name: 'HBO Cinema FHD', group: 'Movies & Series' },
+      { id: 'kids_live', name: 'Discovery Kids', group: 'Family & Docs' },
+    ];
+
+    const CF_SNIPPET = [
+      '// Deploy to Cloudflare Workers (`npx wrangler deploy`)',
+      '// Secrets: npx wrangler secret put MONETAG_POSTBACK_SECRET',
+      '//          npx wrangler secret put FIREBASE_WEB_API_KEY',
+      'export default {',
+      '  async fetch(request, env) {',
+      '    const url = new URL(request.url);',
+      '    if (url.pathname !== "/monetag-postback") return new Response("Not found", { status: 404 });',
+      '    const secret = url.searchParams.get("secret") || "";',
+      '    if (!env.MONETAG_POSTBACK_SECRET || secret !== env.MONETAG_POSTBACK_SECRET) {',
+      '      return Response.json({ ok: false, error: "forbidden" }, { status: 403 });',
+      '    }',
+      '    const ymid = url.searchParams.get("ymid") || "";',
+      '    const rewardType = (url.searchParams.get("reward_event_type") || "").toLowerCase();',
+      '    if (rewardType !== "valued") return Response.json({ ok: true, credited: false });',
+      '    // See full production code in repo: /worker/monetag-postback-worker.js',
+      '    return Response.json({ ok: true, credited: true, ymid, expiresInHours: 24 });',
+      '  }',
+      '};',
+    ].join('\n');
+
+    const FB_SNIPPET = [
+      '// Deploy via `firebase deploy --only functions`',
+      '// Secret: firebase functions:secrets:set MONETAG_POSTBACK_SECRET',
+      'const { onRequest } = require("firebase-functions/v2/https");',
+      'const { getFirestore, FieldValue } = require("firebase-admin/firestore");',
+      'const db = getFirestore("ai-studio-android-livefyip-9ed7463e-d4ae-44f6-8059-01ca3f252c79");',
+      '',
+      'exports.monetagPostback = onRequest({ cors: true, secrets: ["MONETAG_POSTBACK_SECRET"] }, async (req, res) => {',
+      '  if (req.query.secret !== process.env.MONETAG_POSTBACK_SECRET) return res.status(403).json({ ok: false });',
+      '  if (String(req.query.reward_event_type || "").toLowerCase() !== "valued") return res.json({ ok: true, credited: false });',
+      '  const ymid = String(req.query.ymid || "");',
+      '  await db.collection("ad_unlocks").doc(ymid).set({',
+      '    ymid, zoneId: "12481441", requestVar: String(req.query.request_var || "global_pass"),',
+      '    mode: "postback", rewardEventType: "valued",',
+      '    estimatedPrice: Number(req.query.estimated_price || 0),',
+      '    expiresAtMs: Date.now() + 86400000, updatedAt: FieldValue.serverTimestamp()',
+      '  }, { merge: true });',
+      '  // See full idempotent transaction in repo: /functions/monetag-postback.js',
+      '  res.json({ ok: true, credited: true, ymid });',
+      '});',
+    ].join('\n');
+
+    function createInitialState() {
+      const previews = {};
+      TEST_CHANNELS.forEach((ch) => { previews[ch.id] = PREVIEW_MAX_SEC; });
+      return {
+        mode: 'demo',
+        activeChannelId: TEST_CHANNELS[0].id,
+        previews,
+        passExpiresAtMs: 0,
+        activeYmid: generateYmid(),
+        lastReceipt: null,
+        tickPaused: false,
+      };
+    }
+
+    function generateYmid() {
+      const rand = Math.random().toString(36).replace(/[^a-z0-9]/g, '').slice(0, 6).padEnd(6, '0');
+      return `ymid_${Date.now()}_${rand}`;
+    }
+
+    function loadState() {
+      const fresh = createInitialState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fresh;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return fresh;
+        const previews = { ...fresh.previews };
+        if (parsed.previews && typeof parsed.previews === 'object') {
+          TEST_CHANNELS.forEach((ch) => {
+            const val = Number(parsed.previews[ch.id]);
+            if (Number.isFinite(val) && val >= 0 && val <= PREVIEW_MAX_SEC) {
+              previews[ch.id] = Math.round(val);
+            }
+          });
+        }
+        return {
+          mode: parsed.mode === 'live' ? 'live' : 'demo',
+          activeChannelId: TEST_CHANNELS.some((c) => c.id === parsed.activeChannelId)
+            ? parsed.activeChannelId
+            : fresh.activeChannelId,
+          previews,
+          passExpiresAtMs: Math.max(0, Number(parsed.passExpiresAtMs) || 0),
+          activeYmid: /^ymid_[a-zA-Z0-9_.\-]{5,75}$/.test(String(parsed.activeYmid || ''))
+            ? String(parsed.activeYmid)
+            : fresh.activeYmid,
+          lastReceipt: parsed.lastReceipt || null,
+          tickPaused: Boolean(parsed.tickPaused),
+        };
+      } catch (_) {
+        return fresh;
+      }
+    }
+
+    let state = loadState();
+    let unsubFirestoreUnlock = null;
+    let demoTimerId = null;
+    let activeCodeTab = 'cf';
+    const consoleEntries = [];
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtMmSs(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function fmtHhMmSs(totalMs) {
+      const s = Math.max(0, Math.floor(totalMs / 1000));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function addConsoleLog(tag, message, tone = 'info') {
+      const nowStr = new Date().toLocaleTimeString([], { hour12: false });
+      consoleEntries.unshift({ time: nowStr, tag, message, tone });
+      if (consoleEntries.length > 45) consoleEntries.length = 45;
+      renderConsole();
+    }
+
+    function renderConsole() {
+      const el = document.getElementById('sandboxConsoleList');
+      if (!el) return;
+      if (!consoleEntries.length) {
+        el.innerHTML = '<div class="log-empty-state" style="padding:22px;">Waiting for sandbox activity...</div>';
+        return;
+      }
+      el.innerHTML = consoleEntries
+        .map((row) => {
+          const badgeClass =
+            row.tone === 'success' ? 'sev-success' :
+            row.tone === 'warning' ? 'sev-warning' :
+            row.tone === 'error' ? 'sev-critical' : 'sev-info';
+          return `
+            <div class="adsweb-console-row">
+              <span class="log-ts">${escapeHtml(row.time)}</span>
+              <span class="log-sev-pill ${badgeClass}">${escapeHtml(row.tag)}</span>
+              <span style="color:#e2e8f0;word-break:break-word;">${escapeHtml(row.message)}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function getActiveChannel() {
+      return TEST_CHANNELS.find((c) => c.id === state.activeChannelId) || TEST_CHANNELS[0];
+    }
+
+    function isGlobalPassActive() {
+      return Number(state.passExpiresAtMs) > Date.now();
+    }
+
+    function refreshSdkHealth() {
+      const pill = document.getElementById('sdkHealthPill');
+      const text = document.getElementById('sdkHealthText');
+      if (!pill || !text) return;
+
+      if (typeof window.show_12481441 === 'function') {
+        pill.className = 'adsweb-sdk-pill is-ready';
+        pill.innerHTML = '<i class="fas fa-check-circle"></i> <span id="sdkHealthText">SDK Ready (show_12481441)</span>';
+        return true;
+      }
+      const tag = document.getElementById('monetagSdkTag');
+      if (tag && tag.dataset.errored === '1') {
+        pill.className = 'adsweb-sdk-pill is-blocked';
+        pill.innerHTML = '<i class="fas fa-exclamation-triangle"></i> <span id="sdkHealthText">SDK Blocked / Offline</span>';
+        return false;
+      }
+      pill.className = 'adsweb-sdk-pill is-loading';
+      pill.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span id="sdkHealthText">Loading Zone 12481441...</span>';
+      return false;
+    }
+
+    function attachFirestoreListener(ymid) {
+      if (unsubFirestoreUnlock) {
+        try { unsubFirestoreUnlock(); } catch (_) {}
+        unsubFirestoreUnlock = null;
+      }
+      if (!ymid || typeof P.subscribeAdUnlock !== 'function') return;
+      P.subscribeAdUnlock(ymid, (docData) => {
+        if (!docData) {
+          updateReceiptUi(null);
+          return;
+        }
+        state.lastReceipt = docData;
+        if (Number(docData.expiresAtMs) > Number(state.passExpiresAtMs)) {
+          state.passExpiresAtMs = Number(docData.expiresAtMs);
+        }
+        saveState();
+        updateReceiptUi(docData);
+        renderAllUi();
+        if (docData.mode === 'postback' && docData.rewardEventType === 'valued') {
+          addConsoleLog('POSTBACK', `Firestore snapshot confirmed VALUED postback ($${Number(docData.estimatedPrice || 0).toFixed(4)}) for ${ymid}`, 'success');
+        }
+      }).then((unsub) => {
+        unsubFirestoreUnlock = unsub;
+      });
+    }
+
+    function updateReceiptUi(docData) {
+      const pathEl = document.getElementById('kvDocPath');
+      const modeEl = document.getElementById('kvModeValuation');
+      const priceEl = document.getElementById('kvPrice');
+      const expEl = document.getElementById('kvExpires');
+      const hudPb = document.getElementById('hudPostbackState');
+      const hudPbSub = document.getElementById('hudPostbackSub');
+
+      if (pathEl) pathEl.textContent = `ad_unlocks/${state.activeYmid}`;
+      if (!docData) {
+        if (modeEl) modeEl.textContent = 'waiting_for_unlock';
+        if (priceEl) priceEl.textContent = '$0.0000';
+        if (expEl) expEl.textContent = isGlobalPassActive() ? new Date(state.passExpiresAtMs).toISOString().slice(11, 19) + 'Z' : '--';
+        if (hudPb) hudPb.textContent = isGlobalPassActive() ? 'LOCAL PASS' : 'IDLE';
+        if (hudPbSub) hudPbSub.textContent = 'Waiting for SDK or Postback doc';
+        return;
+      }
+      const modeLabel = `${String(docData.mode || '').toUpperCase()} / ${String(docData.rewardEventType || '').toUpperCase()}`;
+      if (modeEl) modeEl.textContent = modeLabel;
+      if (priceEl) priceEl.textContent = `$${Number(docData.estimatedPrice || 0).toFixed(4)}`;
+      if (expEl) {
+        const ms = Number(docData.expiresAtMs || 0);
+        expEl.textContent = ms ? new Date(ms).toISOString().replace('T', ' ').slice(0, 19) + 'Z' : '--';
+      }
+      if (hudPb) {
+        hudPb.textContent = docData.rewardEventType === 'valued'
+          ? 'VALUED S2S'
+          : String(docData.mode || 'RECORDED').toUpperCase();
+      }
+      if (hudPbSub) {
+        hudPbSub.textContent = `Zone ${docData.zoneId || ZONE_ID} • ${docData.requestVar || 'global_pass'}`;
+      }
+    }
+
+    function renderChannelGrid() {
+      const grid = document.getElementById('channelGrid');
+      if (!grid) return;
+      const passOn = isGlobalPassActive();
+      grid.innerHTML = TEST_CHANNELS.map((ch) => {
+        const isActive = ch.id === state.activeChannelId;
+        const secLeft = Number(state.previews[ch.id] || 0);
+        const isLocked = !passOn && secLeft <= 0;
+        let badgeText = fmtMmSs(secLeft);
+        let badgeClass = '';
+        if (passOn) {
+          badgeText = '24H PASS';
+          badgeClass = 'is-unlocked';
+        } else if (isLocked) {
+          badgeText = 'LOCKED';
+          badgeClass = 'is-expired';
+        }
+        return `
+          <button type="button" class="adsweb-ch-btn ${isActive ? 'active' : ''} ${isLocked ? 'is-locked' : ''}" data-channel-id="${escapeHtml(ch.id)}">
+            <div class="adsweb-ch-meta">
+              <div class="adsweb-ch-name">${escapeHtml(ch.name)}</div>
+              <div class="adsweb-ch-group">${escapeHtml(ch.group)}</div>
+            </div>
+            <span class="adsweb-ch-badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAllUi() {
+      const activeCh = getActiveChannel();
+      const passOn = isGlobalPassActive();
+      const passRemMs = Math.max(0, Number(state.passExpiresAtMs) - Date.now());
+      const chRemSec = Math.max(0, Number(state.previews[activeCh.id] || 0));
+      const locked = !passOn && chRemSec <= 0;
+
+      // Mode buttons
+      const demoBtn = document.getElementById('modeDemoBtn');
+      const liveBtn = document.getElementById('modeLiveBtn');
+      if (demoBtn && liveBtn) {
+        demoBtn.classList.toggle('active', state.mode === 'demo');
+        liveBtn.classList.toggle('active', state.mode === 'live');
+        demoBtn.setAttribute('aria-selected', state.mode === 'demo' ? 'true' : 'false');
+        liveBtn.setAttribute('aria-selected', state.mode === 'live' ? 'true' : 'false');
+      }
+
+      // HUD Cards
+      const hudPassTimer = document.getElementById('hudPassTimer');
+      const hudPassSub = document.getElementById('hudPassSub');
+      if (hudPassTimer) hudPassTimer.textContent = passOn ? fmtHhMmSs(passRemMs) : 'LOCKED';
+      if (hudPassSub) {
+        hudPassSub.textContent = passOn
+          ? 'All channels unlocked for 24h window'
+          : 'Using per-channel 5:00 free preview';
+      }
+
+      const hudPreviewTimer = document.getElementById('hudPreviewTimer');
+      const hudPreviewSub = document.getElementById('hudPreviewSub');
+      if (hudPreviewTimer) {
+        hudPreviewTimer.textContent = passOn ? 'BYPASSED' : fmtMmSs(chRemSec);
+      }
+      if (hudPreviewSub) {
+        hudPreviewSub.textContent = `${activeCh.name} • ${passOn ? 'Covered by 24h pass' : 'First-visit 5:00 timer'}`;
+      }
+
+      const hudYmidShort = document.getElementById('hudYmidShort');
+      if (hudYmidShort) hudYmidShort.textContent = state.activeYmid;
+
+      // Player Stage
+      const stage = document.getElementById('playerStage');
+      const gateOverlay = document.getElementById('adGateOverlay');
+      const stageChannelLabel = document.getElementById('stageChannelLabel');
+      const stageTimerBadge = document.getElementById('stageTimerBadge');
+      const stageHeading = document.getElementById('stageHeading');
+      const stageDesc = document.getElementById('stageDesc');
+      const stageBarLeft = document.getElementById('stageBarLeft');
+      const stageBarRight = document.getElementById('stageBarRight');
+      const stageProgressFill = document.getElementById('stageProgressFill');
+      const gateModeHint = document.getElementById('gateModeHint');
+      const watchBtnText = document.getElementById('watchAdUnlockText');
+
+      if (stage) stage.classList.toggle('is-locked', locked);
+      if (gateOverlay) gateOverlay.classList.toggle('visible', locked);
+      if (stageChannelLabel) stageChannelLabel.textContent = activeCh.name;
+      if (stageHeading) {
+        stageHeading.textContent = passOn
+          ? `${activeCh.name} — 24h Unlocked Stream`
+          : `${activeCh.name} — Free Preview Active`;
+      }
+      if (stageDesc) {
+        stageDesc.textContent = passOn
+          ? '24-hour Rewarded Interstitial pass active. All channels play uninterrupted until countdown expires.'
+          : 'First-time channel preview running. Each channel has an independent 05:00 preview before the 24h ad gate locks playback.';
+      }
+      if (stageTimerBadge) {
+        stageTimerBadge.textContent = passOn
+          ? `24H PASS ${fmtHhMmSs(passRemMs)}`
+          : (locked ? 'PREVIEW EXPIRED' : `FREE PREVIEW ${fmtMmSs(chRemSec)}`);
+      }
+      if (stageBarLeft && stageBarRight && stageProgressFill) {
+        if (passOn) {
+          const pct = Math.max(0, Math.min(100, (passRemMs / UNLOCK_DURATION_MS) * 100));
+          stageBarLeft.textContent = '24-Hour Global Unlock Pass';
+          stageBarRight.textContent = fmtHhMmSs(passRemMs);
+          stageProgressFill.style.width = `${pct.toFixed(1)}%`;
+        } else {
+          const pct = Math.max(0, Math.min(100, (chRemSec / PREVIEW_MAX_SEC) * 100));
+          stageBarLeft.textContent = `${activeCh.name} Free Preview`;
+          stageBarRight.textContent = `${chRemSec}s / ${PREVIEW_MAX_SEC}s`;
+          stageProgressFill.style.width = `${pct.toFixed(1)}%`;
+        }
+      }
+      if (gateModeHint) {
+        gateModeHint.textContent = state.mode === 'live'
+          ? `Mode: Live Monetag SDK (show_12481441 • requestVar=${activeCh.id})`
+          : 'Mode: Demo Simulator (5s simulated ad countdown)';
+      }
+      if (watchBtnText) {
+        watchBtnText.textContent = state.mode === 'live'
+          ? 'Watch Monetag Ad (Live Zone 12481441)'
+          : 'Simulate 5s Rewarded Ad & Unlock 24h';
+      }
+
+      const pauseBtn = document.getElementById('togglePlayPauseBtn');
+      if (pauseBtn) {
+        pauseBtn.innerHTML = state.tickPaused
+          ? '<i class="fas fa-play"></i> <span>Resume Tick</span>'
+          : '<i class="fas fa-pause"></i> <span>Pause Tick</span>';
+      }
+
+      renderChannelGrid();
+      updateReceiptUi(state.lastReceipt);
+      renderPostbackTemplate();
+    }
+
+    function buildPostbackTemplateUrl() {
+      const endpointInput = document.getElementById('postbackEndpointInput');
+      const secretInput = document.getElementById('postbackSecretInput');
+      const base = (endpointInput && endpointInput.value.trim()) || CF_DEFAULT_ENDPOINT;
+      const secret = (secretInput && secretInput.value.trim()) || 'YOUR_MONETAG_SECRET';
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}secret=${encodeURIComponent(secret)}&ymid={ymid}&zone_id={zone_id}&sub_zone_id={sub_zone_id}&request_var={request_var}&event_type={event_type}&reward_event_type={reward_event_type}&estimated_price={estimated_price}&telegram_id={telegram_id}`;
+    }
+
+    function renderPostbackTemplate() {
+      const pre = document.getElementById('postbackTemplatePre');
+      if (pre) pre.textContent = buildPostbackTemplateUrl();
+    }
+
+    function renderCodeViewer() {
+      const pre = document.getElementById('receiverCodePre');
+      const cfBtn = document.getElementById('codeTabCfBtn');
+      const fbBtn = document.getElementById('codeTabFbBtn');
+      if (cfBtn && fbBtn) {
+        cfBtn.style.borderColor = activeCodeTab === 'cf' ? 'var(--cyan)' : '';
+        fbBtn.style.borderColor = activeCodeTab === 'fb' ? 'var(--cyan)' : '';
+      }
+      if (pre) pre.textContent = activeCodeTab === 'cf' ? CF_SNIPPET : FB_SNIPPET;
+    }
+
+    async function grant24hUnlock({ ymid, mode, rewardEventType, estimatedPrice }) {
+      const activeCh = getActiveChannel();
+      const expiresAtMs = Date.now() + UNLOCK_DURATION_MS;
+      state.activeYmid = ymid;
+      state.passExpiresAtMs = expiresAtMs;
+      saveState();
+
+      if (typeof P.recordAdUnlock === 'function') {
+        const res = await P.recordAdUnlock({
+          ymid,
+          zoneId: ZONE_ID,
+          requestVar: activeCh.id,
+          mode,
+          rewardEventType,
+          estimatedPrice: Number(estimatedPrice) || 0,
+          expiresAtMs,
+        });
+        if (res && res.ok) {
+          addConsoleLog('FIRESTORE', `Saved ad_unlocks/${ymid} (${mode} / ${rewardEventType})`, 'success');
+        } else {
+          addConsoleLog('FIRESTORE', `Local 24h pass active; Firestore note: ${(res && res.error) || 'skipped'}`, 'warning');
+        }
+      }
+      attachFirestoreListener(ymid);
+      renderAllUi();
+    }
+
+    function openDemoAdModal(ymid) {
+      const modal = document.getElementById('demoAdModal');
+      const ring = document.getElementById('demoAdTimerRing');
+      const prog = document.getElementById('demoAdProgress');
+      const claimBtn = document.getElementById('demoAdClaimBtn');
+      const badge = document.getElementById('demoAdYmidBadge');
+      if (!modal || !ring || !prog || !claimBtn) return;
+
+      clearInterval(demoTimerId);
+      let remaining = 5;
+      ring.textContent = String(remaining);
+      prog.style.width = '0%';
+      claimBtn.disabled = true;
+      claimBtn.style.opacity = '0.55';
+      if (badge) badge.textContent = ymid;
+      modal.dataset.ymid = ymid;
+      modal.classList.add('open');
+      addConsoleLog('DEMO AD', `Started 5s Demo Rewarded Interstitial for ymid=${ymid}`, 'info');
+
+      demoTimerId = setInterval(() => {
+        remaining -= 1;
+        const elapsedPct = ((5 - Math.max(0, remaining)) / 5) * 100;
+        prog.style.width = `${elapsedPct}%`;
+        if (remaining > 0) {
+          ring.textContent = String(remaining);
+        } else {
+          clearInterval(demoTimerId);
+          ring.innerHTML = '<i class="fas fa-check" style="color:#34d399;"></i>';
+          claimBtn.disabled = false;
+          claimBtn.style.opacity = '1';
+          addConsoleLog('DEMO AD', '5s simulated watch completed — ready to claim 24h unlock', 'success');
+        }
+      }, 1000);
+    }
+
+    async function launchAdFlow() {
+      const ymid = generateYmid();
+      const activeCh = getActiveChannel();
+      state.activeYmid = ymid;
+      saveState();
+      renderAllUi();
+
+      if (state.mode === 'demo') {
+        openDemoAdModal(ymid);
+        return;
+      }
+
+      // Live Monetag SDK Mode
+      if (typeof window.show_12481441 !== 'function') {
+        addConsoleLog('SDK ERR', 'window.show_12481441 is unavailable (blocked by ad-blocker or still loading). Switching tip: test Demo Simulator or disable blocker.', 'error');
+        if (typeof P.showPortalToast === 'function') {
+          P.showPortalToast('Monetag SDK blocked or not loaded yet');
+        }
+        return;
+      }
+
+      addConsoleLog('MONETAG SDK', `Invoking show_12481441({ ymid: "${ymid}", requestVar: "${activeCh.id}" })...`, 'info');
+      try {
+        await window.show_12481441({ ymid, requestVar: activeCh.id });
+        addConsoleLog('MONETAG SDK', `Reward promise resolved for ${ymid}. Granting 24h pass & listening for S2S Postback.`, 'success');
+        await grant24hUnlock({
+          ymid,
+          mode: 'sdk',
+          rewardEventType: 'pending',
+          estimatedPrice: 0,
+        });
+        if (typeof P.showPortalToast === 'function') {
+          P.showPortalToast('Unlocked all channels for 24h!');
+        }
+      } catch (err) {
+        addConsoleLog('MONETAG SDK', `Ad closed or rejected without reward: ${err && err.message ? err.message : 'dismissed'}`, 'warning');
+      }
+    }
+
+    // Event bindings
+    document.getElementById('modeDemoBtn').addEventListener('click', () => {
+      state.mode = 'demo';
+      saveState();
+      renderAllUi();
+      addConsoleLog('MODE', 'Switched to Demo Simulator Mode', 'info');
+    });
+
+    document.getElementById('modeLiveBtn').addEventListener('click', () => {
+      state.mode = 'live';
+      saveState();
+      renderAllUi();
+      refreshSdkHealth();
+      addConsoleLog('MODE', 'Switched to Live Monetag SDK Mode (Zone 12481441)', 'info');
+    });
+
+    document.getElementById('reloadSdkBtn').addEventListener('click', () => {
+      const old = document.getElementById('monetagSdkTag');
+      if (old) old.remove();
+      const s = document.createElement('script');
+      s.id = 'monetagSdkTag';
+      s.src = `https://libtl.com/sdk.js?t=${Date.now()}`;
+      s.dataset.zone = ZONE_ID;
+      s.dataset.sdk = 'show_12481441';
+      s.async = true;
+      s.onload = () => {
+        refreshSdkHealth();
+        addConsoleLog('SDK', 'Monetag //libtl.com/sdk.js loaded cleanly', 'success');
+      };
+      s.onerror = () => {
+        s.dataset.errored = '1';
+        refreshSdkHealth();
+        addConsoleLog('SDK ERR', 'Failed to load //libtl.com/sdk.js (blocked or offline)', 'error');
+      };
+      document.head.appendChild(s);
+      refreshSdkHealth();
+    });
+
+    document.getElementById('channelGrid').addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-channel-id]') : null;
+      if (!btn) return;
+      state.activeChannelId = btn.getAttribute('data-channel-id');
+      saveState();
+      renderAllUi();
+      const ch = getActiveChannel();
+      addConsoleLog('CHANNEL', `Switched to ${ch.name} (preview remaining: ${state.previews[ch.id]}s)`, 'info');
+    });
+
+    document.getElementById('togglePlayPauseBtn').addEventListener('click', () => {
+      state.tickPaused = !state.tickPaused;
+      saveState();
+      renderAllUi();
+    });
+
+    document.getElementById('watchAdUnlockBtn').addEventListener('click', launchAdFlow);
+    document.getElementById('qaForceRunAdBtn').addEventListener('click', launchAdFlow);
+
+    document.getElementById('qaFiveSecBtn').addEventListener('click', () => {
+      const ch = getActiveChannel();
+      state.passExpiresAtMs = 0;
+      state.previews[ch.id] = 5;
+      state.tickPaused = false;
+      saveState();
+      renderAllUi();
+      addConsoleLog('QA', `Set ${ch.name} free preview to 00:05`, 'warning');
+    });
+
+    document.getElementById('qaExpireChannelBtn').addEventListener('click', () => {
+      const ch = getActiveChannel();
+      state.passExpiresAtMs = 0;
+      state.previews[ch.id] = 0;
+      saveState();
+      renderAllUi();
+      addConsoleLog('QA', `Expired ${ch.name} immediately -> 24h Ad Gate visible`, 'warning');
+    });
+
+    document.getElementById('qaFastForwardPassBtn').addEventListener('click', () => {
+      state.passExpiresAtMs = Date.now() + 5000;
+      saveState();
+      renderAllUi();
+      addConsoleLog('QA', 'Fast-forwarded 24h unlock pass to 00:05 remaining', 'warning');
+    });
+
+    document.getElementById('qaResetAllBtn').addEventListener('click', () => {
+      state = createInitialState();
+      saveState();
+      attachFirestoreListener(state.activeYmid);
+      renderAllUi();
+      addConsoleLog('QA', 'Reset all 4 channels to 05:00 first-visit preview & cleared 24h pass', 'info');
+    });
+
+    // Demo Modal buttons
+    document.getElementById('demoAdCloseEarlyBtn').addEventListener('click', () => {
+      clearInterval(demoTimerId);
+      document.getElementById('demoAdModal').classList.remove('open');
+      addConsoleLog('DEMO AD', 'User closed simulated ad early — NO 24h unlock granted', 'warning');
+    });
+
+    document.getElementById('demoAdClaimBtn').addEventListener('click', async () => {
+      const modal = document.getElementById('demoAdModal');
+      const ymid = modal.dataset.ymid || generateYmid();
+      clearInterval(demoTimerId);
+      modal.classList.remove('open');
+      await grant24hUnlock({
+        ymid,
+        mode: 'demo',
+        rewardEventType: 'simulated',
+        estimatedPrice: 0,
+      });
+      if (typeof P.showPortalToast === 'function') {
+        P.showPortalToast('Demo 24h Unlock Activated!');
+      }
+    });
+
+    // Postback Builder & Probe
+    document.getElementById('presetCfBtn').addEventListener('click', () => {
+      document.getElementById('postbackEndpointInput').value = CF_DEFAULT_ENDPOINT;
+      document.getElementById('presetCfBtn').style.borderColor = 'var(--cyan)';
+      document.getElementById('presetFbBtn').style.borderColor = '';
+      renderPostbackTemplate();
+    });
+
+    document.getElementById('presetFbBtn').addEventListener('click', () => {
+      document.getElementById('postbackEndpointInput').value = FB_DEFAULT_ENDPOINT;
+      document.getElementById('presetFbBtn').style.borderColor = 'var(--cyan)';
+      document.getElementById('presetCfBtn').style.borderColor = '';
+      renderPostbackTemplate();
+    });
+
+    document.getElementById('postbackEndpointInput').addEventListener('input', renderPostbackTemplate);
+    document.getElementById('postbackSecretInput').addEventListener('input', renderPostbackTemplate);
+
+    document.getElementById('copyPostbackTemplateBtn').addEventListener('click', async () => {
+      const url = buildPostbackTemplateUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        if (typeof P.showPortalToast === 'function') P.showPortalToast('Postback URL template copied!');
+      } catch (_) {}
+    });
+
+    document.getElementById('simulatePostbackBtn').addEventListener('click', async () => {
+      const ch = getActiveChannel();
+      const ymid = state.activeYmid || generateYmid();
+      state.activeYmid = ymid;
+      await grant24hUnlock({
+        ymid,
+        mode: 'postback',
+        rewardEventType: 'valued',
+        estimatedPrice: 0.0042,
+      });
+      addConsoleLog('S2S TEST', `Simulated valued Monetag Postback on ad_unlocks/${ymid} (${ch.id})`, 'success');
+    });
+
+    document.getElementById('probePostbackUrlBtn').addEventListener('click', async () => {
+      const box = document.getElementById('probeResponseBox');
+      const head = document.getElementById('probeResponseHead');
+      const pre = document.getElementById('probeResponsePre');
+      const ch = getActiveChannel();
+      const ymid = state.activeYmid || generateYmid();
+
+      const testUrl = buildPostbackTemplateUrl()
+        .replace('{ymid}', encodeURIComponent(ymid))
+        .replace('{zone_id}', ZONE_ID)
+        .replace('{sub_zone_id}', ZONE_ID)
+        .replace('{request_var}', encodeURIComponent(ch.id))
+        .replace('{event_type}', 'impression')
+        .replace('{reward_event_type}', 'valued')
+        .replace('{estimated_price}', '0.0042')
+        .replace('{telegram_id}', '0');
+
+      box.style.display = 'block';
+      head.textContent = 'Sending GET probe...';
+      pre.textContent = testUrl;
+
+      try {
+        const res = await fetch(testUrl, { method: 'GET', cache: 'no-store' });
+        const txt = await res.text();
+        head.textContent = `HTTP ${res.status} ${res.statusText || ''}`.trim();
+        pre.textContent = txt.slice(0, 1500);
+        addConsoleLog('PROBE', `GET ${testUrl.split('?')[0]} -> HTTP ${res.status}`, res.ok ? 'success' : 'warning');
+      } catch (err) {
+        head.textContent = 'Probe Network / CORS Notice';
+        pre.textContent = `${err && err.message ? err.message : 'Request failed'}\n\nNote: Deploy /worker/monetag-postback-worker.js or /functions/monetag-postback.js first to test live S2S responses.`;
+        addConsoleLog('PROBE', 'Endpoint unreachable (deploy Worker/Function first)', 'warning');
+      }
+    });
+
+    document.getElementById('codeTabCfBtn').addEventListener('click', () => {
+      activeCodeTab = 'cf';
+      renderCodeViewer();
+    });
+    document.getElementById('codeTabFbBtn').addEventListener('click', () => {
+      activeCodeTab = 'fb';
+      renderCodeViewer();
+    });
+    document.getElementById('copyReceiverCodeBtn').addEventListener('click', async () => {
+      const txt = activeCodeTab === 'cf' ? CF_SNIPPET : FB_SNIPPET;
+      try {
+        await navigator.clipboard.writeText(txt);
+        if (typeof P.showPortalToast === 'function') P.showPortalToast('Receiver snippet copied!');
+      } catch (_) {}
+    });
+
+    document.getElementById('clearConsoleBtn').addEventListener('click', () => {
+      consoleEntries.length = 0;
+      renderConsole();
+    });
+
+    // Attach SDK load/error listeners for initial tag
+    const initTag = document.getElementById('monetagSdkTag');
+    if (initTag) {
+      initTag.addEventListener('load', () => {
+        refreshSdkHealth();
+        addConsoleLog('SDK', 'Monetag Zone 12481441 script ready', 'success');
+      });
+      initTag.addEventListener('error', () => {
+        initTag.dataset.errored = '1';
+        refreshSdkHealth();
+        addConsoleLog('SDK ERR', 'Monetag script blocked by browser or offline', 'warning');
+      });
+    }
+
+    // 1-second timer tick for active channel preview OR 24h unlock countdown
+    setInterval(() => {
+      if (state.tickPaused) return;
+      const modalOpen = document.getElementById('demoAdModal').classList.contains('open');
+      if (modalOpen) return;
+
+      if (isGlobalPassActive()) {
+        renderAllUi();
+        return;
+      }
+
+      const activeCh = getActiveChannel();
+      const cur = Number(state.previews[activeCh.id] || 0);
+      if (cur > 0) {
+        state.previews[activeCh.id] = cur - 1;
+        saveState();
+        if (cur - 1 === 0) {
+          addConsoleLog('GATE LOCKED', `${activeCh.name} 5:00 free preview ended — 24h ad gate active`, 'warning');
+        }
+      }
+      renderAllUi();
+    }, 1000);
+
+    // Boot
+    refreshSdkHealth();
+    setTimeout(refreshSdkHealth, 1500);
+    attachFirestoreListener(state.activeYmid);
+    renderCodeViewer();
+    renderAllUi();
+    addConsoleLog('BOOT', 'ADsWEB Sandbox ready. Production /WEB/ remains untouched.', 'info');
+  })();
+</script>
+</body>
+</html>

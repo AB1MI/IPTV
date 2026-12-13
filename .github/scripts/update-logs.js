@@ -24,6 +24,7 @@ const WATCHED_SITE_TARGETS = [
   { route: '/portal.js', rel: 'portal.js' },
   { route: '/portal.css', rel: 'portal.css' },
   { route: '/WEB/', rel: 'WEB/index.html' },
+  { route: '/ADsWEB/', rel: 'ADsWEB/index.html' },
   { route: '/app.js', rel: 'app.js' },
   { route: '/styles.css', rel: 'styles.css' },
   { route: '/APPs/', rel: 'APPs/index.html' },

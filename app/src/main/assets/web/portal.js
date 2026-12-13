@@ -1357,6 +1357,101 @@
     }
   }
 
+  async function recordAdUnlock(payload = {}) {
+    try {
+      const ymid = String(payload.ymid || '').trim();
+      if (!/^ymid_[a-zA-Z0-9_.\-]{5,75}$/.test(ymid)) {
+        return { ok: false, error: 'Invalid ymid format' };
+      }
+      const bundle = await getFirestoreBundle();
+      if (!bundle) return { ok: false, error: 'Firestore unavailable' };
+      const { fsMod, db } = bundle;
+      const ref = fsMod.doc(db, 'ad_unlocks', ymid);
+      const snap = await fsMod.getDoc(ref);
+
+      const zoneId = String(payload.zoneId || '12481441').slice(0, 24) || '12481441';
+      const requestVar = String(payload.requestVar || 'global_pass').slice(0, 64);
+      const mode = ['demo', 'sdk', 'postback'].includes(payload.mode) ? payload.mode : 'demo';
+      const rewardEventType = ['valued', 'non_valued', 'simulated', 'pending'].includes(payload.rewardEventType)
+        ? payload.rewardEventType
+        : (mode === 'demo' ? 'simulated' : 'pending');
+      const rawPrice = Number(payload.estimatedPrice);
+      const estimatedPrice = Number.isFinite(rawPrice) && rawPrice >= 0 ? Math.min(100, rawPrice) : 0;
+      const expiresAtMs = Math.max(0, Math.round(Number(payload.expiresAtMs) || (Date.now() + 24 * 60 * 60 * 1000)));
+
+      if (snap.exists()) {
+        await fsMod.updateDoc(ref, {
+          requestVar,
+          mode,
+          rewardEventType,
+          estimatedPrice,
+          expiresAtMs,
+          updatedAt: fsMod.serverTimestamp(),
+        });
+      } else {
+        await fsMod.setDoc(ref, {
+          ymid,
+          zoneId,
+          requestVar,
+          mode,
+          rewardEventType,
+          estimatedPrice,
+          unlockedAt: fsMod.serverTimestamp(),
+          expiresAtMs,
+          updatedAt: fsMod.serverTimestamp(),
+        });
+      }
+      setTrafficSyncStatus('connected');
+      return { ok: true, ymid, mode, rewardEventType, expiresAtMs };
+    } catch (err) {
+      handleTrafficFirestoreError(err);
+      return { ok: false, error: err && err.message ? err.message : 'Write failed' };
+    }
+  }
+
+  async function subscribeAdUnlock(ymid, callback) {
+    if (typeof callback !== 'function') return () => {};
+    const safeYmid = String(ymid || '').trim();
+    if (!/^ymid_[a-zA-Z0-9_.\-]{5,75}$/.test(safeYmid)) {
+      callback(null);
+      return () => {};
+    }
+    const bundle = await getFirestoreBundle();
+    if (!bundle) {
+      callback(null);
+      return () => {};
+    }
+    const { fsMod, db } = bundle;
+    try {
+      return fsMod.onSnapshot(
+        fsMod.doc(db, 'ad_unlocks', safeYmid),
+        (snap) => {
+          setTrafficSyncStatus('connected');
+          if (!snap.exists()) {
+            callback(null);
+            return;
+          }
+          const data = snap.data() || {};
+          const toIso = (v) =>
+            v && typeof v.toDate === 'function' ? v.toDate().toISOString() : (typeof v === 'string' ? v : '');
+          callback({
+            ...data,
+            unlockedAtIso: toIso(data.unlockedAt),
+            updatedAtIso: toIso(data.updatedAt),
+          });
+        },
+        (err) => {
+          handleTrafficFirestoreError(err);
+          callback(null);
+        }
+      );
+    } catch (err) {
+      handleTrafficFirestoreError(err);
+      callback(null);
+      return () => {};
+    }
+  }
+
   window.ADMxTVPortal = {
     routeUrl,
     mountPortalChrome,
@@ -1390,5 +1485,7 @@
     mergeCombinedMetrics,
     initLegalLanguageSwitcher,
     copyContactEmail,
+    recordAdUnlock,
+    subscribeAdUnlock,
   };
 })();

@@ -507,5 +507,62 @@ service cloud.firestore {
       allow create: if isValidEventLogId(logId) && isValidLiveEventLog(incoming());
       allow update, delete: if false;
     }
+
+    function isValidYmid(id) {
+      return id is string && id.size() >= 10 && id.size() <= 80 && id.matches('^ymid_[a-zA-Z0-9_\\-\\.]+$');
+    }
+
+    function isValidAdUnlockCommon(data, ymidId) {
+      return data.keys().hasAll([
+               'ymid', 'zoneId', 'requestVar', 'mode', 'rewardEventType',
+               'estimatedPrice', 'unlockedAt', 'expiresAtMs', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'ymid', 'zoneId', 'requestVar', 'mode', 'rewardEventType',
+               'estimatedPrice', 'unlockedAt', 'expiresAtMs', 'updatedAt'
+             ]) &&
+             data.ymid is string &&
+             data.ymid == ymidId &&
+             data.zoneId is string &&
+             data.zoneId.size() >= 1 &&
+             data.zoneId.size() <= 24 &&
+             data.requestVar is string &&
+             data.requestVar.size() <= 64 &&
+             data.mode is string &&
+             data.mode in ['demo', 'sdk', 'postback'] &&
+             data.rewardEventType is string &&
+             data.rewardEventType in ['valued', 'non_valued', 'simulated', 'pending'] &&
+             (data.estimatedPrice is int || data.estimatedPrice is float) &&
+             data.estimatedPrice >= 0 &&
+             data.estimatedPrice <= 100 &&
+             data.unlockedAt is timestamp &&
+             data.unlockedAt <= request.time &&
+             data.expiresAtMs is int &&
+             data.expiresAtMs >= 0 &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidAdUnlockCreate(data, ymidId) {
+      return isValidAdUnlockCommon(data, ymidId);
+    }
+
+    function isValidAdUnlockUpdate(inData, exData) {
+      return isValidAdUnlockCommon(inData, exData.ymid) &&
+             inData.ymid == exData.ymid &&
+             inData.zoneId == exData.zoneId &&
+             inData.unlockedAt == exData.unlockedAt &&
+             inData.diff(exData).affectedKeys().hasOnly([
+               'requestVar', 'mode', 'rewardEventType', 'estimatedPrice', 'expiresAtMs', 'updatedAt'
+             ]);
+    }
+
+    match /ad_unlocks/{ymid} {
+      allow get: if isValidYmid(ymid);
+      allow list: if false;
+      allow create: if isValidYmid(ymid) && isValidAdUnlockCreate(incoming(), ymid);
+      allow update: if isValidYmid(ymid) && isValidAdUnlockUpdate(incoming(), existing());
+      allow delete: if false;
+    }
   }
 }

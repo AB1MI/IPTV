@@ -708,3 +708,77 @@ test("Live event logs allow bounded ordered queries and immutable zero-PII creat
   await assertFails(logRef.update({ detail: "Tampered" }));
   await assertFails(logRef.delete());
 });
+
+test("Ad unlocks enforce ymid document ID format, non-listing, immutable unlockedAt, and deny deletion or PII injection", async () => {
+  const guestDb = testEnv.unauthenticatedContext().firestore();
+  const ymid = "ymid_1765545600_demo01";
+  const unlockRef = guestDb.collection("ad_unlocks").doc(ymid);
+  const t1 = new Date(Date.now() - 2000);
+  const expiresAtMs = Date.now() + 24 * 60 * 60 * 1000;
+
+  await assertSucceeds(
+    unlockRef.set({
+      ymid,
+      zoneId: "12481441",
+      requestVar: "sports_hd",
+      mode: "sdk",
+      rewardEventType: "pending",
+      estimatedPrice: 0,
+      unlockedAt: t1,
+      expiresAtMs,
+      updatedAt: t1,
+    })
+  );
+
+  await assertSucceeds(unlockRef.get());
+  await assertFails(guestDb.collection("ad_unlocks").get());
+  await assertFails(guestDb.collection("ad_unlocks").doc("invalid_id").get());
+
+  // Valid S2S Postback upgrade preserving unlockedAt/ymid/zoneId
+  await assertSucceeds(
+    unlockRef.update({
+      mode: "postback",
+      rewardEventType: "valued",
+      estimatedPrice: 0.0037,
+      expiresAtMs: Date.now() + 24 * 60 * 60 * 1000,
+      updatedAt: new Date(Date.now() - 500),
+    })
+  );
+
+  // Reject immutable unlockedAt tamper, ghost PII fields, invalid mode, and deletion
+  await assertFails(
+    unlockRef.update({
+      unlockedAt: new Date(Date.now() - 200),
+      updatedAt: new Date(Date.now() - 100),
+    })
+  );
+  await assertFails(
+    guestDb.collection("ad_unlocks").doc("ymid_1765545601_ghost1").set({
+      ymid: "ymid_1765545601_ghost1",
+      zoneId: "12481441",
+      requestVar: "news_24",
+      mode: "demo",
+      rewardEventType: "simulated",
+      estimatedPrice: 0,
+      email: "leak@example.com",
+      unlockedAt: t1,
+      expiresAtMs,
+      updatedAt: t1,
+    })
+  );
+  await assertFails(
+    guestDb.collection("ad_unlocks").doc("ymid_1765545602_badmode").set({
+      ymid: "ymid_1765545602_badmode",
+      zoneId: "12481441",
+      requestVar: "news_24",
+      mode: "hacked",
+      rewardEventType: "valued",
+      estimatedPrice: 0,
+      unlockedAt: t1,
+      expiresAtMs,
+      updatedAt: t1,
+    })
+  );
+  await assertFails(unlockRef.delete());
+});
+

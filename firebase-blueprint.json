@@ -347,6 +347,64 @@
         "platform",
         "createdAt"
       ]
+    },
+    "AdUnlockReceipt": {
+      "title": "AdUnlockReceipt",
+      "description": "24-hour Rewarded Interstitial ad unlock verification receipt keyed by deterministic ymid session token.",
+      "type": "object",
+      "properties": {
+        "ymid": {
+          "type": "string",
+          "description": "Deterministic ad session ID matching document ID (ymid_...)."
+        },
+        "zoneId": {
+          "type": "string",
+          "description": "Monetag zone identifier (e.g., 12481441)."
+        },
+        "requestVar": {
+          "type": "string",
+          "description": "Channel or placement identifier passed to Monetag SDK."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["demo", "sdk", "postback"],
+          "description": "Verification tier that issued or upgraded the unlock."
+        },
+        "rewardEventType": {
+          "type": "string",
+          "enum": ["valued", "non_valued", "simulated", "pending"],
+          "description": "Monetag S2S or client reward valuation status."
+        },
+        "estimatedPrice": {
+          "type": "number",
+          "description": "Estimated ad impression revenue in USD when provided by Monetag postback."
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the unlock was created."
+        },
+        "expiresAtMs": {
+          "type": "integer",
+          "description": "UTC epoch milliseconds when the 24-hour pass expires."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (e.g., postback upgrade)."
+        }
+      },
+      "required": [
+        "ymid",
+        "zoneId",
+        "requestVar",
+        "mode",
+        "rewardEventType",
+        "estimatedPrice",
+        "unlockedAt",
+        "expiresAtMs",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -403,6 +461,12 @@
         "$ref": "#/entities/LiveEventLog"
       },
       "description": "Bounded immutable live event log feed displayed on /Status/Log."
+    },
+    "/ad_unlocks/{ymid}": {
+      "schema": {
+        "$ref": "#/entities/AdUnlockReceipt"
+      },
+      "description": "Per-session 24-hour Rewarded Ad unlock verification receipts updated by Monetag SDK & S2S postback receivers."
     }
   }
 }
