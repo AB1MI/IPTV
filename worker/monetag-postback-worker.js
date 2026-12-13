@@ -2,7 +2,7 @@
  * ADMxTV — Monetag S2S Postback Receiver (Cloudflare Worker)
  * ---------------------------------------------------------------------------
  * Handles Monetag Rewarded Interstitial S2S Postback GET callbacks:
- *   GET https://<worker-host>/monetag-postback?secret=***&ymid={ymid}&zone_id={zone_id}&sub_zone_id={sub_zone_id}&request_var={request_var}&event_type={event_type}&reward_event_type={reward_event_type}&estimated_price={estimated_price}&telegram_id={telegram_id}
+ *   GET https://axtv.xup.workers.dev/ADsWEB/?secret=***&ymid={ymid}&zone_id={zone_id}&sub_zone_id={sub_zone_id}&request_var={request_var}&event_type={event_type}&reward_event_type={reward_event_type}&estimated_price={estimated_price}&telegram_id={telegram_id}
  *
  * Required Cloudflare Worker Secrets (NEVER hardcode secrets in code):
  *   npx wrangler secret put MONETAG_POSTBACK_SECRET
@@ -146,19 +146,45 @@ export default {
     }
 
     const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, '') || '/';
+    const rawPath = url.pathname.replace(/\/+$/, '') || '/';
+    const path = rawPath.toLowerCase();
 
-    if (path === '/health') {
+    if (path === '/health' || path === '/adsweb/health') {
       return jsonResponse({
         ok: true,
         service: 'admxtv-monetag-postback',
+        endpoint: 'https://axtv.xup.workers.dev/ADsWEB/',
         zoneId: DEFAULT_ZONE_ID,
         configured: Boolean(env && env.MONETAG_POSTBACK_SECRET && env.FIREBASE_WEB_API_KEY),
       });
     }
 
-    if (path !== '/monetag-postback' && !(path === '/' && url.searchParams.has('ymid'))) {
-      return jsonResponse({ ok: false, error: 'not_found' }, 404);
+    const hasPostbackParams =
+      url.searchParams.has('ymid') ||
+      url.searchParams.has('secret') ||
+      url.searchParams.has('reward_event_type') ||
+      request.headers.has('x-monetag-secret');
+
+    const isPostbackRoute =
+      path === '/adsweb/monetag-postback' ||
+      path === '/adsweb/postback' ||
+      path === '/monetag-postback' ||
+      ((path === '/adsweb' || path === '/') && hasPostbackParams);
+
+    if (!isPostbackRoute) {
+      // Preserve reverse-proxy behavior for normal browser page loads on https://axtv.xup.workers.dev/ADsWEB/
+      const normalizedUpstreamPath = url.pathname.replace(/^\/IPTV(?=\/|$)/i, '') || '/';
+      const upstreamUrl = `https://admshub.github.io/IPTV${normalizedUpstreamPath}${url.search}`;
+      const fwdHeaders = new Headers();
+      const accept = request.headers.get('accept');
+      const acceptLang = request.headers.get('accept-language');
+      if (accept) fwdHeaders.set('accept', accept);
+      if (acceptLang) fwdHeaders.set('accept-language', acceptLang);
+      return fetch(upstreamUrl, {
+        method: request.method === 'HEAD' ? 'HEAD' : 'GET',
+        headers: fwdHeaders,
+        redirect: 'follow',
+      });
     }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {

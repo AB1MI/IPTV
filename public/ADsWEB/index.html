@@ -248,7 +248,7 @@
         <div style="display:grid;grid-template-columns:1fr;gap:10px;">
           <div>
             <label for="postbackEndpointInput" class="adsweb-field-label">Postback Receiver Endpoint (HTTPS)</label>
-            <input type="url" id="postbackEndpointInput" class="adsweb-input" value="https://white-meadow-5b0f.sksuruj345.workers.dev/monetag-postback">
+            <input type="url" id="postbackEndpointInput" class="adsweb-input" value="https://axtv.xup.workers.dev/ADsWEB/">
           </div>
           <div>
             <label for="postbackSecretInput" class="adsweb-field-label">Shared Secret Query Parameter (Set Same in Cloudflare / Firebase Secret)</label>
@@ -384,7 +384,7 @@
     const ZONE_ID = '12481441';
     const PREVIEW_MAX_SEC = 300;
     const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
-    const CF_DEFAULT_ENDPOINT = 'https://white-meadow-5b0f.sksuruj345.workers.dev/monetag-postback';
+    const CF_DEFAULT_ENDPOINT = 'https://axtv.xup.workers.dev/ADsWEB/';
     const FB_DEFAULT_ENDPOINT = 'https://us-central1-gen-lang-client-0569752142.cloudfunctions.net/monetagPostback';
 
     const TEST_CHANNELS = [
@@ -395,22 +395,27 @@
     ];
 
     const CF_SNIPPET = [
-      '// Deploy to Cloudflare Workers (`npx wrangler deploy`)',
+      '// Deploy to Cloudflare Worker (`https://axtv.xup.workers.dev/ADsWEB/`)',
       '// Secrets: npx wrangler secret put MONETAG_POSTBACK_SECRET',
       '//          npx wrangler secret put FIREBASE_WEB_API_KEY',
       'export default {',
       '  async fetch(request, env) {',
       '    const url = new URL(request.url);',
-      '    if (url.pathname !== "/monetag-postback") return new Response("Not found", { status: 404 });',
-      '    const secret = url.searchParams.get("secret") || "";',
-      '    if (!env.MONETAG_POSTBACK_SECRET || secret !== env.MONETAG_POSTBACK_SECRET) {',
-      '      return Response.json({ ok: false, error: "forbidden" }, { status: 403 });',
+      '    const path = (url.pathname.replace(/\\/+$/, "") || "/").toLowerCase();',
+      '    const hasPostback = url.searchParams.has("ymid") || url.searchParams.has("secret");',
+      '    if (path === "/monetag-postback" || (path === "/adsweb" && hasPostback)) {',
+      '      const secret = url.searchParams.get("secret") || "";',
+      '      if (!env.MONETAG_POSTBACK_SECRET || secret !== env.MONETAG_POSTBACK_SECRET) {',
+      '        return Response.json({ ok: false, error: "forbidden" }, { status: 403 });',
+      '      }',
+      '      const ymid = url.searchParams.get("ymid") || "";',
+      '      if ((url.searchParams.get("reward_event_type") || "").toLowerCase() !== "valued") {',
+      '        return Response.json({ ok: true, credited: false });',
+      '      }',
+      '      // See full Firestore commit handler: /worker/monetag-postback-worker.js',
+      '      return Response.json({ ok: true, credited: true, ymid, expiresInHours: 24 });',
       '    }',
-      '    const ymid = url.searchParams.get("ymid") || "";',
-      '    const rewardType = (url.searchParams.get("reward_event_type") || "").toLowerCase();',
-      '    if (rewardType !== "valued") return Response.json({ ok: true, credited: false });',
-      '    // See full production code in repo: /worker/monetag-postback-worker.js',
-      '    return Response.json({ ok: true, credited: true, ymid, expiresInHours: 24 });',
+      '    return fetch(`https://admshub.github.io/IPTV${url.pathname}${url.search}`, request);',
       '  }',
       '};',
     ].join('\n');
