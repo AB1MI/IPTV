@@ -1,2531 +1,2531 @@
 {
-  "generatedAt": "2026-12-19T20:07:09.582Z",
+  "generatedAt": "2026-12-19T23:20:19.848Z",
   "summary": {
     "total": 420,
-    "live": 233,
-    "offline": 187,
+    "live": 238,
+    "offline": 182,
     "maintenance": 0
   },
   "channels": {
-    "https://multiregion-asia-cdn.tapmad.com/v1/01a154a641d51567ee931e109fa59f/01a154a676281ea557841e1612cf77/main.m3u8": {
-      "status": "live",
-      "code": 403,
-      "latencyMs": 624,
-      "checkedAt": "2026-12-19T20:06:48.998Z"
-    },
-    "https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8": {
-      "status": "live",
-      "code": 403,
-      "latencyMs": 546,
-      "checkedAt": "2026-12-19T20:06:48.999Z"
-    },
     "https://playztv.pages.dev/promo/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 259,
-      "checkedAt": "2026-12-19T20:06:48.437Z"
+      "latencyMs": 112,
+      "checkedAt": "2026-12-19T23:19:57.154Z"
     },
     "http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 544,
-      "checkedAt": "2026-12-19T20:06:48.724Z"
+      "latencyMs": 3570,
+      "checkedAt": "2026-12-19T23:20:00.614Z"
     },
     "https://byphdgllyk.gpcdn.net/hls/deeptotv/0_1/index.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1247,
-      "checkedAt": "2026-12-19T20:06:49.427Z"
+      "latencyMs": 1072,
+      "checkedAt": "2026-12-19T23:19:58.117Z"
     },
     "https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 394,
-      "checkedAt": "2026-12-19T20:06:48.576Z"
+      "latencyMs": 195,
+      "checkedAt": "2026-12-19T23:19:57.241Z"
     },
     "https://cdn4.skygo.mn/live/disk1/BBC_News/HLSv3-FTA/BBC_News-avc1_3000000=8-mp4a_208000_eng=2.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1461,
-      "checkedAt": "2026-12-19T20:06:49.644Z"
+      "latencyMs": 1190,
+      "checkedAt": "2026-12-19T23:19:58.237Z"
     },
     "http://live.matribhumitv.com/music-bangla/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 498,
-      "checkedAt": "2026-12-19T20:06:49.026Z"
+      "latencyMs": 635,
+      "checkedAt": "2026-12-19T23:19:57.822Z"
     },
     "https://mytvbangla.com/0.m3u8": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:06:56.586Z"
+      "checkedAt": "2026-12-19T23:20:05.450Z"
     },
     "http://mtv.sunplex.live/MAASRANGA-TV/index.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1006,
-      "checkedAt": "2026-12-19T20:06:49.192Z"
+      "latencyMs": 808,
+      "checkedAt": "2026-12-19T23:19:57.858Z"
     },
     "https://live.tsports.com/mobile_hls/tsports_live_1/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 377,
-      "checkedAt": "2026-12-19T20:06:49.079Z"
+      "latencyMs": 527,
+      "checkedAt": "2026-12-19T23:19:57.890Z"
     },
     "https://tvsen5.aynaott.com/TnMn5kZz8aLm/index.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1365,
-      "checkedAt": "2026-12-19T20:06:49.552Z"
+      "latencyMs": 1169,
+      "checkedAt": "2026-12-19T23:19:58.220Z"
     },
     "https://tvsen5.aynaott.com/TnMn5kZz8aLm/tracks-v1a1/mono.ts.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1379,
-      "checkedAt": "2026-12-19T20:06:49.567Z"
+      "latencyMs": 1243,
+      "checkedAt": "2026-12-19T23:19:58.295Z"
     },
     "http://103.135.253.32:8080/T-SPORTS-FULL-HD/tracks-v1a1/mono.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 235,
-      "checkedAt": "2026-12-19T20:06:48.663Z"
+      "latencyMs": 230,
+      "checkedAt": "2026-12-19T23:19:57.537Z"
     },
     "http://rgkkw.live:80/live/1Aoen7elp5/IgMJ60tmAa/130714.ts": {
       "status": "live",
       "code": 200,
-      "latencyMs": 815,
-      "checkedAt": "2026-12-19T20:06:49.004Z"
+      "latencyMs": 744,
+      "checkedAt": "2026-12-19T23:19:57.800Z"
     },
     "https://live-us1.thaimomo.com/live-as/chtsport-1/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 660,
-      "checkedAt": "2026-12-19T20:06:48.850Z"
+      "latencyMs": 522,
+      "checkedAt": "2026-12-19T23:19:57.579Z"
     },
     "https://s1.itcnbd.live/T-Sports-HD/tracks-v1a1/mono.m3u8": {
       "status": "live",
       "code": 403,
-      "latencyMs": 1658,
-      "checkedAt": "2026-12-19T20:06:51.305Z"
+      "latencyMs": 1396,
+      "checkedAt": "2026-12-19T23:20:02.655Z"
     },
     "https://tvsen5.aynaott.com/TnMn5kZz8aLmjklkk/index.m3u8#skym3u.dev": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1446,
-      "checkedAt": "2026-12-19T20:06:49.637Z"
+      "latencyMs": 1353,
+      "checkedAt": "2026-12-19T23:19:58.413Z"
     },
     "http://rgkkw.live/live/1Aoen7elp5/IgMJ60tmAa/130714.ts": {
       "status": "live",
       "code": 200,
-      "latencyMs": 877,
-      "checkedAt": "2026-12-19T20:06:49.069Z"
+      "latencyMs": 762,
+      "checkedAt": "2026-12-19T23:19:57.824Z"
     },
     "https://rangdhonulive.samiulislamabhi.workers.dev/TSportsSD/tracks-v1a1/mono.ts.m3u8": {
       "status": "offline",
       "code": 451,
-      "latencyMs": 694,
-      "checkedAt": "2026-12-19T20:06:48.886Z"
+      "latencyMs": 621,
+      "checkedAt": "2026-12-19T23:19:57.683Z"
     },
     "https://ay-obiram.emonsa4.workers.dev/t-sports-hd.m3u8": {
       "status": "live",
       "code": 403,
-      "latencyMs": 254,
-      "checkedAt": "2026-12-19T20:06:49.161Z"
+      "latencyMs": 366,
+      "checkedAt": "2026-12-19T23:19:58.099Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_bangla/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 213,
-      "checkedAt": "2026-12-19T20:06:49.128Z"
+      "latencyMs": 302,
+      "checkedAt": "2026-12-19T23:19:57.991Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/hum_tv/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 213,
-      "checkedAt": "2026-12-19T20:06:49.127Z"
+      "latencyMs": 303,
+      "checkedAt": "2026-12-19T23:19:57.989Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/hum_masala/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 222,
-      "checkedAt": "2026-12-19T20:06:49.182Z"
+      "latencyMs": 324,
+      "checkedAt": "2026-12-19T23:19:58.044Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/hum_sitaray/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 219,
-      "checkedAt": "2026-12-19T20:06:49.219Z"
+      "latencyMs": 324,
+      "checkedAt": "2026-12-19T23:19:58.043Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonyaath/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 243,
-      "checkedAt": "2026-12-19T20:06:49.261Z"
+      "latencyMs": 289,
+      "checkedAt": "2026-12-19T23:19:58.073Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_anmol/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 205,
-      "checkedAt": "2026-12-19T20:06:49.270Z"
+      "latencyMs": 290,
+      "checkedAt": "2026-12-19T23:19:58.072Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/b4u_music/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 199,
-      "checkedAt": "2026-12-19T20:06:49.283Z"
+      "latencyMs": 309,
+      "checkedAt": "2026-12-19T23:19:58.156Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zing_sd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 181,
-      "checkedAt": "2026-12-19T20:06:49.295Z"
+      "latencyMs": 307,
+      "checkedAt": "2026-12-19T23:19:58.181Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonyentertainmnt_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 179,
-      "checkedAt": "2026-12-19T20:06:49.294Z"
+      "latencyMs": 316,
+      "checkedAt": "2026-12-19T23:19:58.265Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonysab_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 157,
-      "checkedAt": "2026-12-19T20:06:49.339Z"
+      "latencyMs": 260,
+      "checkedAt": "2026-12-19T23:19:58.207Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_tv_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 172,
-      "checkedAt": "2026-12-19T20:06:49.392Z"
+      "latencyMs": 286,
+      "checkedAt": "2026-12-19T23:19:58.386Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/and_tv_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 138,
-      "checkedAt": "2026-12-19T20:06:49.400Z"
+      "latencyMs": 321,
+      "checkedAt": "2026-12-19T23:19:58.422Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_entertainment/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 176,
-      "checkedAt": "2026-12-19T20:06:49.445Z"
+      "latencyMs": 290,
+      "checkedAt": "2026-12-19T23:19:58.444Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/toffee_movie/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 202,
-      "checkedAt": "2026-12-19T20:06:49.484Z"
+      "latencyMs": 279,
+      "checkedAt": "2026-12-19T23:19:58.463Z"
     },
     "https://mprod-cdn.toffeelive.com/live/match-1/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 212,
-      "checkedAt": "2026-12-19T20:06:49.489Z"
+      "latencyMs": 346,
+      "checkedAt": "2026-12-19T23:19:58.575Z"
     },
     "https://mprod-cdn.toffeelive.com/live/match-2/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 176,
-      "checkedAt": "2026-12-19T20:06:49.507Z"
+      "latencyMs": 323,
+      "checkedAt": "2026-12-19T23:19:58.627Z"
     },
     "https://mprod-cdn.toffeelive.com/live/match-3/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 176,
-      "checkedAt": "2026-12-19T20:06:49.506Z"
+      "latencyMs": 295,
+      "checkedAt": "2026-12-19T23:19:58.596Z"
     },
     "https://mprod-cdn.toffeelive.com/live/match-4/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 189,
-      "checkedAt": "2026-12-19T20:06:49.526Z"
-    },
-    "https://mprod-cdn.toffeelive.com/live/match-5/index.m3u8": {
-      "status": "offline",
-      "code": 0,
-      "latencyMs": 180,
-      "checkedAt": "2026-12-19T20:06:49.527Z"
+      "latencyMs": 296,
+      "checkedAt": "2026-12-19T23:19:58.647Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_sports_1_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 185,
-      "checkedAt": "2026-12-19T20:06:49.532Z"
+      "latencyMs": 301,
+      "checkedAt": "2026-12-19T23:19:58.619Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_sports_5_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 142,
-      "checkedAt": "2026-12-19T20:06:49.533Z"
+      "latencyMs": 288,
+      "checkedAt": "2026-12-19T23:19:58.649Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/ten_cricket/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 186,
-      "checkedAt": "2026-12-19T20:06:49.587Z"
+      "latencyMs": 301,
+      "checkedAt": "2026-12-19T23:19:58.676Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/euro_sports_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 148,
-      "checkedAt": "2026-12-19T20:06:49.594Z"
+      "latencyMs": 295,
+      "checkedAt": "2026-12-19T23:19:58.677Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_max_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 114,
-      "checkedAt": "2026-12-19T20:06:49.604Z"
+      "latencyMs": 307,
+      "checkedAt": "2026-12-19T23:19:58.727Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sony_max/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 110,
-      "checkedAt": "2026-12-19T20:06:49.604Z"
+      "latencyMs": 314,
+      "checkedAt": "2026-12-19T23:19:58.763Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonypix_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 131,
-      "checkedAt": "2026-12-19T20:06:49.632Z"
+      "latencyMs": 351,
+      "checkedAt": "2026-12-19T23:19:58.815Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_cafe_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 127,
-      "checkedAt": "2026-12-19T20:06:49.640Z"
+      "latencyMs": 320,
+      "checkedAt": "2026-12-19T23:19:58.853Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/b4u_movies/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 111,
-      "checkedAt": "2026-12-19T20:06:49.654Z"
+      "latencyMs": 281,
+      "checkedAt": "2026-12-19T23:19:58.813Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonymax_2/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 111,
-      "checkedAt": "2026-12-19T20:06:49.655Z"
+      "latencyMs": 301,
+      "checkedAt": "2026-12-19T23:19:58.855Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_bangla_cinema/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 82,
-      "checkedAt": "2026-12-19T20:06:49.668Z"
+      "latencyMs": 308,
+      "checkedAt": "2026-12-19T23:19:58.886Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_cinema_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 79,
-      "checkedAt": "2026-12-19T20:06:49.674Z"
+      "latencyMs": 304,
+      "checkedAt": "2026-12-19T23:19:58.903Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/andpicture_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 78,
-      "checkedAt": "2026-12-19T20:06:49.678Z"
+      "latencyMs": 285,
+      "checkedAt": "2026-12-19T23:19:58.982Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_bollywood/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 78,
-      "checkedAt": "2026-12-19T20:06:49.678Z"
+      "latencyMs": 285,
+      "checkedAt": "2026-12-19T23:19:58.983Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/zee_action/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 65,
-      "checkedAt": "2026-12-19T20:06:49.698Z"
+      "latencyMs": 281,
+      "checkedAt": "2026-12-19T23:19:59.011Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/cnn/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 68,
-      "checkedAt": "2026-12-19T20:06:49.709Z"
+      "latencyMs": 266,
+      "checkedAt": "2026-12-19T23:19:59.030Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/tlc_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 71,
-      "checkedAt": "2026-12-19T20:06:49.716Z"
+      "latencyMs": 274,
+      "checkedAt": "2026-12-19T23:19:59.068Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/tlc_sd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 69,
-      "checkedAt": "2026-12-19T20:06:49.715Z"
+      "latencyMs": 234,
+      "checkedAt": "2026-12-19T23:19:59.121Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/animal_planet_sd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 116,
-      "checkedAt": "2026-12-19T20:06:49.766Z"
+      "latencyMs": 220,
+      "checkedAt": "2026-12-19T23:19:59.122Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/animal_planet_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 82,
-      "checkedAt": "2026-12-19T20:06:49.732Z"
+      "latencyMs": 240,
+      "checkedAt": "2026-12-19T23:19:59.165Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonybbc_earth_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 115,
-      "checkedAt": "2026-12-19T20:06:49.777Z"
+      "latencyMs": 221,
+      "checkedAt": "2026-12-19T23:19:59.145Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/discovery_sd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 112,
-      "checkedAt": "2026-12-19T20:06:49.773Z"
+      "latencyMs": 240,
+      "checkedAt": "2026-12-19T23:19:59.193Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/discovery_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 114,
-      "checkedAt": "2026-12-19T20:06:49.781Z"
+      "latencyMs": 242,
+      "checkedAt": "2026-12-19T23:19:59.194Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/discovery_science/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 124,
-      "checkedAt": "2026-12-19T20:06:49.797Z"
+      "latencyMs": 245,
+      "checkedAt": "2026-12-19T23:19:59.205Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/discovery_turbo/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 245,
-      "checkedAt": "2026-12-19T20:06:49.939Z"
+      "latencyMs": 247,
+      "checkedAt": "2026-12-19T23:19:59.206Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/discovary_investigation_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 239,
-      "checkedAt": "2026-12-19T20:06:49.932Z"
+      "latencyMs": 383,
+      "checkedAt": "2026-12-19T23:19:59.395Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/cartoon_network_sd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 260,
-      "checkedAt": "2026-12-19T20:06:49.959Z"
+      "latencyMs": 398,
+      "checkedAt": "2026-12-19T23:19:59.426Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/cartoon_network_hd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 265,
-      "checkedAt": "2026-12-19T20:06:49.969Z"
+      "latencyMs": 412,
+      "checkedAt": "2026-12-19T23:19:59.479Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/discovery_kids/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 260,
-      "checkedAt": "2026-12-19T20:06:49.963Z"
+      "latencyMs": 433,
+      "checkedAt": "2026-12-19T23:19:59.521Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/pogo_sd/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:06:49.972Z"
+      "latencyMs": 420,
+      "checkedAt": "2026-12-19T23:19:59.507Z"
     },
     "https://bldcmprod-cdn.toffeelive.com/cdn/live/sonyyay/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 330,
-      "checkedAt": "2026-12-19T20:06:50.097Z"
+      "latencyMs": 428,
+      "checkedAt": "2026-12-19T23:19:59.539Z"
     },
     "https://tvsen7.aynaott.com/zY3hJ7pQ2vM5gD8s/index.m3u8?e=1784102508&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&ip=52.157.32.49&token=58eaaf823b8b124213229ac251f2efbc": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 950,
-      "checkedAt": "2026-12-19T20:06:50.605Z"
+      "latencyMs": 1029,
+      "checkedAt": "2026-12-19T23:19:59.915Z"
     },
     "https://tvsen6.aynaott.com/superlaliga/index.m3u8?e=1784102509&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b6e220b27addbd7e852fe6671bff5738": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:06:58.069Z"
+      "checkedAt": "2026-12-19T23:20:07.304Z"
     },
     "https://tvsen7.aynaott.com/Sports1/index.m3u8?e=1784102510&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&ip=52.157.32.49&token=3d148447575a06fa99eb4be6e5d9a318": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 923,
-      "checkedAt": "2026-12-19T20:06:50.597Z"
+      "latencyMs": 1050,
+      "checkedAt": "2026-12-19T23:20:00.032Z"
     },
     "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 275,
-      "checkedAt": "2026-12-19T20:06:49.953Z"
+      "latencyMs": 433,
+      "checkedAt": "2026-12-19T23:19:59.416Z"
     },
     "https://1nyaler.streamhostingcdn.top/stream/23/index.m3u8": {
       "status": "live",
       "code": 403,
-      "latencyMs": 760,
-      "checkedAt": "2026-12-19T20:06:51.088Z"
+      "latencyMs": 952,
+      "checkedAt": "2026-12-19T23:20:00.704Z"
     },
     "https://tvsen5.aynaott.com/willowhd/index.m3u8?e=1784102512&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7058af1b60fb3bcfd7f687bf5b7866aa": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1058,
-      "checkedAt": "2026-12-19T20:06:50.756Z"
+      "latencyMs": 1255,
+      "checkedAt": "2026-12-19T23:20:00.286Z"
     },
     "https://tvsen6.aynaott.com/zv68oqPDu7MZZwmHhRxt/index.m3u8?e=1784102512&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=968935df4fd0678de5d7fe392c0610d9": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1098,
-      "checkedAt": "2026-12-19T20:06:50.807Z"
+      "latencyMs": 1283,
+      "checkedAt": "2026-12-19T23:20:00.351Z"
     },
     "https://tvsen7.aynaott.com/foxsports2/index.m3u8?e=1784102513&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d99d64707b3804bb93d8e2a7dc7c2ec3": {
       "status": "live",
       "code": 403,
-      "latencyMs": 1006,
-      "checkedAt": "2026-12-19T20:06:51.817Z"
+      "latencyMs": 1248,
+      "checkedAt": "2026-12-19T23:20:01.614Z"
     },
     "https://d4ddgdmj1cvnm.cloudfront.net/scheduler/scheduleMaster/409.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 409,
-      "checkedAt": "2026-12-19T20:06:50.125Z"
+      "latencyMs": 559,
+      "checkedAt": "2026-12-19T23:19:59.681Z"
     },
     "https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 379,
-      "checkedAt": "2026-12-19T20:06:50.111Z"
+      "latencyMs": 490,
+      "checkedAt": "2026-12-19T23:19:59.635Z"
     },
     "https://tvsen6.aynaott.com/beinsports/index.m3u8?e=1784102515&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=67d5960a5b93b5cfcf562312b4627330": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1124,
-      "checkedAt": "2026-12-19T20:06:50.890Z"
+      "latencyMs": 1219,
+      "checkedAt": "2026-12-19T23:20:00.384Z"
     },
     "https://tvsen6.aynaott.com/SportsGrid/index.m3u8?e=1784102516&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=805223f37eb8e43994f002e68e736eea": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1129,
-      "checkedAt": "2026-12-19T20:06:50.902Z"
+      "latencyMs": 1227,
+      "checkedAt": "2026-12-19T23:20:00.420Z"
     },
     "https://streams2.sofast.tv/sofastplayout/WiseM3U8_1/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 522,
-      "checkedAt": "2026-12-19T20:06:50.299Z"
+      "latencyMs": 647,
+      "checkedAt": "2026-12-19T23:19:59.841Z"
     },
     "https://tvsen7.aynaott.com/tsn1/index.m3u8?e=1784102517&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=875a4be5959340b6ce790a1dcac84130": {
       "status": "live",
       "code": 403,
-      "latencyMs": 924,
-      "checkedAt": "2026-12-19T20:06:51.836Z"
+      "latencyMs": 1227,
+      "checkedAt": "2026-12-19T23:20:01.685Z"
     },
     "https://tvsen7.aynaott.com/tsn2/index.m3u8?e=1784102518&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7cba9240a1b91322266a3f7c57824bb3": {
       "status": "live",
       "code": 403,
-      "latencyMs": 1008,
-      "checkedAt": "2026-12-19T20:06:51.933Z"
+      "latencyMs": 1220,
+      "checkedAt": "2026-12-19T23:20:01.674Z"
     },
     "https://tvsen7.aynaott.com/tsn3/index.m3u8?e=1784102519&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7198307d4f6898a7cd02e15c336fa0ae": {
       "status": "live",
       "code": 403,
-      "latencyMs": 999,
-      "checkedAt": "2026-12-19T20:06:51.924Z"
+      "latencyMs": 1214,
+      "checkedAt": "2026-12-19T23:20:01.694Z"
     },
     "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 261,
-      "checkedAt": "2026-12-19T20:06:50.200Z"
+      "latencyMs": 397,
+      "checkedAt": "2026-12-19T23:19:59.813Z"
     },
     "https://tvsen6.aynaott.com/golfchannel/index.m3u8?e=1784102520&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b1b12d40a9966b3fbfc1653626e09f42": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1046,
-      "checkedAt": "2026-12-19T20:06:50.999Z"
+      "latencyMs": 1136,
+      "checkedAt": "2026-12-19T23:20:00.562Z"
     },
     "https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-mainstreammediafreesportsintl-rakuten/CDN/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 960,
-      "checkedAt": "2026-12-19T20:06:50.919Z"
+      "latencyMs": 1407,
+      "checkedAt": "2026-12-19T23:20:00.886Z"
     },
     "https://tvsen6.aynaott.com/nfl/index.m3u8?e=1784102521&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b788fb69852f06155761f8a22c9676c4": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1075,
-      "checkedAt": "2026-12-19T20:06:51.038Z"
+      "latencyMs": 1095,
+      "checkedAt": "2026-12-19T23:20:00.602Z"
     },
     "https://tvsen6.aynaott.com/talkSPORT/index.m3u8?e=1784102522&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a3506be66a1595e3d3572c6fc3547dc7": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1075,
-      "checkedAt": "2026-12-19T20:06:51.044Z"
+      "latencyMs": 1131,
+      "checkedAt": "2026-12-19T23:20:00.652Z"
     },
     "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 632,
-      "checkedAt": "2026-12-19T20:06:50.604Z"
+      "latencyMs": 707,
+      "checkedAt": "2026-12-19T23:20:00.246Z"
     },
     "https://tvsen6.aynaott.com/MarqueeSportsNetwork/index.m3u8?e=1784102523&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=93bce8c31c0b8ab66f85c4aa716baae0": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1056,
-      "checkedAt": "2026-12-19T20:06:51.153Z"
+      "latencyMs": 1134,
+      "checkedAt": "2026-12-19T23:20:00.769Z"
     },
     "https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1077,
-      "checkedAt": "2026-12-19T20:06:51.188Z"
+      "latencyMs": 1266,
+      "checkedAt": "2026-12-19T23:20:00.949Z"
     },
     "https://cdn-6.pishow.tv/live/13/master.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1004,
-      "checkedAt": "2026-12-19T20:06:51.129Z"
+      "latencyMs": 1243,
+      "checkedAt": "2026-12-19T23:20:01.056Z"
     },
     "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 980,
-      "checkedAt": "2026-12-19T20:06:51.180Z"
+      "latencyMs": 1288,
+      "checkedAt": "2026-12-19T23:20:01.129Z"
     },
     "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 396,
-      "checkedAt": "2026-12-19T20:06:50.695Z"
+      "latencyMs": 734,
+      "checkedAt": "2026-12-19T23:20:00.649Z"
     },
     "https://linear-599.frequency.stream/dist/stirr/599/hls/master/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 456,
-      "checkedAt": "2026-12-19T20:06:51.053Z"
+      "latencyMs": 701,
+      "checkedAt": "2026-12-19T23:20:00.733Z"
     },
     "https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/eea68b79-bfe2-451e-a227-d637a5b9548a/manifest.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 299,
-      "checkedAt": "2026-12-19T20:06:50.903Z"
+      "latencyMs": 488,
+      "checkedAt": "2026-12-19T23:20:00.735Z"
     },
     "https://tvsen5.aynaott.com/espn/index.m3u8?e=1784102528&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d701f3665e12964090ddd656a9a89c29": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1029,
-      "checkedAt": "2026-12-19T20:06:51.634Z"
+      "latencyMs": 1250,
+      "checkedAt": "2026-12-19T23:20:01.536Z"
     },
     "https://linear-493.frequency.stream/dist/glewedtv/493/hls/master/playlist.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 607,
-      "checkedAt": "2026-12-19T20:06:51.302Z"
+      "latencyMs": 586,
+      "checkedAt": "2026-12-19T23:20:00.937Z"
     },
     "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102529&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae32567acc583949116a1ea5f4410044": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1006,
-      "checkedAt": "2026-12-19T20:06:51.762Z"
+      "latencyMs": 1240,
+      "checkedAt": "2026-12-19T23:20:01.624Z"
     },
     "https://tvsen6.aynaott.com/btSport2/index.m3u8?e=1784102530&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=de4c666535fcd6f7a743880c028ac891": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:06:59.207Z"
+      "checkedAt": "2026-12-19T23:20:08.821Z"
     },
     "https://tvsen6.aynaott.com/KGdZEdA7qQ43dmPkgk1j/index.m3u8?e=1784102531&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d17e86aa2e6745043e84e0547d4fb69a": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 930,
-      "checkedAt": "2026-12-19T20:06:51.820Z"
+      "latencyMs": 1141,
+      "checkedAt": "2026-12-19T23:20:01.703Z"
     },
     "https://tvsen6.aynaott.com/tV8mB2zP7rX4kL1w/index.m3u8?e=1784102532&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=20448821bed8f397806d492c1b39da46": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:06:59.303Z"
+      "checkedAt": "2026-12-19T23:20:09.005Z"
     },
     "https://tvsen6.aynaott.com/EWDrV5QskgarZEUBb3pU/index.m3u8?e=1784102532&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3b9afdda2bd5332e8f49ed7dfa321a06": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 925,
-      "checkedAt": "2026-12-19T20:06:51.828Z"
+      "latencyMs": 1114,
+      "checkedAt": "2026-12-19T23:20:01.728Z"
     },
     "https://owrcovcrpy.gpcdn.net/bpk-tv/1710/output/1701.m3u8": {
       "status": "live",
       "code": 403,
-      "latencyMs": 1262,
-      "checkedAt": "2026-12-19T20:06:53.300Z"
+      "latencyMs": 865,
+      "checkedAt": "2026-12-19T23:20:02.731Z"
     },
     "https://tvsen6.aynaott.com/cdgr3tw6WoG7JyRnLbi0/index.m3u8?e=1784102534&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ff40b53535a0e90b724ac25ff41c590c": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 938,
-      "checkedAt": "2026-12-19T20:06:51.937Z"
+      "latencyMs": 1099,
+      "checkedAt": "2026-12-19T23:20:01.751Z"
     },
     "https://tvsen6.aynaott.com/YrVDF8gu/index.m3u8?e=1784102534&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=af07191085f18faa873302c2d8cdff28": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 900,
-      "checkedAt": "2026-12-19T20:06:51.938Z"
+      "latencyMs": 1048,
+      "checkedAt": "2026-12-19T23:20:01.752Z"
     },
     "https://tvsen6.aynaott.com/pF66Tkz0qFwP2aMMqHyt/index.m3u8?e=1784102535&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d1848b7fd84cef719a89b61f0f5704ee": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 939,
-      "checkedAt": "2026-12-19T20:06:51.983Z"
+      "latencyMs": 1026,
+      "checkedAt": "2026-12-19T23:20:01.759Z"
     },
     "https://tvsen6.aynaott.com/Wef2Vj67njeYGDqQNFB9/index.m3u8?e=1784102536&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=faa76e200f238010e464d45a3135f138": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 932,
-      "checkedAt": "2026-12-19T20:06:51.985Z"
+      "latencyMs": 1044,
+      "checkedAt": "2026-12-19T23:20:01.779Z"
     },
     "https://tvsen6.aynaott.com/bbcnews/index.m3u8?e=1784102536&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5e9078a7846dc502cd318c96824709e2": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 898,
-      "checkedAt": "2026-12-19T20:06:51.987Z"
+      "latencyMs": 1080,
+      "checkedAt": "2026-12-19T23:20:01.849Z"
     },
     "https://tvsen6.aynaott.com/cnn/index.m3u8?e=1784102537&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3d319d99045811bace569a7cc2885eb3": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 881,
-      "checkedAt": "2026-12-19T20:06:52.010Z"
+      "latencyMs": 944,
+      "checkedAt": "2026-12-19T23:20:01.830Z"
     },
     "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 184,
-      "checkedAt": "2026-12-19T20:06:51.337Z"
+      "latencyMs": 249,
+      "checkedAt": "2026-12-19T23:20:01.187Z"
     },
     "https://tvsen6.aynaott.com/euNaV2R5/index.m3u8?e=1784102538&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=889140eadf3be89eae9410f2da1b32c5": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 845,
-      "checkedAt": "2026-12-19T20:06:52.025Z"
+      "latencyMs": 925,
+      "checkedAt": "2026-12-19T23:20:01.875Z"
     },
     "https://tvsen6.aynaott.com/bloombergtv/index.m3u8?e=1784102539&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=f3fc3aaf7592e99b0e130d2c47373099": {
       "status": "live",
       "code": 200,
-      "latencyMs": 844,
-      "checkedAt": "2026-12-19T20:06:52.032Z"
+      "latencyMs": 864,
+      "checkedAt": "2026-12-19T23:20:01.920Z"
     },
     "https://tvsen6.aynaott.com/cnbc/index.m3u8?e=1784102539&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=79af8268c0330df2560ca626432a0d66": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 802,
-      "checkedAt": "2026-12-19T20:06:52.104Z"
+      "latencyMs": 865,
+      "checkedAt": "2026-12-19T23:20:01.994Z"
     },
     "https://tvsen6.aynaott.com/cp24/index.m3u8?e=1784102540&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1d0fe8aec5413766c44876cc752f4900": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 801,
-      "checkedAt": "2026-12-19T20:06:52.106Z"
+      "latencyMs": 815,
+      "checkedAt": "2026-12-19T23:20:02.002Z"
     },
     "https://tvsen6.aynaott.com/msnbc/index.m3u8?e=1784102541&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=68093cc976c69de22a5f01b8034edf41": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 805,
-      "checkedAt": "2026-12-19T20:06:52.142Z"
+      "latencyMs": 849,
+      "checkedAt": "2026-12-19T23:20:02.385Z"
     },
     "https://tvsen6.aynaott.com/AbcNews/index.m3u8?e=1784102541&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=52b8ba78cc6aa66f187f91e92fe8f52c": {
       "status": "live",
       "code": 200,
-      "latencyMs": 809,
-      "checkedAt": "2026-12-19T20:06:52.443Z"
+      "latencyMs": 824,
+      "checkedAt": "2026-12-19T23:20:02.438Z"
     },
     "https://content.uplynk.com/channel/ext/4413701bf5a1488db55b767f8ae9d4fa/kgo_24x7_news.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 344,
-      "checkedAt": "2026-12-19T20:06:52.106Z"
+      "latencyMs": 108,
+      "checkedAt": "2026-12-19T23:20:01.732Z"
     },
     "https://tvsen5.aynaott.com/skynews/index.m3u8?e=1784102543&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=adcd9273f21cb19a982ad314a5367a29": {
       "status": "live",
       "code": 200,
-      "latencyMs": 821,
-      "checkedAt": "2026-12-19T20:06:52.638Z"
+      "latencyMs": 823,
+      "checkedAt": "2026-12-19T23:20:02.497Z"
     },
     "https://tvsen7.aynaott.com/lifetime/index.m3u8?e=1784102543&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=337f2f905c6a6c7884636d4b7919562d": {
       "status": "live",
       "code": 403,
-      "latencyMs": 263,
-      "checkedAt": "2026-12-19T20:06:52.349Z"
+      "latencyMs": 268,
+      "checkedAt": "2026-12-19T23:20:02.221Z"
     },
     "https://cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil:BEKPRIMEeast.smil/playlist.m3u8": {
       "status": "offline",
       "code": 421,
-      "latencyMs": 868,
-      "checkedAt": "2026-12-19T20:06:52.696Z"
+      "latencyMs": 756,
+      "checkedAt": "2026-12-19T23:20:02.450Z"
     },
     "https://tvsen6.aynaott.com/xfJ3PuYS/index.m3u8?e=1784102545&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=dbc117649b51bf27bb2048647c01a038": {
       "status": "live",
       "code": 200,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:06:52.639Z"
+      "latencyMs": 832,
+      "checkedAt": "2026-12-19T23:20:02.535Z"
     },
     "https://tvsen6.aynaott.com/fox5/index.m3u8?e=1784102545&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=664911dcae498c56f125594ce7372f6f": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 813,
-      "checkedAt": "2026-12-19T20:06:52.737Z"
+      "latencyMs": 877,
+      "checkedAt": "2026-12-19T23:20:02.605Z"
     },
     "https://tvsen6.aynaott.com/foxbusiness/index.m3u8?e=1784102546&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=cac9ac4bc54a6e48978f2fae429de506": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 844,
-      "checkedAt": "2026-12-19T20:06:52.777Z"
+      "latencyMs": 874,
+      "checkedAt": "2026-12-19T23:20:02.606Z"
     },
     "https://247wlive.foxweather.com/stream/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 232,
-      "checkedAt": "2026-12-19T20:06:52.169Z"
+      "latencyMs": 223,
+      "checkedAt": "2026-12-19T23:20:01.974Z"
     },
     "https://tv-trtworld.medya.trt.com.tr/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 354,
-      "checkedAt": "2026-12-19T20:06:52.292Z"
+      "latencyMs": 349,
+      "checkedAt": "2026-12-19T23:20:02.101Z"
     },
     "https://mediaserver.abnvideos.com/streams/abnurdu.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 111,
-      "checkedAt": "2026-12-19T20:06:52.094Z"
+      "latencyMs": 210,
+      "checkedAt": "2026-12-19T23:20:01.969Z"
     },
     "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 153,
-      "checkedAt": "2026-12-19T20:06:52.138Z"
+      "latencyMs": 792,
+      "checkedAt": "2026-12-19T23:20:02.571Z"
     },
     "https://tvsen6.aynaott.com/TheWeatherChannel/index.m3u8?e=1784102549&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c4aa612a94336a51a339dd5c52d6242d": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:00.388Z"
+      "latencyMs": 4202,
+      "checkedAt": "2026-12-19T23:20:10.234Z"
     },
     "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 718,
-      "checkedAt": "2026-12-19T20:06:52.728Z"
+      "latencyMs": 599,
+      "checkedAt": "2026-12-19T23:20:02.449Z"
     },
     "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 386,
-      "checkedAt": "2026-12-19T20:06:52.411Z"
+      "latencyMs": 513,
+      "checkedAt": "2026-12-19T23:20:02.388Z"
     },
     "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 312,
-      "checkedAt": "2026-12-19T20:06:52.344Z"
+      "latencyMs": 239,
+      "checkedAt": "2026-12-19T23:20:02.159Z"
     },
     "https://tvsen7.aynaott.com/eQbvBDhUkVuCovH2bT66/index.m3u8?e=1784102551&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=0bd05d2925ab60f042d2623d5acb29de": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1042,
-      "checkedAt": "2026-12-19T20:06:53.136Z"
+      "latencyMs": 966,
+      "checkedAt": "2026-12-19T23:20:02.935Z"
     },
     "https://live.presstv.ir/hls/presstv_5_482/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 155,
-      "checkedAt": "2026-12-19T20:06:55.017Z"
+      "latencyMs": 140,
+      "checkedAt": "2026-12-19T23:20:04.106Z"
     },
     "http://awaazindia.livebox.co.in/AwaazIndaTVhls/Live.m3u8": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 734,
-      "checkedAt": "2026-12-19T20:06:52.840Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 688,
+      "checkedAt": "2026-12-19T23:20:02.682Z"
     },
     "https://tvsen6.aynaott.com/faGd3tuq/index.m3u8?e=1784102553&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=8133079644fb0609090a409e519aaa73": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 1146,
-      "checkedAt": "2026-12-19T20:06:53.252Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 1058,
+      "checkedAt": "2026-12-19T23:20:03.060Z"
     },
     "https://tvsen7.aynaott.com/HindiKhabar/index.m3u8?e=1784102554&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=815bee841efa174fe7bce8b61da9833e": {
       "status": "live",
       "code": 403,
-      "latencyMs": 263,
-      "checkedAt": "2026-12-19T20:06:52.669Z"
+      "latencyMs": 268,
+      "checkedAt": "2026-12-19T23:20:02.634Z"
     },
     "https://feeds.intoday.in/hltapps/api/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1463,
-      "checkedAt": "2026-12-19T20:06:53.605Z"
+      "latencyMs": 337,
+      "checkedAt": "2026-12-19T23:20:02.496Z"
     },
     "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8?e=1784102555&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=48799eef4dce6bc5c63337d0e5a2312c": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 1145,
-      "checkedAt": "2026-12-19T20:06:53.314Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 1012,
+      "checkedAt": "2026-12-19T23:20:03.233Z"
     },
     "https://tvsen6.aynaott.com/WZUs6gAU/index.m3u8?e=1784102556&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=49ac20f3ecb8e9577b16afd7195615fa": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1015,
-      "checkedAt": "2026-12-19T20:06:53.307Z"
+      "latencyMs": 842,
+      "checkedAt": "2026-12-19T23:20:03.227Z"
     },
     "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6cd2f649739a45ca9de1daf81cc7d0f2/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 419,
-      "checkedAt": "2026-12-19T20:06:52.763Z"
+      "latencyMs": 367,
+      "checkedAt": "2026-12-19T23:20:02.755Z"
     },
     "https://tvsen6.aynaott.com/da6WMXAk/index.m3u8?e=1784102557&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=11c7f2ed16c910de7308032faaf7a7ec": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 989,
-      "checkedAt": "2026-12-19T20:06:53.338Z"
+      "latencyMs": 896,
+      "checkedAt": "2026-12-19T23:20:03.334Z"
     },
     "https://tvsen6.aynaott.com/H5aeGVSj/index.m3u8?e=1784102558&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d854e648379933601524b35077263247": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1057,
-      "checkedAt": "2026-12-19T20:06:53.468Z"
+      "latencyMs": 875,
+      "checkedAt": "2026-12-19T23:20:03.324Z"
     },
     "https://tvsen6.aynaott.com/FNHpYvGZ7FkCE10PwTHm/index.m3u8?e=1784102558&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1b6ef0107d8addd36bcab3ca1175877a": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1072,
-      "checkedAt": "2026-12-19T20:06:53.515Z"
+      "latencyMs": 891,
+      "checkedAt": "2026-12-19T23:20:03.341Z"
     },
     "https://tvsen5.aynaott.com/JHPxHAWonztVucyc4GzF/index.m3u8?e=1784102559&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d26add1c49d848c9199b708427134979": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 890,
-      "checkedAt": "2026-12-19T20:06:53.528Z"
+      "latencyMs": 861,
+      "checkedAt": "2026-12-19T23:20:03.357Z"
     },
     "https://tvsen5.aynaott.com/banglavision/index.m3u8?e=1784102560&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ddcd867c4b5ff4b8041ee4e513423464": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 927,
-      "checkedAt": "2026-12-19T20:06:53.566Z"
+      "latencyMs": 893,
+      "checkedAt": "2026-12-19T23:20:03.391Z"
     },
     "https://tvsen5.aynaott.com/RtvHD/index.m3u8?e=1784102560&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=341d28b0504fc6b2cb3fd78fafa0a854": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 907,
-      "checkedAt": "2026-12-19T20:06:53.576Z"
+      "latencyMs": 859,
+      "checkedAt": "2026-12-19T23:20:03.394Z"
     },
     "https://tvsen5.aynaott.com/atnbangla/index.m3u8?e=1784102561&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a4c195d9bcdfa5daa8df1dfd6b28455b": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 877,
-      "checkedAt": "2026-12-19T20:06:53.573Z"
+      "latencyMs": 843,
+      "checkedAt": "2026-12-19T23:20:03.414Z"
     },
     "https://tvsen6.aynaott.com/y4mEVZNAbeNWTbd6Z2Pw/index.m3u8?e=1784102562&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7e70b215021d5b63d625a677bec65a1d": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 855,
-      "checkedAt": "2026-12-19T20:06:53.583Z"
+      "latencyMs": 827,
+      "checkedAt": "2026-12-19T23:20:03.432Z"
     },
     "https://tvsen5.aynaott.com/maasrangatv/index.m3u8?e=1784102562&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2044540ee613d44b1175f2885b2ab1ee": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 847,
-      "checkedAt": "2026-12-19T20:06:53.584Z"
+      "latencyMs": 850,
+      "checkedAt": "2026-12-19T23:20:03.456Z"
     },
     "https://tvsen5.aynaott.com/tK2BNdfsdfsdf/index.m3u8?e=1784102563&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=89a6bfdee0a7ecb358080b2c44f18b41": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 839,
-      "checkedAt": "2026-12-19T20:06:53.602Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 862,
+      "checkedAt": "2026-12-19T23:20:03.496Z"
     },
     "https://tvsen6.aynaott.com/fbgZV3X17hwWcyfZ4pdb/index.m3u8?e=1784102563&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b5e80a73380863be907284374bdb2bda": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 856,
-      "checkedAt": "2026-12-19T20:06:53.633Z"
+      "latencyMs": 843,
+      "checkedAt": "2026-12-19T23:20:03.498Z"
     },
     "https://tvsen6.aynaott.com/rELXiuUXqbgzPb06Npom/index.m3u8?e=1784102564&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ed25297bf867135d78cb6ad3e1c2b495": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 808,
-      "checkedAt": "2026-12-19T20:06:53.648Z"
+      "latencyMs": 835,
+      "checkedAt": "2026-12-19T23:20:03.517Z"
     },
     "https://tvsen6.aynaott.com/pKb5k6NnzxsKpWUs6E8M/index.m3u8?e=1784102565&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e4293f68c5bc8aa8e6ac3e088ca754f4": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:06:53.939Z"
+      "latencyMs": 829,
+      "checkedAt": "2026-12-19T23:20:03.560Z"
     },
     "https://tvsen5.aynaott.com/Ravc7gPCZpxk/index.m3u8?e=1784102565&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36497099fc726a799b13d41016259efc": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:01.653Z"
+      "checkedAt": "2026-12-19T23:20:11.156Z"
     },
     "https://tvsen6.aynaott.com/kajlsd57jnkdf/index.m3u8?e=1784102566&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=de9d33cfd8daf9a7f2e56a88534d0548": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 810,
-      "checkedAt": "2026-12-19T20:06:54.110Z"
+      "latencyMs": 828,
+      "checkedAt": "2026-12-19T23:20:03.763Z"
     },
     "https://tvsen7.aynaott.com/ibtvusa/index.m3u8?e=1784102566&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3bc7a2a5fe20a69e8fadc40261b2cbba": {
       "status": "live",
       "code": 403,
-      "latencyMs": 847,
-      "checkedAt": "2026-12-19T20:06:55.003Z"
+      "latencyMs": 892,
+      "checkedAt": "2026-12-19T23:20:04.787Z"
     },
     "https://tvsen5.aynaott.com/6xyZ3N4oHv2KBJdB6W4p/index.fmp4.m3u8?token=26849003e1fe1bed0b0c40f6d3be853eb9a2b4f7-6a6a5971089a426fc1829aad7d929e8a-1784095967-1784095067&remote=no_check_ip": {
       "status": "live",
       "code": 200,
-      "latencyMs": 865,
-      "checkedAt": "2026-12-19T20:06:54.179Z"
+      "latencyMs": 834,
+      "checkedAt": "2026-12-19T23:20:04.061Z"
     },
     "https://tvsen7.aynaott.com/MadaniTV/index.m3u8?e=1784102568&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=53ed67e964fe885411421a49f01856fb": {
       "status": "live",
       "code": 403,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:06:53.867Z"
+      "latencyMs": 267,
+      "checkedAt": "2026-12-19T23:20:03.769Z"
     },
     "https://tvsen7.aynaott.com/xM9hpJpqLqs83ZrvkeBG/index.m3u8?e=1784102568&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=90ea05f54cbc7e469d26591ca7a526e4": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 799,
-      "checkedAt": "2026-12-19T20:06:54.267Z"
+      "latencyMs": 821,
+      "checkedAt": "2026-12-19T23:20:04.145Z"
     },
     "https://tvsen6.aynaott.com/39ee93nUbCCmm5LsyD4t/index.m3u8?e=1784102569&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=fb1f6e0c49c7406611ea2bbd605ed275": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 808,
-      "checkedAt": "2026-12-19T20:06:54.323Z"
+      "latencyMs": 824,
+      "checkedAt": "2026-12-19T23:20:04.158Z"
     },
     "https://tvsen6.aynaott.com/ryFkXfd1a4CQ7mMdc820/index.m3u8?e=1784102570&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=78b23c868a34420397be9c985d04db9b": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:06:54.332Z"
+      "latencyMs": 846,
+      "checkedAt": "2026-12-19T23:20:04.187Z"
     },
     "https://tvsen6.aynaott.com/1d3uG9VCgrR9DRtWZM57/index.m3u8?e=1784102570&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=04a0e9e55654c1f01a51941732d5fe10": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 802,
-      "checkedAt": "2026-12-19T20:06:54.369Z"
+      "latencyMs": 833,
+      "checkedAt": "2026-12-19T23:20:04.190Z"
     },
     "https://tvsen6.aynaott.com/AkyX5dunzju4cpo26dr7/index.m3u8?e=1784102571&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=8b1f5c5cb085762a45bd961bb900f98a": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:06:54.377Z"
+      "latencyMs": 827,
+      "checkedAt": "2026-12-19T23:20:04.218Z"
     },
     "https://tvsen6.aynaott.com/Epm7WrFa/index.m3u8?e=1784102571&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=61db2452abffc778eb75333c98c136a2": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:06:54.380Z"
+      "latencyMs": 830,
+      "checkedAt": "2026-12-19T23:20:04.224Z"
     },
     "https://tvsen6.aynaott.com/N8Xbo5vdwVU6sF43RsW0/index.m3u8?e=1784102572&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e11a2b199c36c7359982e55ec018196d": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 839,
-      "checkedAt": "2026-12-19T20:06:54.422Z"
+      "latencyMs": 825,
+      "checkedAt": "2026-12-19T23:20:04.239Z"
     },
     "https://tvsen6.aynaott.com/y0q9eFAuquAtvTxRzUHq/index.m3u8?e=1784102573&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3b36e6e9d0ee3e8ec8ddd9a8c61acf71": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 840,
-      "checkedAt": "2026-12-19T20:06:54.424Z"
+      "latencyMs": 824,
+      "checkedAt": "2026-12-19T23:20:04.256Z"
     },
     "https://tvsen6.aynaott.com/XMpHaEf0ANBhv8w6NWR7/index.m3u8?e=1784102573&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ae3f9c12e1d065b5ae78d27fb2e192fc": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 875,
-      "checkedAt": "2026-12-19T20:06:54.477Z"
+      "latencyMs": 807,
+      "checkedAt": "2026-12-19T23:20:04.263Z"
     },
     "https://tvsen6.aynaott.com/LeUAm4F1iixYns3s3Non/index.m3u8?e=1784102574&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ca7c19dec6024bf61b0aa2c509cf45df": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 866,
-      "checkedAt": "2026-12-19T20:06:54.471Z"
+      "latencyMs": 806,
+      "checkedAt": "2026-12-19T23:20:04.302Z"
     },
     "https://tvsen6.aynaott.com/AQLYTPfXtjm5x7zj7AsM/index.m3u8?e=1784102574&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c77a7f71fb9c8690eec45bed699ba960": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:02.034Z"
+      "latencyMs": 4201,
+      "checkedAt": "2026-12-19T23:20:11.900Z"
     },
     "https://tvsen6.aynaott.com/opREbXLqJ2HFYPCXTJBa/index.m3u8?e=1784102575&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c85b53f4cee30af4a19d4b9ad0cd60c7": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:02.049Z"
+      "latencyMs": 4200,
+      "checkedAt": "2026-12-19T23:20:11.921Z"
     },
     "https://tvsen6.aynaott.com/TjGR1GcxKetHNVcMVxbq/index.m3u8?e=1784102576&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=901c0ca2f1ba54041a543dce43641c12": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 805,
-      "checkedAt": "2026-12-19T20:06:54.672Z"
+      "latencyMs": 818,
+      "checkedAt": "2026-12-19T23:20:04.378Z"
     },
     "https://vods2.aynaott.com/gseriesDrama/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 818,
-      "checkedAt": "2026-12-19T20:06:54.757Z"
+      "latencyMs": 851,
+      "checkedAt": "2026-12-19T23:20:04.614Z"
     },
     "https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI/chsukoff.stream/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 192,
-      "checkedAt": "2026-12-19T20:06:54.302Z"
+      "latencyMs": 378,
+      "checkedAt": "2026-12-19T23:20:04.147Z"
     },
     "https://tvsen6.aynaott.com/cLuA3hJR/index.m3u8?e=1784102578&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=57bcdefd396bd85d72461ff29cbde00d": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:02.581Z"
+      "checkedAt": "2026-12-19T23:20:12.462Z"
     },
     "https://5dd3981940faa.streamlock.net:443/thikanatv/thikanatv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 2106,
-      "checkedAt": "2026-12-19T20:06:56.373Z"
+      "latencyMs": 1209,
+      "checkedAt": "2026-12-19T23:20:05.315Z"
     },
     "https://tvsen5.aynaott.com/cartoonnetwork/index.m3u8?e=1784102579&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=9563d33da06516fd262e9156a110a8d8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 849,
-      "checkedAt": "2026-12-19T20:06:55.151Z"
+      "latencyMs": 827,
+      "checkedAt": "2026-12-19T23:20:04.972Z"
     },
     "https://tvsen7.aynaott.com/disneyjr/index.m3u8?e=1784102580&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6a87c2e077df270ccd0de2c2e611177c": {
       "status": "live",
       "code": 403,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:06:55.417Z"
+      "latencyMs": 267,
+      "checkedAt": "2026-12-19T23:20:05.242Z"
     },
     "https://tvsen5.aynaott.com/nicktoons/index.m3u8?e=1784102580&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=8eaa14af29c832e9b2b22399a5dfd762": {
       "status": "live",
       "code": 200,
-      "latencyMs": 834,
-      "checkedAt": "2026-12-19T20:06:55.166Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-19T23:20:04.980Z"
     },
     "https://tvsen5.aynaott.com/nickjr/index.m3u8?e=1784102581&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1a9cf0bc5e79f08de29d345545216d31": {
       "status": "live",
       "code": 200,
-      "latencyMs": 811,
-      "checkedAt": "2026-12-19T20:06:55.180Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-19T23:20:05.009Z"
     },
     "https://tvsen5.aynaott.com/discoveryfamily/index.m3u8?e=1784102581&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7551ec4daacd3d773ab2a992615f1f6c": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 808,
-      "checkedAt": "2026-12-19T20:06:55.185Z"
+      "latencyMs": 835,
+      "checkedAt": "2026-12-19T23:20:05.025Z"
     },
     "https://tvsen7.aynaott.com/disney/index.m3u8?e=1784102582&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a212272f110a3334f0ef1dab82346a2c": {
       "status": "live",
       "code": 403,
-      "latencyMs": 815,
-      "checkedAt": "2026-12-19T20:06:56.006Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-19T23:20:05.850Z"
     },
     "https://tvsen5.aynaott.com/disneyxd/index.m3u8?e=1784102583&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ef40738201244a8d2cd440ce648b5fc6": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:02.824Z"
+      "latencyMs": 4201,
+      "checkedAt": "2026-12-19T23:20:12.626Z"
     },
     "https://tvsen5.aynaott.com/familyjr/index.m3u8?e=1784102583&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=f07cdf73f07a49d18a334d98b734ddf4": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4202,
-      "checkedAt": "2026-12-19T20:07:02.826Z"
+      "latencyMs": 4200,
+      "checkedAt": "2026-12-19T23:20:12.639Z"
     },
     "https://tvsen7.aynaott.com/nicklodean/index.m3u8?e=1784102584&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=81eb7a6fadc0212e5a961b40ee037c49": {
       "status": "live",
       "code": 403,
-      "latencyMs": 881,
-      "checkedAt": "2026-12-19T20:06:55.618Z"
+      "latencyMs": 827,
+      "checkedAt": "2026-12-19T23:20:05.352Z"
     },
     "https://tvsen7.aynaott.com/teennick/index.m3u8?e=1784102584&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=d43b3bb62ef7f77b2a1199b0cbd11f74": {
       "status": "live",
       "code": 403,
-      "latencyMs": 801,
-      "checkedAt": "2026-12-19T20:06:56.099Z"
+      "latencyMs": 816,
+      "checkedAt": "2026-12-19T23:20:05.901Z"
     },
     "https://cdn.mycloudstream.io/hls/live/broadcast/nro19k2h/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 299,
-      "checkedAt": "2026-12-19T20:06:54.971Z"
+      "latencyMs": 234,
+      "checkedAt": "2026-12-19T23:20:04.536Z"
     },
     "https://newidco-kidspangtv-1-us.roku.wurl.tv/playlist.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 59,
-      "checkedAt": "2026-12-19T20:06:54.995Z"
+      "latencyMs": 100,
+      "checkedAt": "2026-12-19T23:20:04.575Z"
     },
     "https://s.emisoras.tv:8081/diostevekids/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 76,
-      "checkedAt": "2026-12-19T20:06:55.047Z"
+      "latencyMs": 82,
+      "checkedAt": "2026-12-19T23:20:04.619Z"
     },
     "https://tvsen6.aynaott.com/MoonbugKids/index.m3u8?e=1784102587&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=bb483e4de44847e04d2d1fbbf8098cd7": {
       "status": "live",
       "code": 200,
-      "latencyMs": 266,
-      "checkedAt": "2026-12-19T20:06:55.261Z"
+      "latencyMs": 826,
+      "checkedAt": "2026-12-19T23:20:05.401Z"
     },
     "https://tvsen6.aynaott.com/3abnkids/index.m3u8?e=1784102588&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3a88dd05abf3d2a88da7c3754b99c5e6": {
       "status": "live",
       "code": 200,
-      "latencyMs": 824,
-      "checkedAt": "2026-12-19T20:06:55.827Z"
+      "latencyMs": 817,
+      "checkedAt": "2026-12-19T23:20:05.431Z"
     },
     "https://2-fss-2.streamhoster.com/pl_140/amlst:200914-1298290/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 290,
-      "checkedAt": "2026-12-19T20:06:55.307Z"
+      "latencyMs": 179,
+      "checkedAt": "2026-12-19T23:20:04.798Z"
     },
     "https://live20.bozztv.com/giatvplayout7/giatv-209611/index.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 44,
-      "checkedAt": "2026-12-19T20:06:55.223Z"
+      "latencyMs": 61,
+      "checkedAt": "2026-12-19T23:20:04.961Z"
     },
     "https://tvsen6.aynaott.com/Network10/index.m3u8?e=1784102589&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ce8f95de4868ba48e754638e36f90109": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 801,
-      "checkedAt": "2026-12-19T20:06:55.952Z"
+      "latencyMs": 832,
+      "checkedAt": "2026-12-19T23:20:05.630Z"
     },
     "https://tvsen6.aynaott.com/9X_Tashan/index.m3u8?e=1784102590&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c021d7a607b33144aa5b0b83089b0fb5": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 800,
-      "checkedAt": "2026-12-19T20:06:55.966Z"
+      "latencyMs": 807,
+      "checkedAt": "2026-12-19T23:20:05.768Z"
     },
     "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8?e=1784102591&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=6ff3e5a92d4d71f3fc281780d3831c05": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 810,
-      "checkedAt": "2026-12-19T20:06:55.990Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 829,
+      "checkedAt": "2026-12-19T23:20:05.801Z"
     },
     "https://cdn-2.pishow.tv/live/226/master.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 632,
-      "checkedAt": "2026-12-19T20:06:55.817Z"
+      "latencyMs": 633,
+      "checkedAt": "2026-12-19T23:20:05.613Z"
     },
     "https://tvsen6.aynaott.com/hKrngve2/index.m3u8?e=1784102592&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c2995b4981869497cd8659e3a739f2d1": {
       "status": "live",
       "code": 200,
-      "latencyMs": 815,
-      "checkedAt": "2026-12-19T20:06:56.038Z"
+      "latencyMs": 842,
+      "checkedAt": "2026-12-19T23:20:05.852Z"
     },
     "https://tvsen6.aynaott.com/FsD43fcG/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5da1770fba3540984206a834fafb382a": {
       "status": "live",
       "code": 200,
-      "latencyMs": 811,
-      "checkedAt": "2026-12-19T20:06:56.072Z"
+      "latencyMs": 808,
+      "checkedAt": "2026-12-19T23:20:05.833Z"
     },
     "https://tvsen6.aynaott.com/55xNrLdf/index.m3u8?e=1784102593&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=bdf9e0d52656d2f220337254a719a208": {
       "status": "live",
       "code": 200,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:06:56.111Z"
+      "latencyMs": 266,
+      "checkedAt": "2026-12-19T23:20:05.508Z"
     },
     "https://tvsen6.aynaott.com/U8SSRsqP/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e51e1a1419a8e13a78b319b915184125": {
       "status": "live",
       "code": 200,
-      "latencyMs": 805,
-      "checkedAt": "2026-12-19T20:06:56.222Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-19T23:20:06.137Z"
     },
     "https://tvsen6.aynaott.com/uS9QwrbB/index.m3u8?e=1784102594&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1f2a210560b673b66b0d398f2d6fc2fd": {
       "status": "live",
       "code": 200,
-      "latencyMs": 265,
-      "checkedAt": "2026-12-19T20:06:55.883Z"
+      "latencyMs": 819,
+      "checkedAt": "2026-12-19T23:20:06.171Z"
     },
     "https://tvsen6.aynaott.com/D3NDt6gn/index.m3u8?e=1784102595&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2347b8a1b6f0ba558b12440528ea38a5": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 266,
-      "checkedAt": "2026-12-19T20:06:56.083Z"
+      "latencyMs": 270,
+      "checkedAt": "2026-12-19T23:20:05.671Z"
     },
     "https://tvsen6.aynaott.com/3PjZZahm/index.m3u8?e=1784102596&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=92ddc6a5821e135aef133dbd8b8b6fc7": {
       "status": "live",
       "code": 200,
-      "latencyMs": 805,
-      "checkedAt": "2026-12-19T20:06:56.632Z"
+      "latencyMs": 843,
+      "checkedAt": "2026-12-19T23:20:06.274Z"
     },
     "https://tvsen7.aynaott.com/TaazaTV/index.m3u8?e=1784102596&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=494643e330e44e6ef06dc35ccda0ac7c": {
       "status": "live",
       "code": 403,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:06:56.412Z"
+      "latencyMs": 807,
+      "checkedAt": "2026-12-19T23:20:06.526Z"
     },
     "https://tvsen6.aynaott.com/a2cKGQtB/index.m3u8?e=1784102597&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=18f202477e23fba0f1d6d5e94ac5c4f3": {
       "status": "live",
       "code": 200,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:06:56.756Z"
+      "latencyMs": 815,
+      "checkedAt": "2026-12-19T23:20:06.323Z"
     },
     "https://vods2.aynaott.com/hindimovies/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 811,
-      "checkedAt": "2026-12-19T20:06:56.777Z"
+      "latencyMs": 836,
+      "checkedAt": "2026-12-19T23:20:06.449Z"
     },
     "https://tvsen6.aynaott.com/vhu6qz5Nsd/index.m3u8?e=1784102598&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a7992b8a768b673dd9befef8df89c6e8": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 806,
-      "checkedAt": "2026-12-19T20:06:56.796Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 815,
+      "checkedAt": "2026-12-19T23:20:06.445Z"
     },
     "https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 2099,
-      "checkedAt": "2026-12-19T20:06:58.105Z"
+      "latencyMs": 2012,
+      "checkedAt": "2026-12-19T23:20:07.683Z"
     },
     "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 759,
-      "checkedAt": "2026-12-19T20:06:56.797Z"
+      "latencyMs": 2156,
+      "checkedAt": "2026-12-19T23:20:07.924Z"
     },
     "https://autentic-adventure-earth-1-eu.rakuten.wurl.tv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 405,
-      "checkedAt": "2026-12-19T20:06:56.477Z"
+      "latencyMs": 267,
+      "checkedAt": "2026-12-19T23:20:06.068Z"
     },
     "https://reflect-vod-cmac.cablecast.tv/live-11/live/stream-2/live.m3u8": {
       "status": "live",
       "code": 403,
-      "latencyMs": 1064,
-      "checkedAt": "2026-12-19T20:06:57.586Z"
+      "latencyMs": 674,
+      "checkedAt": "2026-12-19T23:20:06.801Z"
     },
     "https://tvsen6.aynaott.com/cgtnDocumentary/index.m3u8?e=1784102601&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=e219182793529f01b10009fa276c071e": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:04.499Z"
+      "checkedAt": "2026-12-19T23:20:14.251Z"
     },
     "https://korhls.persiana.live/hls/stream.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 674,
-      "checkedAt": "2026-12-19T20:06:56.785Z"
+      "latencyMs": 614,
+      "checkedAt": "2026-12-19T23:20:06.466Z"
     },
     "https://aenetworks-worldwartv-rakuten.amagi.tv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 662,
-      "checkedAt": "2026-12-19T20:06:56.884Z"
+      "latencyMs": 782,
+      "checkedAt": "2026-12-19T23:20:06.683Z"
     },
     "https://tvsen6.aynaott.com/axs/index.m3u8?e=1784102603&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5b48c4a7bd1890ccb2bba27e4471f1db": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1158,
-      "checkedAt": "2026-12-19T20:06:57.531Z"
+      "latencyMs": 1377,
+      "checkedAt": "2026-12-19T23:20:07.445Z"
     },
     "https://amg00861-amg00861c10-rakuten-uk-3152.playouts.now.amagi.tv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 504,
-      "checkedAt": "2026-12-19T20:06:56.916Z"
+      "latencyMs": 801,
+      "checkedAt": "2026-12-19T23:20:06.938Z"
     },
     "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1713,
-      "checkedAt": "2026-12-19T20:06:58.190Z"
+      "latencyMs": 2266,
+      "checkedAt": "2026-12-19T23:20:08.437Z"
     },
     "https://streams2.sofast.tv/sofastplayout/32eb332e-f644-46e5-ad91-e55ad80d14f7_0_HLS/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1138,
-      "checkedAt": "2026-12-19T20:06:57.724Z"
+      "latencyMs": 956,
+      "checkedAt": "2026-12-19T23:20:07.230Z"
     },
     "https://streams2.sofast.tv/sofastplayout/33c31ac4-51fa-46ae-afd0-0d1fe5e60a80_0_HLS/master.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1100,
-      "checkedAt": "2026-12-19T20:06:57.732Z"
+      "latencyMs": 946,
+      "checkedAt": "2026-12-19T23:20:07.269Z"
     },
     "https://ptravelhls.persiana.live/hls/stream.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1071,
-      "checkedAt": "2026-12-19T20:06:57.827Z"
+      "latencyMs": 1065,
+      "checkedAt": "2026-12-19T23:20:07.510Z"
     },
     "https://27c980761ff9437d929e64647afe183a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_TravelXP/playlist.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 864,
-      "checkedAt": "2026-12-19T20:06:57.641Z"
+      "latencyMs": 868,
+      "checkedAt": "2026-12-19T23:20:07.317Z"
     },
     "https://tvsen6.aynaott.com/travelxp/index.m3u8?e=1784102608&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=2d204479cea4c71c2290102ae4d75ea1": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1596,
-      "checkedAt": "2026-12-19T20:06:58.381Z"
+      "latencyMs": 1660,
+      "checkedAt": "2026-12-19T23:20:08.126Z"
     },
     "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1593,
-      "checkedAt": "2026-12-19T20:06:58.389Z"
+      "latencyMs": 1756,
+      "checkedAt": "2026-12-19T23:20:08.282Z"
     },
     "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1018,
-      "checkedAt": "2026-12-19T20:06:57.815Z"
+      "latencyMs": 1119,
+      "checkedAt": "2026-12-19T23:20:07.802Z"
     },
     "https://tvsen6.aynaott.com/mtv/index.m3u8?e=1784102610&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b99f4b905260714794250d1410a936a2": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1675,
-      "checkedAt": "2026-12-19T20:06:58.559Z"
+      "latencyMs": 1819,
+      "checkedAt": "2026-12-19T23:20:08.620Z"
     },
     "https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 1104,
-      "checkedAt": "2026-12-19T20:06:58.020Z"
+      "latencyMs": 1030,
+      "checkedAt": "2026-12-19T23:20:07.968Z"
     },
     "https://tvsen6.aynaott.com/amc/index.m3u8?e=1784102611&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ea6c08b4d5db4f78b5d801f40610e3e0": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 263,
-      "checkedAt": "2026-12-19T20:06:57.794Z"
+      "latencyMs": 1458,
+      "checkedAt": "2026-12-19T23:20:08.689Z"
     },
     "https://tvsen6.aynaott.com/natgeo/index.m3u8?e=1784102611&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=be23b688e0d8482e77b3a038a220a900": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1028,
-      "checkedAt": "2026-12-19T20:06:58.614Z"
+      "latencyMs": 266,
+      "checkedAt": "2026-12-19T23:20:07.535Z"
     },
     "https://tiger-hub.vercel.app@vodzong.mjunoon.tv:8087/streamtest/Animal-Planet-158-3/playlist.m3u8": {
       "status": "offline",
       "code": 0,
       "latencyMs": 1,
-      "checkedAt": "2026-12-19T20:06:57.641Z"
+      "checkedAt": "2026-12-19T23:20:07.305Z"
     },
     "https://tvsen5.aynaott.com/MehaSAh6/index.m3u8?e=1784102613&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=63800af70a1a86c816985ecf6e9de82f": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 977,
-      "checkedAt": "2026-12-19T20:06:58.618Z"
+      "latencyMs": 1398,
+      "checkedAt": "2026-12-19T23:20:08.703Z"
     },
     "https://tvsen7.aynaott.com/hbo2/index.m3u8?e=1784102613&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=40fc8084b5fc57624decaf17689aa4e3": {
       "status": "live",
       "code": 403,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:06:58.793Z"
+      "latencyMs": 264,
+      "checkedAt": "2026-12-19T23:20:07.851Z"
     },
     "https://tvsen7.aynaott.com/epix/index.m3u8?e=1784102614&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=59a2e109d32014e09775390d135382f5": {
       "status": "live",
       "code": 403,
-      "latencyMs": 799,
-      "checkedAt": "2026-12-19T20:06:59.427Z"
+      "latencyMs": 829,
+      "checkedAt": "2026-12-19T23:20:09.529Z"
     },
     "https://tvsen7.aynaott.com/hgtv/index.m3u8?e=1784102615&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1314fc6868b96607d2b88ebf38af1736": {
       "status": "live",
       "code": 403,
-      "latencyMs": 808,
-      "checkedAt": "2026-12-19T20:06:58.868Z"
+      "latencyMs": 955,
+      "checkedAt": "2026-12-19T23:20:08.731Z"
     },
     "https://0145451975a64b35866170fd2e8fa486.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5987/master.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 316,
-      "checkedAt": "2026-12-19T20:06:58.131Z"
+      "latencyMs": 674,
+      "checkedAt": "2026-12-19T23:20:08.209Z"
     },
     "https://tvsen7.aynaott.com/cbs/index.m3u8?e=1784102616&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=090e7d0dc284e7ec6ad993c1a8c9fc18": {
       "status": "live",
       "code": 403,
-      "latencyMs": 811,
-      "checkedAt": "2026-12-19T20:06:59.449Z"
+      "latencyMs": 833,
+      "checkedAt": "2026-12-19T23:20:09.540Z"
     },
     "https://tvsen6.aynaott.com/usa/index.m3u8?e=1784102617&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3859c38f5a35c0c3d95b5244f5e393d4": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 800,
-      "checkedAt": "2026-12-19T20:06:58.820Z"
+      "latencyMs": 1002,
+      "checkedAt": "2026-12-19T23:20:08.804Z"
     },
     "https://tvsen7.aynaott.com/fx/index.m3u8?e=1784102617&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=fd5a4237c19f16cb306dcfd4e312ad23": {
       "status": "live",
       "code": 403,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:06:59.136Z"
+      "latencyMs": 835,
+      "checkedAt": "2026-12-19T23:20:09.660Z"
     },
     "https://tvsen6.aynaott.com/pix11/index.m3u8?e=1784102618&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a0dee7e79b0bdfa720434250b5fa6240": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 808,
-      "checkedAt": "2026-12-19T20:06:58.913Z"
+      "latencyMs": 902,
+      "checkedAt": "2026-12-19T23:20:08.826Z"
     },
     "https://tvsen6.aynaott.com/ytv/index.m3u8?e=1784102618&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=984e9148885e8c2f8cc1fbbf456eaa27": {
       "status": "live",
       "code": 200,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:06:58.934Z"
+      "latencyMs": 872,
+      "checkedAt": "2026-12-19T23:20:08.841Z"
     },
     "https://tvsen7.aynaott.com/bravo/index.m3u8?e=1784102619&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=3b78032bd928888aede14d2a4c6d4232": {
       "status": "live",
       "code": 403,
-      "latencyMs": 805,
-      "checkedAt": "2026-12-19T20:06:59.260Z"
+      "latencyMs": 826,
+      "checkedAt": "2026-12-19T23:20:09.218Z"
     },
     "https://tvsen7.aynaott.com/cooking/index.m3u8?e=1784102620&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5b879064b7a6da5ae5e100c1f71ad522": {
       "status": "live",
       "code": 403,
-      "latencyMs": 265,
-      "checkedAt": "2026-12-19T20:06:59.454Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-19T23:20:09.300Z"
     },
     "https://tvsen6.aynaott.com/tlc_hd/index.m3u8?e=1784102621&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=032b2c039214b5eb81d1d06aac66a512": {
       "status": "live",
       "code": 200,
-      "latencyMs": 807,
-      "checkedAt": "2026-12-19T20:06:59.196Z"
+      "latencyMs": 837,
+      "checkedAt": "2026-12-19T23:20:09.120Z"
     },
     "https://tvsen7.aynaott.com/comedycentral/index.m3u8?e=1784102621&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=27fa1c9d3a8441fe7c5b8c05a081c9b5": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 800,
-      "checkedAt": "2026-12-19T20:06:59.359Z"
+      "latencyMs": 828,
+      "checkedAt": "2026-12-19T23:20:09.265Z"
     },
     "https://tvsen6.aynaott.com/foodnetwork/index.m3u8?e=1784102622&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=dabd0667017770543635be4bb1f63c22": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 266,
-      "checkedAt": "2026-12-19T20:06:58.880Z"
+      "latencyMs": 263,
+      "checkedAt": "2026-12-19T23:20:08.883Z"
     },
     "https://tvsen7.aynaott.com/laff/index.m3u8?e=1784102623&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=faf783961c7c677ea0d1dfef140ad3ca": {
       "status": "live",
       "code": 403,
-      "latencyMs": 810,
-      "checkedAt": "2026-12-19T20:07:00.229Z"
+      "latencyMs": 856,
+      "checkedAt": "2026-12-19T23:20:10.394Z"
     },
     "https://tvsen7.aynaott.com/syfy/index.m3u8?e=1784102623&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=5e174d1f2948823df1ef557767e4aa8d": {
       "status": "live",
       "code": 403,
-      "latencyMs": 265,
-      "checkedAt": "2026-12-19T20:06:59.865Z"
+      "latencyMs": 869,
+      "checkedAt": "2026-12-19T23:20:10.408Z"
     },
     "https://tvsen6.aynaott.com/RDSSocialTV/index.m3u8?e=1784102624&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=1ac300264468f2f6fe391b1cac109e95": {
       "status": "live",
       "code": 200,
-      "latencyMs": 809,
-      "checkedAt": "2026-12-19T20:06:59.629Z"
+      "latencyMs": 818,
+      "checkedAt": "2026-12-19T23:20:09.549Z"
     },
     "https://a-cdn.klowdtv.com/live1/oan_720p/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 316,
-      "checkedAt": "2026-12-19T20:06:59.184Z"
+      "latencyMs": 276,
+      "checkedAt": "2026-12-19T23:20:09.080Z"
     },
     "https://tvsen7.aynaott.com/takbeer/index.m3u8?e=1784102625&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=81782f6025584e79ffd591d834ff3fb0": {
       "status": "live",
       "code": 403,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:07:00.493Z"
+      "latencyMs": 272,
+      "checkedAt": "2026-12-19T23:20:09.935Z"
     },
     "https://tvsen6.aynaott.com/eman/index.m3u8?e=1784102626&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ac68781519dc02fa881bb036e27720d6": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:07.314Z"
+      "checkedAt": "2026-12-19T23:20:17.228Z"
     },
     "https://tvsen7.aynaott.com/deen/index.m3u8?e=1784102626&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=0e3dce4bf23e1ea8b102191022c0dfcc": {
       "status": "live",
       "code": 403,
-      "latencyMs": 809,
-      "checkedAt": "2026-12-19T20:07:00.008Z"
+      "latencyMs": 815,
+      "checkedAt": "2026-12-19T23:20:09.922Z"
     },
     "https://cdn-4.pishow.tv/live/229/master.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 621,
-      "checkedAt": "2026-12-19T20:06:59.757Z"
+      "latencyMs": 634,
+      "checkedAt": "2026-12-19T23:20:09.517Z"
     },
     "https://tvsen6.aynaott.com/PeaceTVUrduHD/index.m3u8?e=1784102628&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7cf820bc700fe8ed9e8b0084f0c6f84b": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:07.585Z"
+      "latencyMs": 4202,
+      "checkedAt": "2026-12-19T23:20:17.407Z"
     },
     "https://protokolldns.xyz/rtvislamweb554/index.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 470,
-      "checkedAt": "2026-12-19T20:06:59.666Z"
+      "latencyMs": 512,
+      "checkedAt": "2026-12-19T23:20:09.592Z"
     },
     "https://tvsen6.aynaott.com/islam/index.m3u8?e=1784102629&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=08e8a8df941b53b9792355f81b43937e": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:07.610Z"
+      "latencyMs": 4200,
+      "checkedAt": "2026-12-19T23:20:17.523Z"
     },
     "https://livecdn.live247stream.com/discoverpakistan/web/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 297,
-      "checkedAt": "2026-12-19T20:06:59.557Z"
+      "latencyMs": 323,
+      "checkedAt": "2026-12-19T23:20:09.541Z"
     },
     "https://tvsen6.aynaott.com/hT5jHczt/index.m3u8?e=1784102630&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=36c90e8e5a1cee8374378d93fb7c4971": {
-      "status": "live",
-      "code": 200,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:07:00.106Z"
+      "status": "offline",
+      "code": 404,
+      "latencyMs": 266,
+      "checkedAt": "2026-12-19T23:20:09.531Z"
     },
     "https://jk3lz82elw79-hls-live.5centscdn.com/harPalGeo/955ad3298db330b5ee880c2c9e6f23a0.sdp/playlist.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 447,
-      "checkedAt": "2026-12-19T20:06:59.806Z"
+      "latencyMs": 121,
+      "checkedAt": "2026-12-19T23:20:09.421Z"
     },
     "https://tvsen6.aynaott.com/mzwbzfZ4/index.m3u8?e=1784102631&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=98108f8c82a0dc91e30e52fe77713a09": {
       "status": "live",
       "code": 200,
-      "latencyMs": 836,
-      "checkedAt": "2026-12-19T20:07:00.263Z"
+      "latencyMs": 266,
+      "checkedAt": "2026-12-19T23:20:09.687Z"
     },
     "https://tvsen5.aynaott.com/qRHda6ax/index.m3u8?e=1784102632&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=f74b592fbf23b79d3f770baf76fefd5d": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:07.849Z"
+      "checkedAt": "2026-12-19T23:20:17.917Z"
     },
     "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 587,
-      "checkedAt": "2026-12-19T20:07:00.041Z"
+      "latencyMs": 354,
+      "checkedAt": "2026-12-19T23:20:09.883Z"
     },
     "https://tvsen6.aynaott.com/DpPnXP9r/index.m3u8?e=1784102633&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=4dfe1eedcd3d06e8d4e5f73751abcf2a": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:07.958Z"
+      "latencyMs": 4200,
+      "checkedAt": "2026-12-19T23:20:17.931Z"
     },
     "https://tvsen6.aynaott.com/kolkatatv/index.m3u8?e=1784102634&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=7dd61eff112afc871fa5ff030faacde9": {
       "status": "live",
       "code": 200,
-      "latencyMs": 815,
-      "checkedAt": "2026-12-19T20:07:00.444Z"
+      "latencyMs": 879,
+      "checkedAt": "2026-12-19T23:20:10.419Z"
     },
     "https://tvsen7.aynaott.com/AssamTalks/index.m3u8?e=1784102635&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=c5ae931b66e2b3bb39f8dcc43ef2118d": {
       "status": "live",
       "code": 403,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:07:00.200Z"
+      "latencyMs": 270,
+      "checkedAt": "2026-12-19T23:20:10.680Z"
     },
     "https://thelegitpro.in/pntv/rplusnews24x7/index.m3u8": {
-      "status": "offline",
-      "code": 404,
-      "latencyMs": 810,
-      "checkedAt": "2026-12-19T20:07:00.567Z"
+      "status": "live",
+      "code": 200,
+      "latencyMs": 838,
+      "checkedAt": "2026-12-19T23:20:10.387Z"
     },
     "https://tvsen6.aynaott.com/RplusGold/index.m3u8?e=1784102636&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=b861d971e5f250a869df24cffd35d888": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:07:00.070Z"
+      "latencyMs": 852,
+      "checkedAt": "2026-12-19T23:20:10.444Z"
     },
     "https://tvsen6.aynaott.com/NewsTime/index.m3u8?e=1784102637&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=31255bb35aab8fb1f34e5e741754152c": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 263,
-      "checkedAt": "2026-12-19T20:07:00.128Z"
+      "latencyMs": 268,
+      "checkedAt": "2026-12-19T23:20:09.928Z"
     },
     "https://server.thelegitpro.in/rongeentv/rongeentv/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 899,
-      "checkedAt": "2026-12-19T20:07:00.908Z"
+      "latencyMs": 1027,
+      "checkedAt": "2026-12-19T23:20:10.714Z"
     },
     "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index_3.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 228,
-      "checkedAt": "2026-12-19T20:07:00.270Z"
+      "latencyMs": 245,
+      "checkedAt": "2026-12-19T23:20:10.128Z"
     },
     "https://live-bangla.akamaized.net/liveabr/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 513,
-      "checkedAt": "2026-12-19T20:07:00.583Z"
+      "latencyMs": 91,
+      "checkedAt": "2026-12-19T23:20:10.013Z"
     },
     "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/NGCHD/default/NGCHD.m3u8": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 81,
-      "checkedAt": "2026-12-19T20:07:00.265Z"
+      "latencyMs": 58,
+      "checkedAt": "2026-12-19T23:20:10.086Z"
     },
     "https://stream.spicefmbd.com/stream.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 907,
-      "checkedAt": "2026-12-19T20:07:01.035Z"
+      "latencyMs": 925,
+      "checkedAt": "2026-12-19T23:20:10.860Z"
     },
     "https://apollo.ihostman.com/8002/stream": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4202,
-      "checkedAt": "2026-12-19T20:07:08.602Z"
+      "latencyMs": 4200,
+      "checkedAt": "2026-12-19T23:20:18.415Z"
     },
     "http://s3.myradiostream.com:14498/;stream.mp3": {
       "status": "live",
       "code": 200,
-      "latencyMs": 318,
-      "checkedAt": "2026-12-19T20:07:00.547Z"
+      "latencyMs": 356,
+      "checkedAt": "2026-12-19T23:20:10.442Z"
     },
     "http://radiobangladesh.co.uk:8000/live": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:08.665Z"
+      "checkedAt": "2026-12-19T23:20:18.528Z"
     },
     "http://stream.spicefmbd.com/stream.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 600,
-      "checkedAt": "2026-12-19T20:07:00.865Z"
+      "latencyMs": 598,
+      "checkedAt": "2026-12-19T23:20:10.832Z"
     },
     "https://apollo.ihostman.com:8002/stream?icy=https": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4199,
-      "checkedAt": "2026-12-19T20:07:08.669Z"
+      "latencyMs": 4200,
+      "checkedAt": "2026-12-19T23:20:18.787Z"
     },
     "https://live.kwikmotion.com/sbrksasaudiaradiolive/srpksasaudiaradio/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 193,
-      "checkedAt": "2026-12-19T20:07:00.581Z"
+      "latencyMs": 209,
+      "checkedAt": "2026-12-19T23:20:10.603Z"
     },
     "https://tvsen6.aynaott.com/superlaliga/index.m3u8?e=1784102646&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=ca6007374eda23b74a8328c74fb0adf0": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4200,
-      "checkedAt": "2026-12-19T20:07:08.845Z"
+      "checkedAt": "2026-12-19T23:20:18.809Z"
     },
     "https://tvsen7.aynaott.com/Sports1/index.m3u8?e=1784102646&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&ip=52.157.32.49&token=6e80b0021171278f37f9970c64f7e10f": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 264,
-      "checkedAt": "2026-12-19T20:07:00.757Z"
+      "latencyMs": 872,
+      "checkedAt": "2026-12-19T23:20:11.291Z"
     },
     "https://tvsen6.aynaott.com/cLuA3hJR/index.m3u8?e=1784102650&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=4611739ee78a2cc302c5eb6c7e0ec1d9": {
       "status": "offline",
       "code": 0,
       "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:08.948Z"
+      "checkedAt": "2026-12-19T23:20:18.844Z"
     },
     "https://tvsen7.aynaott.com/zY3hJ7pQ2vM5gD8s/index.m3u8?e=1784102651&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&ip=52.157.32.49&token=258517a6abcacd20116947f2c3132059": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 801,
-      "checkedAt": "2026-12-19T20:07:01.368Z"
+      "latencyMs": 853,
+      "checkedAt": "2026-12-19T23:20:11.297Z"
     },
     "https://tvsen5.aynaott.com/espn/index.m3u8?e=1784102653&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=fbc560646ea38d9fce118fcd264926c5": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 267,
-      "checkedAt": "2026-12-19T20:07:00.848Z"
+      "latencyMs": 264,
+      "checkedAt": "2026-12-19T23:20:10.867Z"
     },
     "https://tvsen6.aynaott.com/zv68oqPDu7MZZwmHhRxt/index.m3u8?e=1784102655&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=833b5dd42540ad3eaf690e4b371d5fec": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 801,
-      "checkedAt": "2026-12-19T20:07:01.384Z"
+      "latencyMs": 806,
+      "checkedAt": "2026-12-19T23:20:11.486Z"
     },
     "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=46102f1b8150e3d7fda5eb1ee9ffd94e": {
       "status": "live",
       "code": 200,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:07:01.561Z"
+      "latencyMs": 268,
+      "checkedAt": "2026-12-19T23:20:10.982Z"
     },
     "https://tvsen6.aynaott.com/btSport2/index.m3u8?e=1784102657&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=adb8565e4802294a0887f78480964696": {
       "status": "offline",
       "code": 0,
-      "latencyMs": 4201,
-      "checkedAt": "2026-12-19T20:07:09.249Z"
+      "latencyMs": 4202,
+      "checkedAt": "2026-12-19T23:20:19.236Z"
     },
     "https://tvsen5.aynaott.com/willowhd/index.m3u8?e=1784102658&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&token=a9cdf8d7d3bacb7c8aea83611a6c3906": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 806,
-      "checkedAt": "2026-12-19T20:07:01.671Z"
+      "latencyMs": 267,
+      "checkedAt": "2026-12-19T23:20:11.127Z"
     },
     "https://tvsen7.aynaott.com/zY3hJ7pQ2vM5gD8s/index.m3u8?e=1784102658&u=ee5437a7-c16b-4700-b317-a41b77d5cba9&ip=52.157.32.49&token=b75669e4aa0dd58c602b637ab66af304": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 800,
-      "checkedAt": "2026-12-19T20:07:01.708Z"
+      "latencyMs": 269,
+      "checkedAt": "2026-12-19T23:20:11.136Z"
     },
     "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 236,
-      "checkedAt": "2026-12-19T20:07:01.271Z"
-    },
-    "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8": {
-      "status": "live",
-      "code": 200,
-      "latencyMs": 725,
-      "checkedAt": "2026-12-19T20:07:01.996Z"
+      "latencyMs": 181,
+      "checkedAt": "2026-12-19T23:20:11.163Z"
     },
     "https://stream.shariarsuvo.com/hls5/rajdhanicable.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 981,
-      "checkedAt": "2026-12-19T20:07:02.349Z"
+      "latencyMs": 738,
+      "checkedAt": "2026-12-19T23:20:11.865Z"
     },
-    "https://ekusheyserver.com/etvlivesn.m3u8": {
+    "https://stream.shariarsuvo.com/hls6/rajdhaniweb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1198,
-      "checkedAt": "2026-12-19T20:07:02.582Z"
+      "latencyMs": 713,
+      "checkedAt": "2026-12-19T23:20:11.849Z"
     },
     "http://27.124.71.27/Zee_Bangla/tracks-v1a1/mono.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 550,
-      "checkedAt": "2026-12-19T20:07:02.111Z"
+      "latencyMs": 554,
+      "checkedAt": "2026-12-19T23:20:11.710Z"
     },
     "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 169,
-      "checkedAt": "2026-12-19T20:07:01.822Z"
-    },
-    "https://amg02873-kravemedia-mtrspt1-sportstribal-ajosc.amagi.tv/playlist/amg02873-kravemedia-mtrspt1-sportstribal/playlist.m3u8": {
-      "status": "live",
-      "code": 200,
-      "latencyMs": 248,
-      "checkedAt": "2026-12-19T20:07:01.919Z"
-    },
-    "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8": {
-      "status": "live",
-      "code": 200,
-      "latencyMs": 540,
-      "checkedAt": "2026-12-19T20:07:02.248Z"
-    },
-    "http://premimum.online:80/live/jen12345/jen54321/98854.ts": {
-      "status": "live",
-      "code": 200,
       "latencyMs": 113,
-      "checkedAt": "2026-12-19T20:07:01.935Z"
-    },
-    "https://hncfree-samsungau.amagi.tv/playlist.m3u8": {
-      "status": "live",
-      "code": 200,
-      "latencyMs": 172,
-      "checkedAt": "2026-12-19T20:07:02.091Z"
+      "checkedAt": "2026-12-19T23:20:11.276Z"
     },
     "http://stream.pardesitv.online/pardesi/tracks-v1a1/mono.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 213,
-      "checkedAt": "2026-12-19T20:07:02.148Z"
+      "latencyMs": 130,
+      "checkedAt": "2026-12-19T23:20:11.407Z"
     },
-    "http://27.124.71.27/Willow_Extra/index.m3u8": {
+    "https://hncfree-samsungau.amagi.tv/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 572,
-      "checkedAt": "2026-12-19T20:07:02.568Z"
+      "latencyMs": 165,
+      "checkedAt": "2026-12-19T23:20:11.457Z"
+    },
+    "https://amg02873-kravemedia-mtrspt1-sportstribal-ajosc.amagi.tv/playlist/amg02873-kravemedia-mtrspt1-sportstribal/playlist.m3u8": {
+      "status": "live",
+      "code": 200,
+      "latencyMs": 333,
+      "checkedAt": "2026-12-19T23:20:11.630Z"
+    },
+    "http://premimum.online:80/live/jen12345/jen54321/98854.ts": {
+      "status": "live",
+      "code": 200,
+      "latencyMs": 173,
+      "checkedAt": "2026-12-19T23:20:11.580Z"
+    },
+    "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8": {
+      "status": "live",
+      "code": 200,
+      "latencyMs": 197,
+      "checkedAt": "2026-12-19T23:20:11.654Z"
     },
     "http://146.59.253.52:8080/hindihitshd/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 178,
-      "checkedAt": "2026-12-19T20:07:02.212Z"
+      "latencyMs": 177,
+      "checkedAt": "2026-12-19T23:20:11.663Z"
+    },
+    "http://27.124.71.27/Willow_Extra/index.m3u8": {
+      "status": "live",
+      "code": 200,
+      "latencyMs": 555,
+      "checkedAt": "2026-12-19T23:20:12.135Z"
     },
     "http://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 259,
-      "checkedAt": "2026-12-19T20:07:02.308Z"
+      "latencyMs": 241,
+      "checkedAt": "2026-12-19T23:20:11.871Z"
     },
     "https://live-bhojpuri.akamaized.net/liveabr/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 360,
-      "checkedAt": "2026-12-19T20:07:02.451Z"
+      "latencyMs": 284,
+      "checkedAt": "2026-12-19T23:20:11.938Z"
     },
     "https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_vlow_sbr_v1/cfs/bbc_world_service_news_internet.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 399,
-      "checkedAt": "2026-12-19T20:07:02.510Z"
+      "latencyMs": 270,
+      "checkedAt": "2026-12-19T23:20:11.933Z"
     },
     "https://tvsen6.aynaott.com/M2W2UR49dmeKbZnmdRzN/index.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 266,
-      "checkedAt": "2026-12-19T20:07:02.414Z"
+      "latencyMs": 824,
+      "checkedAt": "2026-12-19T23:20:12.534Z"
     },
     "https://30a-tv.com/music.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 616,
-      "checkedAt": "2026-12-19T20:07:02.828Z"
+      "latencyMs": 546,
+      "checkedAt": "2026-12-19T23:20:12.395Z"
     },
     "https://server.thelegitpro.in/rongeentv/rongeentv/tracks-v1a1/mono.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 959,
-      "checkedAt": "2026-12-19T20:07:03.207Z"
+      "latencyMs": 929,
+      "checkedAt": "2026-12-19T23:20:12.794Z"
     },
     "https://tntm.mediacdn.ru/cdn/tntmusic/playlist.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1234,
-      "checkedAt": "2026-12-19T20:07:03.542Z"
+      "latencyMs": 1056,
+      "checkedAt": "2026-12-19T23:20:12.927Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1009,
-      "checkedAt": "2026-12-19T20:07:03.358Z"
+      "latencyMs": 1858,
+      "checkedAt": "2026-12-19T23:20:13.758Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 959,
-      "checkedAt": "2026-12-19T20:07:03.373Z"
+      "latencyMs": 1330,
+      "checkedAt": "2026-12-19T23:20:13.251Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 853,
-      "checkedAt": "2026-12-19T20:07:03.304Z"
+      "latencyMs": 1292,
+      "checkedAt": "2026-12-19T23:20:13.225Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 812,
-      "checkedAt": "2026-12-19T20:07:03.322Z"
+      "latencyMs": 1572,
+      "checkedAt": "2026-12-19T23:20:13.510Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 820,
-      "checkedAt": "2026-12-19T20:07:03.388Z"
+      "latencyMs": 1362,
+      "checkedAt": "2026-12-19T23:20:13.497Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 855,
-      "checkedAt": "2026-12-19T20:07:03.436Z"
+      "latencyMs": 1063,
+      "checkedAt": "2026-12-19T23:20:13.458Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 822,
-      "checkedAt": "2026-12-19T20:07:03.404Z"
+      "latencyMs": 858,
+      "checkedAt": "2026-12-19T23:20:13.320Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-63eecb32ac23d1ee072087cb.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 822,
-      "checkedAt": "2026-12-19T20:07:03.646Z"
+      "latencyMs": 878,
+      "checkedAt": "2026-12-19T23:20:13.412Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 726,
-      "checkedAt": "2026-12-19T20:07:03.552Z"
+      "latencyMs": 864,
+      "checkedAt": "2026-12-19T23:20:13.490Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 738,
-      "checkedAt": "2026-12-19T20:07:03.566Z"
+      "latencyMs": 877,
+      "checkedAt": "2026-12-19T23:20:13.516Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 839,
-      "checkedAt": "2026-12-19T20:07:04.046Z"
+      "latencyMs": 805,
+      "checkedAt": "2026-12-19T23:20:13.599Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 834,
-      "checkedAt": "2026-12-19T20:07:04.138Z"
+      "latencyMs": 844,
+      "checkedAt": "2026-12-19T23:20:13.771Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 762,
-      "checkedAt": "2026-12-19T20:07:04.084Z"
+      "latencyMs": 981,
+      "checkedAt": "2026-12-19T23:20:14.206Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 804,
-      "checkedAt": "2026-12-19T20:07:04.162Z"
+      "latencyMs": 765,
+      "checkedAt": "2026-12-19T23:20:14.016Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 871,
-      "checkedAt": "2026-12-19T20:07:04.244Z"
+      "latencyMs": 850,
+      "checkedAt": "2026-12-19T23:20:14.170Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-66f6b947515e742745f5ca34.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 782,
-      "checkedAt": "2026-12-19T20:07:04.170Z"
+      "latencyMs": 788,
+      "checkedAt": "2026-12-19T23:20:14.200Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-5fd115bab7ef8d002dcf181d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1045,
-      "checkedAt": "2026-12-19T20:07:04.449Z"
+      "latencyMs": 1041,
+      "checkedAt": "2026-12-19T23:20:14.499Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-5fd115bab7ef8d002dcf181d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1015,
-      "checkedAt": "2026-12-19T20:07:04.451Z"
+      "latencyMs": 1060,
+      "checkedAt": "2026-12-19T23:20:14.550Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6745dca72832b870acf53220.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 831,
-      "checkedAt": "2026-12-19T20:07:04.373Z"
+      "latencyMs": 919,
+      "checkedAt": "2026-12-19T23:20:14.416Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-668561babc1490a2f408f30d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 873,
-      "checkedAt": "2026-12-19T20:07:04.425Z"
+      "latencyMs": 952,
+      "checkedAt": "2026-12-19T23:20:14.462Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-668561babc1490a2f408f30d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1342,
-      "checkedAt": "2026-12-19T20:07:04.908Z"
+      "latencyMs": 1648,
+      "checkedAt": "2026-12-19T23:20:15.164Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-668561babc1490a2f408f30d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1305,
-      "checkedAt": "2026-12-19T20:07:04.951Z"
+      "latencyMs": 1070,
+      "checkedAt": "2026-12-19T23:20:14.669Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-6a6a83ad7c207c80661b6c1e.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 788,
-      "checkedAt": "2026-12-19T20:07:04.834Z"
+      "latencyMs": 808,
+      "checkedAt": "2026-12-19T23:20:14.566Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-64149a3c238e21f260e7844c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 835,
-      "checkedAt": "2026-12-19T20:07:04.919Z"
+      "latencyMs": 1786,
+      "checkedAt": "2026-12-19T23:20:15.557Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 826,
-      "checkedAt": "2026-12-19T20:07:04.964Z"
+      "latencyMs": 891,
+      "checkedAt": "2026-12-19T23:20:14.907Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 794,
-      "checkedAt": "2026-12-19T20:07:04.956Z"
+      "latencyMs": 815,
+      "checkedAt": "2026-12-19T23:20:14.985Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 846,
-      "checkedAt": "2026-12-19T20:07:05.016Z"
+      "latencyMs": 825,
+      "checkedAt": "2026-12-19T23:20:15.025Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:07:05.047Z"
+      "latencyMs": 811,
+      "checkedAt": "2026-12-19T23:20:15.017Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 723,
-      "checkedAt": "2026-12-19T20:07:05.096Z"
+      "latencyMs": 800,
+      "checkedAt": "2026-12-19T23:20:15.051Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 810,
-      "checkedAt": "2026-12-19T20:07:05.235Z"
+      "latencyMs": 778,
+      "checkedAt": "2026-12-19T23:20:15.194Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 825,
-      "checkedAt": "2026-12-19T20:07:05.274Z"
+      "latencyMs": 804,
+      "checkedAt": "2026-12-19T23:20:15.266Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-63894c1965b848bf2c8a7800.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 803,
-      "checkedAt": "2026-12-19T20:07:05.254Z"
+      "latencyMs": 833,
+      "checkedAt": "2026-12-19T23:20:15.332Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6827b9579beea89c38b6df55.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 808,
-      "checkedAt": "2026-12-19T20:07:05.307Z"
+      "latencyMs": 497,
+      "checkedAt": "2026-12-19T23:20:15.047Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-6a2ab3dce6a243c85608e4b2.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 722,
-      "checkedAt": "2026-12-19T20:07:05.556Z"
+      "latencyMs": 808,
+      "checkedAt": "2026-12-19T23:20:15.375Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-668561babc1490a2f408f30c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1037,
-      "checkedAt": "2026-12-19T20:07:05.945Z"
+      "latencyMs": 1165,
+      "checkedAt": "2026-12-19T23:20:15.834Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-668561babc1490a2f408f30c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1410,
-      "checkedAt": "2026-12-19T20:07:06.329Z"
+      "latencyMs": 1101,
+      "checkedAt": "2026-12-19T23:20:16.008Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-668561babc1490a2f408f30c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 966,
-      "checkedAt": "2026-12-19T20:07:05.917Z"
+      "latencyMs": 1220,
+      "checkedAt": "2026-12-19T23:20:16.205Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-65fca98c60dc164e8f272332.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 797,
-      "checkedAt": "2026-12-19T20:07:05.753Z"
+      "latencyMs": 838,
+      "checkedAt": "2026-12-19T23:20:15.855Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6674b595f04cf4bb9233c914.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 813,
-      "checkedAt": "2026-12-19T20:07:05.777Z"
+      "latencyMs": 838,
+      "checkedAt": "2026-12-19T23:20:15.864Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6a024c8e981d28c38fb16f21.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 778,
-      "checkedAt": "2026-12-19T20:07:05.794Z"
+      "latencyMs": 963,
+      "checkedAt": "2026-12-19T23:20:16.010Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-5f74cf7effbe690040689f41.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 845,
-      "checkedAt": "2026-12-19T20:07:05.892Z"
+      "latencyMs": 837,
+      "checkedAt": "2026-12-19T23:20:15.888Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-698a79b4c2d4abeac5f2ce1f.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 767,
-      "checkedAt": "2026-12-19T20:07:05.863Z"
+      "latencyMs": 930,
+      "checkedAt": "2026-12-19T23:20:16.094Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-5f8ee3727c75fa002d9e47c1.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 799,
-      "checkedAt": "2026-12-19T20:07:06.034Z"
+      "latencyMs": 884,
+      "checkedAt": "2026-12-19T23:20:16.078Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6151d74593dbf246f0843f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 900,
-      "checkedAt": "2026-12-19T20:07:06.154Z"
+      "latencyMs": 926,
+      "checkedAt": "2026-12-19T23:20:16.192Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 810,
-      "checkedAt": "2026-12-19T20:07:06.084Z"
+      "latencyMs": 956,
+      "checkedAt": "2026-12-19T23:20:16.288Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 745,
-      "checkedAt": "2026-12-19T20:07:06.052Z"
+      "latencyMs": 902,
+      "checkedAt": "2026-12-19T23:20:16.277Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 739,
-      "checkedAt": "2026-12-19T20:07:06.295Z"
+      "latencyMs": 926,
+      "checkedAt": "2026-12-19T23:20:16.483Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 746,
-      "checkedAt": "2026-12-19T20:07:06.499Z"
+      "latencyMs": 771,
+      "checkedAt": "2026-12-19T23:20:16.605Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 751,
-      "checkedAt": "2026-12-19T20:07:06.528Z"
+      "latencyMs": 425,
+      "checkedAt": "2026-12-19T23:20:16.280Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 754,
-      "checkedAt": "2026-12-19T20:07:06.548Z"
+      "latencyMs": 808,
+      "checkedAt": "2026-12-19T23:20:16.672Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 766,
-      "checkedAt": "2026-12-19T20:07:06.629Z"
+      "latencyMs": 841,
+      "checkedAt": "2026-12-19T23:20:16.729Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-63504925a97bd70eaef54f01.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 847,
-      "checkedAt": "2026-12-19T20:07:06.739Z"
+      "latencyMs": 829,
+      "checkedAt": "2026-12-19T23:20:16.837Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6848269efd17cd629e5df2e9.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 710,
-      "checkedAt": "2026-12-19T20:07:06.627Z"
+      "latencyMs": 890,
+      "checkedAt": "2026-12-19T23:20:16.900Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 766,
-      "checkedAt": "2026-12-19T20:07:06.711Z"
+      "latencyMs": 785,
+      "checkedAt": "2026-12-19T23:20:16.863Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 805,
-      "checkedAt": "2026-12-19T20:07:06.839Z"
+      "latencyMs": 846,
+      "checkedAt": "2026-12-19T23:20:16.940Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 838,
-      "checkedAt": "2026-12-19T20:07:06.890Z"
+      "latencyMs": 832,
+      "checkedAt": "2026-12-19T23:20:17.024Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 769,
-      "checkedAt": "2026-12-19T20:07:06.853Z"
+      "latencyMs": 822,
+      "checkedAt": "2026-12-19T23:20:17.027Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 752,
-      "checkedAt": "2026-12-19T20:07:06.906Z"
+      "latencyMs": 1296,
+      "checkedAt": "2026-12-19T23:20:17.573Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 766,
-      "checkedAt": "2026-12-19T20:07:07.061Z"
+      "latencyMs": 831,
+      "checkedAt": "2026-12-19T23:20:17.111Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 919,
-      "checkedAt": "2026-12-19T20:07:07.248Z"
+      "latencyMs": 785,
+      "checkedAt": "2026-12-19T23:20:17.073Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-66be944f8711311880995280.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 775,
-      "checkedAt": "2026-12-19T20:07:07.274Z"
+      "latencyMs": 776,
+      "checkedAt": "2026-12-19T23:20:17.259Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-682510ec0f741b077c360512.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 747,
-      "checkedAt": "2026-12-19T20:07:07.275Z"
+      "latencyMs": 775,
+      "checkedAt": "2026-12-19T23:20:17.380Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 825,
-      "checkedAt": "2026-12-19T20:07:07.373Z"
+      "latencyMs": 849,
+      "checkedAt": "2026-12-19T23:20:17.521Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 838,
-      "checkedAt": "2026-12-19T20:07:07.465Z"
+      "latencyMs": 810,
+      "checkedAt": "2026-12-19T23:20:17.539Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 774,
-      "checkedAt": "2026-12-19T20:07:07.403Z"
+      "latencyMs": 1025,
+      "checkedAt": "2026-12-19T23:20:17.862Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 811,
-      "checkedAt": "2026-12-19T20:07:07.522Z"
+      "latencyMs": 856,
+      "checkedAt": "2026-12-19T23:20:17.719Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 902,
-      "checkedAt": "2026-12-19T20:07:07.641Z"
+      "latencyMs": 865,
+      "checkedAt": "2026-12-19T23:20:17.766Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 784,
-      "checkedAt": "2026-12-19T20:07:07.623Z"
+      "latencyMs": 842,
+      "checkedAt": "2026-12-19T23:20:17.782Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 455,
-      "checkedAt": "2026-12-19T20:07:07.308Z"
+      "latencyMs": 650,
+      "checkedAt": "2026-12-19T23:20:17.674Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-69d6d88b1790acff6189dea5.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 842,
-      "checkedAt": "2026-12-19T20:07:07.732Z"
+      "latencyMs": 1402,
+      "checkedAt": "2026-12-19T23:20:18.429Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6a4afa08410e0eea561f76b1.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 798,
-      "checkedAt": "2026-12-19T20:07:07.704Z"
+      "latencyMs": 870,
+      "checkedAt": "2026-12-19T23:20:17.943Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-6a285269915c7c0d3211be8b.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 762,
-      "checkedAt": "2026-12-19T20:07:07.823Z"
+      "latencyMs": 829,
+      "checkedAt": "2026-12-19T23:20:17.940Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-6533e9b1df3ccc650a965646.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 792,
-      "checkedAt": "2026-12-19T20:07:08.040Z"
+      "latencyMs": 764,
+      "checkedAt": "2026-12-19T23:20:17.992Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-6533eaa0df3ccc650a965648.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 786,
-      "checkedAt": "2026-12-19T20:07:08.060Z"
+      "latencyMs": 807,
+      "checkedAt": "2026-12-19T23:20:18.066Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-6533e27abd43e1c8b1865154.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 917,
-      "checkedAt": "2026-12-19T20:07:08.192Z"
+      "latencyMs": 745,
+      "checkedAt": "2026-12-19T23:20:18.125Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-6533e433bd43e1c8b1865156.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 721,
-      "checkedAt": "2026-12-19T20:07:08.029Z"
+      "latencyMs": 776,
+      "checkedAt": "2026-12-19T23:20:18.183Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 801,
-      "checkedAt": "2026-12-19T20:07:08.115Z"
+      "latencyMs": 884,
+      "checkedAt": "2026-12-19T23:20:18.405Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 782,
-      "checkedAt": "2026-12-19T20:07:08.155Z"
+      "latencyMs": 483,
+      "checkedAt": "2026-12-19T23:20:18.006Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 791,
-      "checkedAt": "2026-12-19T20:07:08.194Z"
+      "latencyMs": 770,
+      "checkedAt": "2026-12-19T23:20:18.309Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 814,
-      "checkedAt": "2026-12-19T20:07:08.279Z"
+      "latencyMs": 776,
+      "checkedAt": "2026-12-19T23:20:18.349Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 701,
-      "checkedAt": "2026-12-19T20:07:08.223Z"
+      "latencyMs": 751,
+      "checkedAt": "2026-12-19T23:20:18.425Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 758,
-      "checkedAt": "2026-12-19T20:07:08.343Z"
+      "latencyMs": 843,
+      "checkedAt": "2026-12-19T23:20:18.562Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 777,
-      "checkedAt": "2026-12-19T20:07:08.387Z"
+      "latencyMs": 879,
+      "checkedAt": "2026-12-19T23:20:18.645Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-60e737a4ebef9d002c4d0a0c.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 735,
-      "checkedAt": "2026-12-19T20:07:08.358Z"
+      "latencyMs": 778,
+      "checkedAt": "2026-12-19T23:20:18.560Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-6ad2667e5374a1e72d134626.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 685,
-      "checkedAt": "2026-12-19T20:07:08.326Z"
+      "latencyMs": 748,
+      "checkedAt": "2026-12-19T23:20:18.610Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-62d1ecc8e44d39da220722aa.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1041,
-      "checkedAt": "2026-12-19T20:07:08.745Z"
+      "latencyMs": 1190,
+      "checkedAt": "2026-12-19T23:20:19.107Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-63d6f799a9e88ee909e7ee21.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 891,
-      "checkedAt": "2026-12-19T20:07:08.623Z"
+      "latencyMs": 1015,
+      "checkedAt": "2026-12-19T23:20:18.946Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-64d4ee537b323f6abbd19e59.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 778,
-      "checkedAt": "2026-12-19T20:07:08.601Z"
+      "latencyMs": 830,
+      "checkedAt": "2026-12-19T23:20:18.770Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-64d4ee537b323f6abbd19e59.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 715,
-      "checkedAt": "2026-12-19T20:07:08.564Z"
+      "latencyMs": 817,
+      "checkedAt": "2026-12-19T23:20:18.760Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-697144cdbde579fb71262405.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 744,
-      "checkedAt": "2026-12-19T20:07:08.702Z"
+      "latencyMs": 730,
+      "checkedAt": "2026-12-19T23:20:18.722Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-5fc705ff2f220e002d5e6bec.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 698,
-      "checkedAt": "2026-12-19T20:07:08.727Z"
+      "latencyMs": 1364,
+      "checkedAt": "2026-12-19T23:20:19.370Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-6a2063fe51e93d77d9a65e44.m3u8": {
       "status": "offline",
       "code": 404,
-      "latencyMs": 778,
-      "checkedAt": "2026-12-19T20:07:08.818Z"
+      "latencyMs": 801,
+      "checkedAt": "2026-12-19T23:20:18.867Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-60de0520281b17002cd1d4c4.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 755,
-      "checkedAt": "2026-12-19T20:07:08.815Z"
+      "latencyMs": 804,
+      "checkedAt": "2026-12-19T23:20:18.929Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-628bb0eafcb403aa62d2317d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 749,
-      "checkedAt": "2026-12-19T20:07:08.864Z"
+      "latencyMs": 805,
+      "checkedAt": "2026-12-19T23:20:18.988Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 744,
-      "checkedAt": "2026-12-19T20:07:08.899Z"
+      "latencyMs": 758,
+      "checkedAt": "2026-12-19T23:20:19.067Z"
     },
     "https://jmp2.uk/plex-697140a85d851f5e69414688-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 802,
-      "checkedAt": "2026-12-19T20:07:08.994Z"
+      "latencyMs": 924,
+      "checkedAt": "2026-12-19T23:20:19.273Z"
     },
     "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 771,
-      "checkedAt": "2026-12-19T20:07:08.965Z"
+      "latencyMs": 922,
+      "checkedAt": "2026-12-19T23:20:19.327Z"
     },
     "https://jmp2.uk/plex-608049aefa2b8ae93c2c3a63-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 698,
-      "checkedAt": "2026-12-19T20:07:08.921Z"
+      "latencyMs": 766,
+      "checkedAt": "2026-12-19T23:20:19.181Z"
     },
     "https://jmp2.uk/plex-643054b1fc3be59477853717-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 765,
-      "checkedAt": "2026-12-19T20:07:09.044Z"
+      "latencyMs": 936,
+      "checkedAt": "2026-12-19T23:20:19.361Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 784,
-      "checkedAt": "2026-12-19T20:07:09.110Z"
+      "latencyMs": 736,
+      "checkedAt": "2026-12-19T23:20:19.165Z"
     },
     "https://jmp2.uk/plex-6430aa45fc3be5947780904e-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 773,
-      "checkedAt": "2026-12-19T20:07:09.116Z"
+      "latencyMs": 1278,
+      "checkedAt": "2026-12-19T23:20:19.806Z"
     },
     "https://jmp2.uk/plex-64305451fc3be5947773c339-62efbb8652f7d73061eec498.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 809,
-      "checkedAt": "2026-12-19T20:07:09.167Z"
+      "latencyMs": 791,
+      "checkedAt": "2026-12-19T23:20:19.351Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6ad29b265374a1e72d134645.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 768,
-      "checkedAt": "2026-12-19T20:07:09.155Z"
+      "latencyMs": 1284,
+      "checkedAt": "2026-12-19T23:20:19.846Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-5ef11486d33ab9004048a1cd.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 1017,
-      "checkedAt": "2026-12-19T20:07:09.582Z"
+      "latencyMs": 1141,
+      "checkedAt": "2026-12-19T23:20:19.751Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-5ef11486d33ab9004048a1cd.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 971,
-      "checkedAt": "2026-12-19T20:07:09.572Z"
+      "latencyMs": 1091,
+      "checkedAt": "2026-12-19T23:20:19.736Z"
     },
     "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6838eb6a38304666c89d4e3d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 836,
-      "checkedAt": "2026-12-19T20:07:09.438Z"
+      "latencyMs": 913,
+      "checkedAt": "2026-12-19T23:20:19.635Z"
     },
     "https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8": {
       "status": "live",
       "code": 200,
-      "latencyMs": 818,
-      "checkedAt": "2026-12-19T20:07:09.441Z"
+      "latencyMs": 1087,
+      "checkedAt": "2026-12-19T23:20:19.847Z"
+    },
+    "https://jmp2.uk/plex-6a1610bebdf296985fd95603-6afb4420edcb10e3905207ea.m3u8": {
+      "status": "live",
+      "code": 200,
+      "latencyMs": 961,
+      "checkedAt": "2026-12-19T23:20:19.731Z"
+    },
+    "https://jmp2.uk/plex-64305451fc3be5947773c339-6a5d4dde5830ca1b11df3c4d.m3u8": {
+      "status": "offline",
+      "code": 404,
+      "latencyMs": 835,
+      "checkedAt": "2026-12-19T23:20:19.622Z"
+    },
+    "https://jmp2.uk/plex-6a1610bebdf296985fd95603-62d1efa6c33948ea4ceedbcf.m3u8": {
+      "status": "live",
+      "code": 200,
+      "latencyMs": 820,
+      "checkedAt": "2026-12-19T23:20:19.629Z"
+    },
+    "https://jmp2.uk/plex-64305451fc3be5947773c339-6a5d4c8fbfb60c398ce03cd7.m3u8": {
+      "status": "offline",
+      "code": 404,
+      "latencyMs": 791,
+      "checkedAt": "2026-12-19T23:20:19.635Z"
     }
   }
 }
