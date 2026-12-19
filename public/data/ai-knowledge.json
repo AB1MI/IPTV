@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T16:14:35.293Z",
-  "catalogCount": 6766,
+  "generatedAt": "2026-12-19T20:42:18.101Z",
+  "catalogCount": 6763,
   "learnedCount": 0,
   "synonyms": {
     "cricket": [
@@ -803,17 +803,12 @@
     ]
   },
   "groupKeywords": {
-    "cricket": [
-      "India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 1",
-      "India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 2",
-      "South Africa vs England - 1st Test - England Tour of South Africa 2026/27"
-    ],
-    "football": [
-      "Valencia vs Espanyol - MATCHDAY 17 - LaLiga 2026/27",
-      "PTV Sports"
-    ],
     "mma": [
       "Lapilus vs Mckee - Final - PFL 2026"
+    ],
+    "football": [
+      "Barcelona vs Real Sociedad - MATCHDAY 17 - LaLiga 2026/27",
+      "PTV Sports"
     ],
     "welcome to playz tv | new app": [
       "Welcome to PlayZ TV"
@@ -1013,8 +1008,8 @@
       "Ekushey TV (480p)"
     ],
     "india": [
-      "Pardesi TV",
       "Sony TV HD",
+      "Pardesi TV",
       "Bhojpuri Cinema"
     ],
     "others": [
