@@ -1,9 +1,77 @@
 {
-  "generatedAt": "2026-12-19T21:03:35.618Z",
+  "generatedAt": "2026-12-20T00:19:54.206Z",
   "repo": "ADMsHUB/IPTV",
   "branch": "AB",
   "syncedBy": "@ABsUP",
   "commits": [
+    {
+      "sha": "ff847195bc572b5660af4b78da3cb0036127be8a",
+      "shortSha": "ff84719",
+      "author": "ABsUP",
+      "date": "2026-12-19T23:20:25Z",
+      "message": "chore(stream-status): update live/offline/maintenance channel badges",
+      "url": "https://github.com/ADMsHUB/IPTV/commit/ff847195bc572b5660af4b78da3cb0036127be8a",
+      "filesCount": 2,
+      "totalAdditions": 1740,
+      "totalDeletions": 1740,
+      "files": [
+        {
+          "path": "app/src/main/assets/web/data/stream-status.json",
+          "status": "modified",
+          "additions": 870,
+          "deletions": 870,
+          "patch": "@@ -1,58 +1,46 @@\n {\n-  \"generatedAt\": \"2026-12-19T20:07:09.582Z\",\n+  \"generatedAt\": \"2026-12-19T23:20:19.848Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 233,\n-    \"offline\": 187,\n+    \"live\": 238,\n+    \"offline\": 182,\n     \"maintenance\": 0\n   },\n   \"channels\": {\n-    \"https://multiregion-asia-cdn.tapmad.com/v1/01a154a641d51567ee931e109fa59f/01a154a676281ea557841e1612cf77/main.m3u8\": {\n-      \"status\": \"live\",\n-      \"code\": 403,\n-      \"latencyMs\": 624,\n-      \"checkedAt\": \"2026-12-19T20:06:48.998Z\"\n-    },\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n-      \"status\": \"live\",\n-      \"code\": 403,\n-      \"latencyMs\": 546,\n-      \"checkedAt\": \"2026-12-19T20:06:48.999Z\"\n-    },\n     \"https://playztv.pages.dev/promo/master.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 259,\n-      \"checkedAt\": \"2026-12-19T20:06:48.437Z\"\n+      \"latencyMs\": 112,\n+      \"checkedAt\": \"2026-12-19T23:19:57.154Z\"\n     },\n     \"http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 544,\n-      \"checkedAt\": \"2026-12-19T20:06:48.724Z\"\n+      \"latencyMs\": 3570,\n+      \"checkedAt\": \"2026-12-19T23:20:00.614Z\"\n     },\n     \"https://byphdgllyk.gpcdn.net/hls/deeptotv/0_1/index.m3u8\": {\n... [3360 more lines]"
+        },
+        {
+          "path": "public/data/stream-status.json",
+          "status": "modified",
+          "additions": 870,
+          "deletions": 870,
+          "patch": "@@ -1,58 +1,46 @@\n {\n-  \"generatedAt\": \"2026-12-19T20:07:09.582Z\",\n+  \"generatedAt\": \"2026-12-19T23:20:19.848Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 233,\n-    \"offline\": 187,\n+    \"live\": 238,\n+    \"offline\": 182,\n     \"maintenance\": 0\n   },\n   \"channels\": {\n-    \"https://multiregion-asia-cdn.tapmad.com/v1/01a154a641d51567ee931e109fa59f/01a154a676281ea557841e1612cf77/main.m3u8\": {\n-      \"status\": \"live\",\n-      \"code\": 403,\n-      \"latencyMs\": 624,\n-      \"checkedAt\": \"2026-12-19T20:06:48.998Z\"\n-    },\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n-      \"status\": \"live\",\n-      \"code\": 403,\n-      \"latencyMs\": 546,\n-      \"checkedAt\": \"2026-12-19T20:06:48.999Z\"\n-    },\n     \"https://playztv.pages.dev/promo/master.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 259,\n-      \"checkedAt\": \"2026-12-19T20:06:48.437Z\"\n+      \"latencyMs\": 112,\n+      \"checkedAt\": \"2026-12-19T23:19:57.154Z\"\n     },\n     \"http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 544,\n-      \"checkedAt\": \"2026-12-19T20:06:48.724Z\"\n+      \"latencyMs\": 3570,\n+      \"checkedAt\": \"2026-12-19T23:20:00.614Z\"\n     },\n     \"https://byphdgllyk.gpcdn.net/hls/deeptotv/0_1/index.m3u8\": {\n... [3360 more lines]"
+        }
+      ]
+    },
+    {
+      "sha": "7175ff774e7255f8e1c4178ca5ed109fc975551b",
+      "shortSha": "7175ff7",
+      "author": "ABsUP",
+      "date": "2026-12-19T21:03:36Z",
+      "message": "chore(status): sync live traffic analytics, change logs & uptime (@ABsUP)",
+      "url": "https://github.com/ADMsHUB/IPTV/commit/7175ff774e7255f8e1c4178ca5ed109fc975551b",
+      "filesCount": 4,
+      "totalAdditions": 730,
+      "totalDeletions": 714,
+      "files": [
+        {
+          "path": "app/src/main/assets/web/data/change-logs.json",
+          "status": "modified",
+          "additions": 271,
+          "deletions": 263,
+          "patch": "@@ -1,8 +1,103 @@\n {\n-  \"generatedAt\": \"2026-12-19T17:59:54.801Z\",\n+  \"generatedAt\": \"2026-12-19T21:03:35.618Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"4316646916d1901f11092c9ac83ebba5ad7b4827\",\n+      \"shortSha\": \"4316646\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-19T20:42:18Z\",\n+      \"message\": \"chore(ai-knowledge): sync global zero-credit AI search index\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/4316646916d1901f11092c9ac83ebba5ad7b4827\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 12,\n+      \"totalDeletions\": 22,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 6,\n+          \"deletions\": 11,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-19T16:14:35.293Z\\\",\\n-  \\\"catalogCount\\\": 6766,\\n+  \\\"generatedAt\\\": \\\"2026-12-19T20:42:18.101Z\\\",\\n+  \\\"catalogCount\\\": 6763,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\": {\\n@@ -804,16 +804,11 @@\\n   },\\n   \\\"groupKeywords\\\": {\\n-    \\\"cricket\\\": [\\n-      \\\"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 1\\\",\\n-      \\\"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 2\\\",\\n-      \\\"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\\\"\\n+    \\\"mma\\\": [\\n+      \\\"Lapilus vs Mckee - Final - PFL 2026\\\"\\n     ],\\n     \\\"football\\\": [\\n-      \\\"Valencia vs Espanyol - MATCHDAY 17 - LaLiga 2026/27\\\",\\n+      \\\"Barcelona vs Real Sociedad - MATCHDAY 17 - LaLiga 2026/27\\\",\\n       \\\"PTV Sports\\\"\\n     ],\\n-    \\\"mma\\\": [\\n-      \\\"Lapilus vs Mckee - Final - PFL 2026\\\"\\n-    ],\\n     \\\"welcome to playz tv | new app\\\": [\\n       \\\"Welcome to PlayZ TV\\\"\\n@@ -1014,6 +1009,6 @@\\n     ],\\n     \\\"india\\\": [\\n-      \\\"Pardesi TV\\\",\\n       \\\"Sony TV HD\\\",\\n+      \\\"Pardesi TV\\\",\\n       \\\"Bhojpuri Cinema\\\"\\n     ],\\n\"\n+        },\n+        {\n+          \"path\": \"public/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 6,\n+          \"deletions\": 11,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-19T16:14:35.293Z\\\",\\n-  \\\"catalogCount\\\": 6766,\\n+  \\\"generatedAt\\\": \\\"2026-12-19T20:42:18.101Z\\\",\\n+  \\\"catalogCount\\\": 6763,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\"\n... [diff truncated]"
+        },
+        {
+          "path": "app/src/main/assets/web/data/status.json",
+          "status": "modified",
+          "additions": 94,
+          "deletions": 94,
+          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-19T17:59:54.154Z\",\n+  \"generatedAt\": \"2026-12-19T21:03:34.801Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 159\n+      \"latencyMs\": 232\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 105\n+      \"latencyMs\": 174\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 105\n+      \"latencyMs\": 176\n     },\n     {\n@@ -34,5 +34,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 105\n+      \"latencyMs\": 156\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 98\n+      \"latencyMs\": 178\n     },\n     {\n@@ -50,5 +50,5 @@\n... [271 more lines]"
+        },
+        {
+          "path": "public/data/change-logs.json",
+          "status": "modified",
+          "additions": 271,
+          "deletions": 263,
+          "patch": "@@ -1,8 +1,103 @@\n {\n-  \"generatedAt\": \"2026-12-19T17:59:54.801Z\",\n+  \"generatedAt\": \"2026-12-19T21:03:35.618Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"4316646916d1901f11092c9ac83ebba5ad7b4827\",\n+      \"shortSha\": \"4316646\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-19T20:42:18Z\",\n+      \"message\": \"chore(ai-knowledge): sync global zero-credit AI search index\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/4316646916d1901f11092c9ac83ebba5ad7b4827\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 12,\n+      \"totalDeletions\": 22,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 6,\n+          \"deletions\": 11,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-19T16:14:35.293Z\\\",\\n-  \\\"catalogCount\\\": 6766,\\n+  \\\"generatedAt\\\": \\\"2026-12-19T20:42:18.101Z\\\",\\n+  \\\"catalogCount\\\": 6763,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\": {\\n@@ -804,16 +804,11 @@\\n   },\\n   \\\"groupKeywords\\\": {\\n-    \\\"cricket\\\": [\\n-      \\\"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 1\\\",\\n-      \\\"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 2\\\",\\n-      \\\"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\\\"\\n+    \\\"mma\\\": [\\n+      \\\"Lapilus vs Mckee - Final - PFL 2026\\\"\\n     ],\\n     \\\"football\\\": [\\n-      \\\"Valencia vs Espanyol - MATCHDAY 17 - LaLiga 2026/27\\\",\\n+      \\\"Barcelona vs Real Sociedad - MATCHDAY 17 - LaLiga 2026/27\\\",\\n       \\\"PTV Sports\\\"\\n     ],\\n-    \\\"mma\\\": [\\n-      \\\"Lapilus vs Mckee - Final - PFL 2026\\\"\\n-    ],\\n     \\\"welcome to playz tv | new app\\\": [\\n       \\\"Welcome to PlayZ TV\\\"\\n@@ -1014,6 +1009,6 @@\\n     ],\\n     \\\"india\\\": [\\n-      \\\"Pardesi TV\\\",\\n       \\\"Sony TV HD\\\",\\n+      \\\"Pardesi TV\\\",\\n       \\\"Bhojpuri Cinema\\\"\\n     ],\\n\"\n+        },\n+        {\n+          \"path\": \"public/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 6,\n+          \"deletions\": 11,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-19T16:14:35.293Z\\\",\\n-  \\\"catalogCount\\\": 6766,\\n+  \\\"generatedAt\\\": \\\"2026-12-19T20:42:18.101Z\\\",\\n+  \\\"catalogCount\\\": 6763,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\"\n... [diff truncated]"
+        },
+        {
+          "path": "public/data/status.json",
+          "status": "modified",
+          "additions": 94,
+          "deletions": 94,
+          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-19T17:59:54.154Z\",\n+  \"generatedAt\": \"2026-12-19T21:03:34.801Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 159\n+      \"latencyMs\": 232\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 105\n+      \"latencyMs\": 174\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 105\n+      \"latencyMs\": 176\n     },\n     {\n@@ -34,5 +34,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 105\n+      \"latencyMs\": 156\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 98\n+      \"latencyMs\": 178\n     },\n     {\n@@ -50,5 +50,5 @@\n... [271 more lines]"
+        }
+      ]
+    },
     {
       "sha": "4316646916d1901f11092c9ac83ebba5ad7b4827",
       "shortSha": "4316646",
@@ -515,14 +583,14 @@
           "status": "modified",
           "additions": 1050,
           "deletions": 1050,
-          "patch": "@@ -1,1096 +1,1090 @@\n {\n-  \"generatedAt\": \"2026-12-18T16:43:33.077Z\",\n+  \"generatedAt\": \"2026-12-18T20:59:33.214Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 242,\n-    \"offline\": 177,\n-    \"maintenance\": 1\n+    \"live\": 222,\n+    \"offline\": 198,\n+    \"maintenance\": 0\n   },\n   \"channels\": {\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n-      \"status\": \"live\",\n-      \"code\": 403,\n-      \"latencyMs\": 453,\n-      \"checkedAt\": \"2026-12-18T16:43:13.032Z\"\n-    },\n     \"https://playztv.pages.dev/promo/master.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 111,\n-      \"checkedAt\": \"2026-12-18T16:43:12.241Z\"\n+      \"latencyMs\": 182,\n+      \"checkedAt\": \"2026-12-18T20:58:53.868Z\"\n     },\n     \"http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 457,\n-      \"checkedAt\": \"2026-12-18T16:43:12.589Z\"\n+      \"latencyMs\": 569,\n+      \"checkedAt\": \"2026-12-18T20:58:54.257Z\"\n     },\n     \"https://byphdgllyk.gpcdn.net/hls/deeptotv/0_1/index.m3u8\": {\n       \"status\": \"offline\",\n       \"code\": 404,\n-      \"latencyMs\": 1046,\n-      \"checkedAt\": \"2026-12-18T16:43:13.178Z\"\n+      \"latencyMs\": 1045,\n... [3540 more lines]"
+          "patch": ""
         },
         {
           "path": "public/data/stream-status.json",
           "status": "modified",
           "additions": 1050,
           "deletions": 1050,
-          "patch": "@@ -1,1096 +1,1090 @@\n {\n-  \"generatedAt\": \"2026-12-18T16:43:33.077Z\",\n+  \"generatedAt\": \"2026-12-18T20:59:33.214Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 242,\n-    \"offline\": 177,\n-    \"maintenance\": 1\n+    \"live\": 222,\n+    \"offline\": 198,\n+    \"maintenance\": 0\n   },\n   \"channels\": {\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n-      \"status\": \"live\",\n-      \"code\": 403,\n-      \"latencyMs\": 453,\n-      \"checkedAt\": \"2026-12-18T16:43:13.032Z\"\n-    },\n     \"https://playztv.pages.dev/promo/master.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 111,\n-      \"checkedAt\": \"2026-12-18T16:43:12.241Z\"\n+      \"latencyMs\": 182,\n+      \"checkedAt\": \"2026-12-18T20:58:53.868Z\"\n     },\n     \"http://210.4.72.204/hls-live/livepkgr/_definst_/liveevent/livestream3.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 200,\n-      \"latencyMs\": 457,\n-      \"checkedAt\": \"2026-12-18T16:43:12.589Z\"\n+      \"latencyMs\": 569,\n+      \"checkedAt\": \"2026-12-18T20:58:54.257Z\"\n     },\n     \"https://byphdgllyk.gpcdn.net/hls/deeptotv/0_1/index.m3u8\": {\n       \"status\": \"offline\",\n       \"code\": 404,\n-      \"latencyMs\": 1046,\n-      \"checkedAt\": \"2026-12-18T16:43:13.178Z\"\n+      \"latencyMs\": 1045,\n... [3540 more lines]"
+          "patch": ""
         }
       ]
     },
@@ -542,28 +610,28 @@
           "status": "modified",
           "additions": 147,
           "deletions": 132,
-          "patch": "@@ -1,8 +1,103 @@\n {\n-  \"generatedAt\": \"2026-12-18T13:33:06.873Z\",\n+  \"generatedAt\": \"2026-12-18T18:33:24.514Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"1263daf826302c50a22aafd72e123359965a6e76\",\n+      \"shortSha\": \"1263daf\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-18T17:04:42Z\",\n+      \"message\": \"chore(ai-knowledge): sync global zero-credit AI search index\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/1263daf826302c50a22aafd72e123359965a6e76\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 16,\n+      \"totalDeletions\": 56,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 8,\n+          \"deletions\": 28,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-18T11:45:24.972Z\\\",\\n-  \\\"catalogCount\\\": 6772,\\n+  \\\"generatedAt\\\": \\\"2026-12-18T17:04:41.967Z\\\",\\n+  \\\"catalogCount\\\": 6756,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\": {\\n@@ -782,20 +782,7 @@\\n   },\\n   \\\"groupKeywords\\\": {\\n-    \\\"cricket\\\": [\\n-      \\\"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\\\",\\n-      \\\"Melbourne Stars vs Adelaide Strikers - Group Stage - Big Bash League 2026/27\\\"\\n-    ],\\n-    \\\"football\\\": [\\n-      \\\"Chattogram City FC vs Rahamatgonj MFS - Round 9 - Bangladesh Football League 2026/27\\\",\\n-      \\\"Brothers Union Ltd vs Bashundhara Kings - Round 9 - Bangladesh Football League 2026/27\\\",\\n-      \\\"Fortis FC Ltd. vs PWD Sports Club - Round 9 - Bangladesh Football League 2026/27\\\",\\n-      \\\"PTV Sports\\\"\\n-    ],\\n     \\\"welcome to playz tv | new app\\\": [\\n       \\\"Welcome to PlayZ TV\\\"\\n     ],\\n-    \\\"live event\\\": [\\n-      \\\"India vs Bangladesh - Semi-Final - 18 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026\\\"\\n-    ],\\n     \\\"akash go\\\": [\\n       \\\"Ekushey TV\\\",\\n@@ -987,8 +974,10 @@\\n       \\\"Radio BBC\\\"\\n     ],\\n+    \\\"football\\\": [\\n+      \\\"PTV Sports\\\"\\n+    ],\\n     \\\"unknown\\\": [\\n       \\\"Deshi TV (720p)\\\",\\n-      \\\"Rajdhani TV (1080p)\\\",\\n-      \\\"Ekushey TV (480p)\\\"\\n+      \\\"Rajdhani TV (1080p)\\\"\\n     ],\\n... [20 more lines]\"\n+        },\n+        {\n+          \"path\": \"public/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 8,\n+          \"deletions\": 28,\n+          \"\n... [diff truncated]"
+          "patch": ""
         },
         {
           "path": "app/src/main/assets/web/data/status.json",
           "status": "modified",
           "additions": 67,
           "deletions": 49,
-          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-18T13:33:01.000Z\",\n+  \"generatedAt\": \"2026-12-18T18:33:18.215Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 333\n+      \"latencyMs\": 323\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 189\n+      \"latencyMs\": 279\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 276\n+      \"latencyMs\": 280\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 166\n+      \"latencyMs\": 423\n     },\n     {\n@@ -50,5 +50,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 404,\n-      \"latencyMs\": 161\n+      \"latencyMs\": 214\n     },\n     {\n@@ -58,5 +58,5 @@\n... [201 more lines]"
+          "patch": ""
         },
         {
           "path": "public/data/change-logs.json",
           "status": "modified",
           "additions": 147,
           "deletions": 132,
-          "patch": "@@ -1,8 +1,103 @@\n {\n-  \"generatedAt\": \"2026-12-18T13:33:06.873Z\",\n+  \"generatedAt\": \"2026-12-18T18:33:24.514Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"1263daf826302c50a22aafd72e123359965a6e76\",\n+      \"shortSha\": \"1263daf\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-18T17:04:42Z\",\n+      \"message\": \"chore(ai-knowledge): sync global zero-credit AI search index\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/1263daf826302c50a22aafd72e123359965a6e76\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 16,\n+      \"totalDeletions\": 56,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 8,\n+          \"deletions\": 28,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-18T11:45:24.972Z\\\",\\n-  \\\"catalogCount\\\": 6772,\\n+  \\\"generatedAt\\\": \\\"2026-12-18T17:04:41.967Z\\\",\\n+  \\\"catalogCount\\\": 6756,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\": {\\n@@ -782,20 +782,7 @@\\n   },\\n   \\\"groupKeywords\\\": {\\n-    \\\"cricket\\\": [\\n-      \\\"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\\\",\\n-      \\\"Melbourne Stars vs Adelaide Strikers - Group Stage - Big Bash League 2026/27\\\"\\n-    ],\\n-    \\\"football\\\": [\\n-      \\\"Chattogram City FC vs Rahamatgonj MFS - Round 9 - Bangladesh Football League 2026/27\\\",\\n-      \\\"Brothers Union Ltd vs Bashundhara Kings - Round 9 - Bangladesh Football League 2026/27\\\",\\n-      \\\"Fortis FC Ltd. vs PWD Sports Club - Round 9 - Bangladesh Football League 2026/27\\\",\\n-      \\\"PTV Sports\\\"\\n-    ],\\n     \\\"welcome to playz tv | new app\\\": [\\n       \\\"Welcome to PlayZ TV\\\"\\n     ],\\n-    \\\"live event\\\": [\\n-      \\\"India vs Bangladesh - Semi-Final - 18 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026\\\"\\n-    ],\\n     \\\"akash go\\\": [\\n       \\\"Ekushey TV\\\",\\n@@ -987,8 +974,10 @@\\n       \\\"Radio BBC\\\"\\n     ],\\n+    \\\"football\\\": [\\n+      \\\"PTV Sports\\\"\\n+    ],\\n     \\\"unknown\\\": [\\n       \\\"Deshi TV (720p)\\\",\\n-      \\\"Rajdhani TV (1080p)\\\",\\n-      \\\"Ekushey TV (480p)\\\"\\n+      \\\"Rajdhani TV (1080p)\\\"\\n     ],\\n... [20 more lines]\"\n+        },\n+        {\n+          \"path\": \"public/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 8,\n+          \"deletions\": 28,\n+          \"\n... [diff truncated]"
+          "patch": ""
         },
         {
           "path": "public/data/status.json",
           "status": "modified",
           "additions": 67,
           "deletions": 49,
-          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-18T13:33:01.000Z\",\n+  \"generatedAt\": \"2026-12-18T18:33:18.215Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 333\n+      \"latencyMs\": 323\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 189\n+      \"latencyMs\": 279\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 276\n+      \"latencyMs\": 280\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 166\n+      \"latencyMs\": 423\n     },\n     {\n@@ -50,5 +50,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 404,\n-      \"latencyMs\": 161\n+      \"latencyMs\": 214\n     },\n     {\n@@ -58,5 +58,5 @@\n... [201 more lines]"
+          "patch": ""
         }
       ]
     },
@@ -1176,63 +1244,37 @@
           "patch": ""
         }
       ]
-    },
-    {
-      "sha": "b5f5105f591ebe77ea70cbca01fc93681622b200",
-      "shortSha": "b5f5105",
-      "author": "ABsUP",
-      "date": "2026-12-17T03:51:52Z",
-      "message": "chore(ai-knowledge): sync global zero-credit AI search index",
-      "url": "https://github.com/ADMsHUB/IPTV/commit/b5f5105f591ebe77ea70cbca01fc93681622b200",
-      "filesCount": 2,
-      "totalAdditions": 10,
-      "totalDeletions": 34,
-      "files": [
-        {
-          "path": "app/src/main/assets/web/data/ai-knowledge.json",
-          "status": "modified",
-          "additions": 5,
-          "deletions": 17,
-          "patch": ""
-        },
-        {
-          "path": "public/data/ai-knowledge.json",
-          "status": "modified",
-          "additions": 5,
-          "deletions": 17,
-          "patch": ""
-        }
-      ]
-    },
-    {
-      "sha": "220f575d93c9dbce81400b4964b1ee2ebd91eb56",
-      "shortSha": "220f575",
-      "author": "ABsUP",
-      "date": "2026-12-17T02:42:11Z",
-      "message": "chore(stream-status): update live/offline/maintenance channel badges",
-      "url": "https://github.com/ADMsHUB/IPTV/commit/220f575d93c9dbce81400b4964b1ee2ebd91eb56",
-      "filesCount": 2,
-      "totalAdditions": 1712,
-      "totalDeletions": 1712,
-      "files": [
-        {
-          "path": "app/src/main/assets/web/data/stream-status.json",
-          "status": "modified",
-          "additions": 856,
-          "deletions": 856,
-          "patch": ""
-        },
-        {
-          "path": "public/data/stream-status.json",
-          "status": "modified",
-          "additions": 856,
-          "deletions": 856,
-          "patch": ""
-        }
-      ]
     }
   ],
   "workflowRuns": [
+    {
+      "id": 50553109456,
+      "name": "📺 ADMxTV STREAM PULSE • AB",
+      "displayTitle": "📺 ADMxTV STREAM PULSE • AB",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "branch": "AB",
+      "headSha": "8ed4deb",
+      "actor": "ABsUP",
+      "createdAt": "2026-12-19T23:20:56Z",
+      "updatedAt": "2026-12-19T23:21:45Z",
+      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50553109456"
+    },
+    {
+      "id": 50550277408,
+      "name": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
+      "displayTitle": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "branch": "AB",
+      "headSha": "c83d272",
+      "actor": "ABsUP",
+      "createdAt": "2026-12-19T22:52:15Z",
+      "updatedAt": "2026-12-19T22:52:38Z",
+      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50550277408"
+    },
     {
       "id": 50538981412,
       "name": "🧠 ADMxTV AI KNOWLEDGE • AB",
@@ -1484,34 +1526,6 @@
       "createdAt": "2026-12-19T20:09:02Z",
       "updatedAt": "2026-12-19T20:09:02Z",
       "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50533961765"
-    },
-    {
-      "id": 50532990557,
-      "name": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
-      "displayTitle": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "branch": "AB",
-      "headSha": "5cde1a1",
-      "actor": "ABsUP",
-      "createdAt": "2026-12-19T19:59:45Z",
-      "updatedAt": "2026-12-19T20:00:06Z",
-      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50532990557"
-    },
-    {
-      "id": 50531715867,
-      "name": "🛸 ABxAG LIVE • @ABsUP • AB • axtv / ipxtv / ipstv",
-      "displayTitle": "🛸 ABxAG LIVE • @ABsUP • AB • axtv / ipxtv / ipstv",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "success",
-      "branch": "AB",
-      "headSha": "5cde1a1",
-      "actor": "ABsUP",
-      "createdAt": "2026-12-19T19:46:44Z",
-      "updatedAt": "2026-12-19T19:49:37Z",
-      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50531715867"
     }
   ],
   "probeTransitions": [
@@ -1770,55 +1784,63 @@
       "target": "Playlist Health Probe",
       "detail": "Live: 233 (was 234), Maintenance: 0, Offline: 187",
       "timestamp": "2026-12-19T20:07:09.582Z"
+    },
+    {
+      "id": "stream_sum_1797725994206",
+      "kind": "stream_health",
+      "severity": "info",
+      "target": "Playlist Health Probe",
+      "detail": "Live: 238 (was 233), Maintenance: 0, Offline: 182",
+      "timestamp": "2026-12-19T23:20:19.848Z"
     }
   ],
   "snapshotBaseline": {
     "endpoints": {
       "gh_home": {
         "status": "up",
-        "latencyMs": 232,
+        "latencyMs": 417,
         "httpCode": 200
       },
       "gh_web": {
         "status": "up",
-        "latencyMs": 174,
+        "latencyMs": 361,
         "httpCode": 200
       },
       "gh_apps": {
         "status": "up",
-        "latencyMs": 176,
+        "latencyMs": 365,
         "httpCode": 200
       },
       "gh_roadmap": {
         "status": "up",
-        "latencyMs": 156,
+        "latencyMs": 365,
         "httpCode": 200
       },
       "gh_status": {
         "status": "up",
-        "latencyMs": 178,
+        "latencyMs": 554,
         "httpCode": 200
       },
       "fb_home": {
         "status": "up",
-        "latencyMs": 247,
+        "latencyMs": 420,
         "httpCode": 200
       },
       "gh_api": {
         "status": "up",
-        "latencyMs": 377,
+        "latencyMs": 545,
         "httpCode": 200
       },
       "hls_proxy": {
         "status": "up",
-        "latencyMs": 131,
+        "latencyMs": 351,
         "httpCode": 400
       }
     },
     "streamSummary": {
       "total": 420,
-      "live": 233,
-      "offline": 187,
+      "live": 238,
+      "offline": 182,
       "maintenance": 0
     }
   },
