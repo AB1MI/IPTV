@@ -1,9 +1,104 @@
 {
-  "generatedAt": "2026-12-20T11:27:32.533Z",
+  "generatedAt": "2026-12-20T16:37:00.543Z",
   "repo": "ADMsHUB/IPTV",
   "branch": "AB",
   "syncedBy": "@ABsUP",
   "commits": [
+    {
+      "sha": "791c5fb1482ce0abc97992ead3376de58e1c3841",
+      "shortSha": "791c5fb",
+      "author": "ABsUP",
+      "date": "2026-12-20T16:30:15Z",
+      "message": "chore(ai-knowledge): sync global zero-credit AI search index",
+      "url": "https://github.com/ADMsHUB/IPTV/commit/791c5fb1482ce0abc97992ead3376de58e1c3841",
+      "filesCount": 2,
+      "totalAdditions": 32,
+      "totalDeletions": 50,
+      "files": [
+        {
+          "path": "app/src/main/assets/web/data/ai-knowledge.json",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 25,
+          "patch": "@@ -1,6 +1,6 @@\n {\n   \"version\": 1,\n-  \"generatedAt\": \"2026-12-20T11:22:13.118Z\",\n-  \"catalogCount\": 6775,\n+  \"generatedAt\": \"2026-12-20T16:30:14.535Z\",\n+  \"catalogCount\": 6764,\n   \"learnedCount\": 0,\n   \"synonyms\": {\n@@ -805,13 +805,19 @@\n     \"racing\": [\n       \"race - grand prix of sharjah - main race - uim f1h2o world championship 2026\"\n+    ],\n+    \"horse\": [\n+      \"qualifier leg - london (gbr) - race - longines fei jumping wc nal 2026/27\"\n+    ],\n+    \"riding\": [\n+      \"qualifier leg - london (gbr) - race - longines fei jumping wc nal 2026/27\"\n     ]\n   },\n   \"groupKeywords\": {\n-    \"cricket\": [\n-      \"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\",\n-      \"Perth Scorchers vs Hobart Hurricanes - Group Stage - Big Bash League 2026/27\"\n+    \"horse riding\": [\n+      \"Qualifier Leg - London (GBR) - Race - Longines FEI Jumping WC NAL 2026/27\"\n     ],\n-    \"racing\": [\n-      \"Race - Grand Prix of Sharjah - Main Race - UIM F1H2O World Championship 2026\"\n+    \"football\": [\n+      \"Celta vs Atletico Madrid - MATCHDAY 17 - LaLiga 2026/27\",\n+      \"PTV Sports\"\n     ],\n     \"welcome to playz tv | new app\": [\n@@ -819,7 +825,7 @@\n     ],\n     \"live event\": [\n-      \"Sri Lanka vs India - Final - 20 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026\",\n-      \"Sporting Club Delhi vs Churchill Brothers FC - 20 Dec 2026 [ENG] - MG Indian Super League 2026-27\",\n-      \"Sporting Club Delhi vs Churchill Brothers FC - 20 Dec 2026 [HIN] - MG Indian Super League 2026-27\"\n+      \"Odisha FC vs Kerala Blasters FC - 20 Dec 2026 [ENG] - MG Indian Super League 2026-27\",\n+      \"Odisha FC vs Kerala Blasters FC - 20 Dec 2026 [HIN] - MG Indian Super League 2026-27\",\n... [29 more lines]"
+        },
+        {
+          "path": "public/data/ai-knowledge.json",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 25,
+          "patch": "@@ -1,6 +1,6 @@\n {\n   \"version\": 1,\n-  \"generatedAt\": \"2026-12-20T11:22:13.118Z\",\n-  \"catalogCount\": 6775,\n+  \"generatedAt\": \"2026-12-20T16:30:14.535Z\",\n+  \"catalogCount\": 6764,\n   \"learnedCount\": 0,\n   \"synonyms\": {\n@@ -805,13 +805,19 @@\n     \"racing\": [\n       \"race - grand prix of sharjah - main race - uim f1h2o world championship 2026\"\n+    ],\n+    \"horse\": [\n+      \"qualifier leg - london (gbr) - race - longines fei jumping wc nal 2026/27\"\n+    ],\n+    \"riding\": [\n+      \"qualifier leg - london (gbr) - race - longines fei jumping wc nal 2026/27\"\n     ]\n   },\n   \"groupKeywords\": {\n-    \"cricket\": [\n-      \"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\",\n-      \"Perth Scorchers vs Hobart Hurricanes - Group Stage - Big Bash League 2026/27\"\n+    \"horse riding\": [\n+      \"Qualifier Leg - London (GBR) - Race - Longines FEI Jumping WC NAL 2026/27\"\n     ],\n-    \"racing\": [\n-      \"Race - Grand Prix of Sharjah - Main Race - UIM F1H2O World Championship 2026\"\n+    \"football\": [\n+      \"Celta vs Atletico Madrid - MATCHDAY 17 - LaLiga 2026/27\",\n+      \"PTV Sports\"\n     ],\n     \"welcome to playz tv | new app\": [\n@@ -819,7 +825,7 @@\n     ],\n     \"live event\": [\n-      \"Sri Lanka vs India - Final - 20 Dec 2026 [ENG] - DP World Women's U19 Asia Cup 2026\",\n-      \"Sporting Club Delhi vs Churchill Brothers FC - 20 Dec 2026 [ENG] - MG Indian Super League 2026-27\",\n-      \"Sporting Club Delhi vs Churchill Brothers FC - 20 Dec 2026 [HIN] - MG Indian Super League 2026-27\"\n+      \"Odisha FC vs Kerala Blasters FC - 20 Dec 2026 [ENG] - MG Indian Super League 2026-27\",\n+      \"Odisha FC vs Kerala Blasters FC - 20 Dec 2026 [HIN] - MG Indian Super League 2026-27\",\n... [29 more lines]"
+        }
+      ]
+    },
+    {
+      "sha": "8a0618a1ea3501eb47c2dc1fc8dbf063bf469f0b",
+      "shortSha": "8a0618a",
+      "author": "ABsUP",
+      "date": "2026-12-20T15:08:34Z",
+      "message": "chore(stream-status): update live/offline/maintenance channel badges",
+      "url": "https://github.com/ADMsHUB/IPTV/commit/8a0618a1ea3501eb47c2dc1fc8dbf063bf469f0b",
+      "filesCount": 2,
+      "totalAdditions": 1754,
+      "totalDeletions": 1754,
+      "files": [
+        {
+          "path": "app/src/main/assets/web/data/stream-status.json",
+          "status": "modified",
+          "additions": 877,
+          "deletions": 877,
+          "patch": "@@ -1,688 +1,700 @@\n {\n-  \"generatedAt\": \"2026-12-20T08:38:52.771Z\",\n+  \"generatedAt\": \"2026-12-20T15:08:28.166Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 234,\n-    \"offline\": 185,\n+    \"live\": 238,\n+    \"offline\": 181,\n     \"maintenance\": 1\n   },\n   \"channels\": {\n-    \"https://tencent-cdn.tapmad.com/v1/01a14abbcff31ea540a81c2b41b760/01a14abc06421567ee931e109fa577/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 301,\n-      \"checkedAt\": \"2026-12-20T08:38:34.585Z\"\n+      \"latencyMs\": 953,\n+      \"checkedAt\": \"2026-12-20T15:08:07.479Z\"\n     },\n-    \"https://tencent-cdn.tapmad.com/v1/01a145abfb3a1ea540a81c2b41b751/01a145ae0ac115fc600b1e3e9683da/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a1456f124d15fc600b1e3e9683d7/01a145990eba15fc60e91e1786b054/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 303,\n-      \"checkedAt\": \"2026-12-20T08:38:34.589Z\"\n+      \"latencyMs\": 956,\n+      \"checkedAt\": \"2026-12-20T15:08:07.480Z\"\n     },\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n+    \"https://multiregion-asia-cdn.tapmad.com/v1/01a154de56151ea540a81c2b41b77a/01a154de85c41567ee931e109fa5a5/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 306,\n-      \"checkedAt\": \"2026-12-20T08:38:34.588Z\"\n+      \"latencyMs\": 817,\n+      \"checkedAt\": \"2026-12-20T15:08:07.722Z\"\n+    },\n+    \"https://playztv.pages.dev/promo/master.m3u8\": {\n+      \"status\": \"live\",\n... [3367 more lines]"
+        },
+        {
+          "path": "public/data/stream-status.json",
+          "status": "modified",
+          "additions": 877,
+          "deletions": 877,
+          "patch": "@@ -1,688 +1,700 @@\n {\n-  \"generatedAt\": \"2026-12-20T08:38:52.771Z\",\n+  \"generatedAt\": \"2026-12-20T15:08:28.166Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 234,\n-    \"offline\": 185,\n+    \"live\": 238,\n+    \"offline\": 181,\n     \"maintenance\": 1\n   },\n   \"channels\": {\n-    \"https://tencent-cdn.tapmad.com/v1/01a14abbcff31ea540a81c2b41b760/01a14abc06421567ee931e109fa577/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 301,\n-      \"checkedAt\": \"2026-12-20T08:38:34.585Z\"\n+      \"latencyMs\": 953,\n+      \"checkedAt\": \"2026-12-20T15:08:07.479Z\"\n     },\n-    \"https://tencent-cdn.tapmad.com/v1/01a145abfb3a1ea540a81c2b41b751/01a145ae0ac115fc600b1e3e9683da/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a1456f124d15fc600b1e3e9683d7/01a145990eba15fc60e91e1786b054/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 303,\n-      \"checkedAt\": \"2026-12-20T08:38:34.589Z\"\n+      \"latencyMs\": 956,\n+      \"checkedAt\": \"2026-12-20T15:08:07.480Z\"\n     },\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n+    \"https://multiregion-asia-cdn.tapmad.com/v1/01a154de56151ea540a81c2b41b77a/01a154de85c41567ee931e109fa5a5/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 306,\n-      \"checkedAt\": \"2026-12-20T08:38:34.588Z\"\n+      \"latencyMs\": 817,\n+      \"checkedAt\": \"2026-12-20T15:08:07.722Z\"\n+    },\n+    \"https://playztv.pages.dev/promo/master.m3u8\": {\n+      \"status\": \"live\",\n... [3367 more lines]"
+        }
+      ]
+    },
+    {
+      "sha": "eafbc5d655ac8efd0c602b4589e5f300b426e6db",
+      "shortSha": "eafbc5d",
+      "author": "ABsUP",
+      "date": "2026-12-20T11:27:33Z",
+      "message": "chore(status): sync live traffic analytics, change logs & uptime (@ABsUP)",
+      "url": "https://github.com/ADMsHUB/IPTV/commit/eafbc5d655ac8efd0c602b4589e5f300b426e6db",
+      "filesCount": 4,
+      "totalAdditions": 678,
+      "totalDeletions": 662,
+      "files": [
+        {
+          "path": "app/src/main/assets/web/data/change-logs.json",
+          "status": "modified",
+          "additions": 271,
+          "deletions": 263,
+          "patch": "@@ -1,8 +1,103 @@\n {\n-  \"generatedAt\": \"2026-12-20T05:49:50.293Z\",\n+  \"generatedAt\": \"2026-12-20T11:27:32.533Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"35e6b3d8746e96645ad64a017bdc8a72cb23ea14\",\n+      \"shortSha\": \"35e6b3d\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-20T11:22:13Z\",\n+      \"message\": \"chore(ai-knowledge): sync global zero-credit AI search index\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/35e6b3d8746e96645ad64a017bdc8a72cb23ea14\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 76,\n+      \"totalDeletions\": 36,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 38,\n+          \"deletions\": 18,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-20T02:46:59.749Z\\\",\\n-  \\\"catalogCount\\\": 6764,\\n+  \\\"generatedAt\\\": \\\"2026-12-20T11:22:13.118Z\\\",\\n+  \\\"catalogCount\\\": 6775,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\": {\\n@@ -753,5 +753,6 @@\\n       \\\"panathinaikos fc vs brighton & hove albion - 18 dec 2026 [eng] - uefa conference league 2026-27\\\",\\n       \\\"1st odi - 18 dec 2026 [eng] - bangladesh women's tour of new zealand 2026\\\",\\n-      \\\"india vs bangladesh - semi-final - 18 dec 2026 [eng] - dp world women's u19 asia cup 2026\\\"\\n+      \\\"india vs bangladesh - semi-final - 18 dec 2026 [eng] - dp world women's u19 asia cup 2026\\\",\\n+      \\\"sri lanka vs india - final - 20 dec 2026 [eng] - dp world women's u19 asia cup 2026\\\"\\n     ],\\n     \\\"mma\\\": [\\n@@ -801,15 +802,25 @@\\n     \\\"equestrian\\\": [\\n       \\\"world championship endurance race - match - fei endurance world championships 2026\\\"\\n+    ],\\n+    \\\"racing\\\": [\\n+      \\\"race - grand prix of sharjah - main race - uim f1h2o world championship 2026\\\"\\n     ]\\n   },\\n   \\\"groupKeywords\\\": {\\n     \\\"cricket\\\": [\\n-      \\\"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 1\\\",\\n-      \\\"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 2\\\",\\n-      \\\"MSL - Match Day 7 - Group Stage - Melbourne Super League Premiers 2026\\\"\\n+      \\\"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\\\",\\n+      \\\"Perth Scorchers vs Hobart Hurricanes - Group Stage - Big Bash League 2026/27\\\"\\n+  \n... [diff truncated]"
+        },
+        {
+          "path": "app/src/main/assets/web/data/status.json",
+          "status": "modified",
+          "additions": 68,
+          "deletions": 68,
+          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-20T05:49:49.725Z\",\n+  \"generatedAt\": \"2026-12-20T11:27:31.780Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 136\n+      \"latencyMs\": 198\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 76\n+      \"latencyMs\": 156\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 95\n+      \"latencyMs\": 223\n     },\n     {\n@@ -34,5 +34,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 65\n+      \"latencyMs\": 258\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 67\n+      \"latencyMs\": 249\n     },\n     {\n@@ -50,5 +50,5 @@\n... [228 more lines]"
+        },
+        {
+          "path": "public/data/change-logs.json",
+          "status": "modified",
+          "additions": 271,
+          "deletions": 263,
+          "patch": "@@ -1,8 +1,103 @@\n {\n-  \"generatedAt\": \"2026-12-20T05:49:50.293Z\",\n+  \"generatedAt\": \"2026-12-20T11:27:32.533Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"35e6b3d8746e96645ad64a017bdc8a72cb23ea14\",\n+      \"shortSha\": \"35e6b3d\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-20T11:22:13Z\",\n+      \"message\": \"chore(ai-knowledge): sync global zero-credit AI search index\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/35e6b3d8746e96645ad64a017bdc8a72cb23ea14\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 76,\n+      \"totalDeletions\": 36,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/ai-knowledge.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 38,\n+          \"deletions\": 18,\n+          \"patch\": \"@@ -1,6 +1,6 @@\\n {\\n   \\\"version\\\": 1,\\n-  \\\"generatedAt\\\": \\\"2026-12-20T02:46:59.749Z\\\",\\n-  \\\"catalogCount\\\": 6764,\\n+  \\\"generatedAt\\\": \\\"2026-12-20T11:22:13.118Z\\\",\\n+  \\\"catalogCount\\\": 6775,\\n   \\\"learnedCount\\\": 0,\\n   \\\"synonyms\\\": {\\n@@ -753,5 +753,6 @@\\n       \\\"panathinaikos fc vs brighton & hove albion - 18 dec 2026 [eng] - uefa conference league 2026-27\\\",\\n       \\\"1st odi - 18 dec 2026 [eng] - bangladesh women's tour of new zealand 2026\\\",\\n-      \\\"india vs bangladesh - semi-final - 18 dec 2026 [eng] - dp world women's u19 asia cup 2026\\\"\\n+      \\\"india vs bangladesh - semi-final - 18 dec 2026 [eng] - dp world women's u19 asia cup 2026\\\",\\n+      \\\"sri lanka vs india - final - 20 dec 2026 [eng] - dp world women's u19 asia cup 2026\\\"\\n     ],\\n     \\\"mma\\\": [\\n@@ -801,15 +802,25 @@\\n     \\\"equestrian\\\": [\\n       \\\"world championship endurance race - match - fei endurance world championships 2026\\\"\\n+    ],\\n+    \\\"racing\\\": [\\n+      \\\"race - grand prix of sharjah - main race - uim f1h2o world championship 2026\\\"\\n     ]\\n   },\\n   \\\"groupKeywords\\\": {\\n     \\\"cricket\\\": [\\n-      \\\"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 1\\\",\\n-      \\\"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 2\\\",\\n-      \\\"MSL - Match Day 7 - Group Stage - Melbourne Super League Premiers 2026\\\"\\n+      \\\"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\\\",\\n+      \\\"Perth Scorchers vs Hobart Hurricanes - Group Stage - Big Bash League 2026/27\\\"\\n+  \n... [diff truncated]"
+        },
+        {
+          "path": "public/data/status.json",
+          "status": "modified",
+          "additions": 68,
+          "deletions": 68,
+          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-20T05:49:49.725Z\",\n+  \"generatedAt\": \"2026-12-20T11:27:31.780Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 136\n+      \"latencyMs\": 198\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 76\n+      \"latencyMs\": 156\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 95\n+      \"latencyMs\": 223\n     },\n     {\n@@ -34,5 +34,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 65\n+      \"latencyMs\": 258\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 67\n+      \"latencyMs\": 249\n     },\n     {\n@@ -50,5 +50,5 @@\n... [228 more lines]"
+        }
+      ]
+    },
     {
       "sha": "35e6b3d8746e96645ad64a017bdc8a72cb23ea14",
       "shortSha": "35e6b3d",
@@ -488,14 +583,14 @@
           "status": "modified",
           "additions": 1072,
           "deletions": 1072,
-          "patch": "@@ -1,448 +1,466 @@\n {\n-  \"generatedAt\": \"2026-12-19T05:38:20.647Z\",\n+  \"generatedAt\": \"2026-12-19T11:41:45.867Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 203,\n-    \"offline\": 217,\n+    \"live\": 232,\n+    \"offline\": 188,\n     \"maintenance\": 0\n   },\n   \"channels\": {\n-    \"https://tencent-cdn.tapmad.com/v1/01a14abbcff31ea540a81c2b41b760/01a14abc06421567ee931e109fa577/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a14a9fb90c15fc60e91e1786b061/01a14a9feb881ea540a81c2b41b75e/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 1078,\n-      \"checkedAt\": \"2026-12-19T05:37:44.837Z\"\n+      \"latencyMs\": 863,\n+      \"checkedAt\": \"2026-12-19T11:41:24.343Z\"\n+    },\n+    \"https://serieAleague.akamaized.net/hls/live/2107107/A1@25853-tapmad/master.m3u8\": {\n+      \"status\": \"live\",\n+      \"code\": 403,\n+      \"latencyMs\": 1200,\n+      \"checkedAt\": \"2026-12-19T11:41:24.173Z\"\n     },\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a14a80166b1ea557841e1612cf55/01a14a8047211ea557841e1612cf58/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 1083,\n-      \"checkedAt\": \"2026-12-19T05:37:44.836Z\"\n+      \"latencyMs\": 884,\n+      \"checkedAt\": \"2026-12-19T11:41:24.362Z\"\n     },\n     \"https://multiregion-asia-cdn.tapmad.com/v1/01a1548c4faf15fc600b1e3e968408/01a1548c7fde1ea557841e1612cf76/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 1107,\n-      \"checkedAt\": \"2026-12-19T05:37:45.116Z\"\n... [3562 more lines]"
+          "patch": ""
         },
         {
           "path": "public/data/stream-status.json",
           "status": "modified",
           "additions": 1072,
           "deletions": 1072,
-          "patch": "@@ -1,448 +1,466 @@\n {\n-  \"generatedAt\": \"2026-12-19T05:38:20.647Z\",\n+  \"generatedAt\": \"2026-12-19T11:41:45.867Z\",\n   \"summary\": {\n     \"total\": 420,\n-    \"live\": 203,\n-    \"offline\": 217,\n+    \"live\": 232,\n+    \"offline\": 188,\n     \"maintenance\": 0\n   },\n   \"channels\": {\n-    \"https://tencent-cdn.tapmad.com/v1/01a14abbcff31ea540a81c2b41b760/01a14abc06421567ee931e109fa577/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a14a9fb90c15fc60e91e1786b061/01a14a9feb881ea540a81c2b41b75e/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 1078,\n-      \"checkedAt\": \"2026-12-19T05:37:44.837Z\"\n+      \"latencyMs\": 863,\n+      \"checkedAt\": \"2026-12-19T11:41:24.343Z\"\n+    },\n+    \"https://serieAleague.akamaized.net/hls/live/2107107/A1@25853-tapmad/master.m3u8\": {\n+      \"status\": \"live\",\n+      \"code\": 403,\n+      \"latencyMs\": 1200,\n+      \"checkedAt\": \"2026-12-19T11:41:24.173Z\"\n     },\n-    \"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\": {\n+    \"https://tencent-cdn.tapmad.com/v1/01a14a80166b1ea557841e1612cf55/01a14a8047211ea557841e1612cf58/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 1083,\n-      \"checkedAt\": \"2026-12-19T05:37:44.836Z\"\n+      \"latencyMs\": 884,\n+      \"checkedAt\": \"2026-12-19T11:41:24.362Z\"\n     },\n     \"https://multiregion-asia-cdn.tapmad.com/v1/01a1548c4faf15fc600b1e3e968408/01a1548c7fde1ea557841e1612cf76/main.m3u8\": {\n       \"status\": \"live\",\n       \"code\": 403,\n-      \"latencyMs\": 1107,\n-      \"checkedAt\": \"2026-12-19T05:37:45.116Z\"\n... [3562 more lines]"
+          "patch": ""
         }
       ]
     },
@@ -515,14 +610,14 @@
           "status": "modified",
           "additions": 334,
           "deletions": 319,
-          "patch": "@@ -1,6 +1,6 @@\n {\n   \"version\": 1,\n-  \"generatedAt\": \"2026-12-19T03:01:41.267Z\",\n-  \"catalogCount\": 6762,\n+  \"generatedAt\": \"2026-12-19T11:13:03.581Z\",\n+  \"catalogCount\": 6776,\n   \"learnedCount\": 0,\n   \"synonyms\": {\n@@ -804,6 +804,8 @@\n   \"groupKeywords\": {\n     \"cricket\": [\n-      \"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 1\",\n-      \"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 2\"\n+      \"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 1\",\n+      \"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 2\",\n+      \"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\",\n+      \"Sydney Thunder vs Sydney Sixers - Group Stage - Big Bash League 2026/27\"\n     ],\n     \"equestrian sports\": [\n@@ -841,14 +843,14 @@\n       \"T Sports Live 01\",\n       \"T Sports Live 01 (1)\",\n-      \"T Sports (1080p) (1) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2)\",\n-      \"T Sports (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3)\n... [diff truncated]"
+          "patch": ""
         },
         {
           "path": "public/data/ai-knowledge.json",
           "status": "modified",
           "additions": 334,
           "deletions": 319,
-          "patch": "@@ -1,6 +1,6 @@\n {\n   \"version\": 1,\n-  \"generatedAt\": \"2026-12-19T03:01:41.267Z\",\n-  \"catalogCount\": 6762,\n+  \"generatedAt\": \"2026-12-19T11:13:03.581Z\",\n+  \"catalogCount\": 6776,\n   \"learnedCount\": 0,\n   \"synonyms\": {\n@@ -804,6 +804,8 @@\n   \"groupKeywords\": {\n     \"cricket\": [\n-      \"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 1\",\n-      \"Australia vs New Zealand - 2nd Test - New Zealand Tour of Australia 2026/27 - Server 2\"\n+      \"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 1\",\n+      \"India vs Sri Lanka - 3rd ODI - Sri Lanka Tour of India 2026 - Server 2\",\n+      \"South Africa vs England - 1st Test - England Tour of South Africa 2026/27\",\n+      \"Sydney Thunder vs Sydney Sixers - Group Stage - Big Bash League 2026/27\"\n     ],\n     \"equestrian sports\": [\n@@ -841,14 +843,14 @@\n       \"T Sports Live 01\",\n       \"T Sports Live 01 (1)\",\n-      \"T Sports (1080p) (1) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2) (2)\",\n-      \"T Sports (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3) (3)\n... [diff truncated]"
+          "patch": ""
         }
       ]
     },
@@ -542,28 +637,28 @@
           "status": "modified",
           "additions": 199,
           "deletions": 191,
-          "patch": "@@ -1,8 +1,123 @@\n {\n-  \"generatedAt\": \"2026-12-19T01:50:11.615Z\",\n+  \"generatedAt\": \"2026-12-19T07:17:51.079Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"0c7136eee53385e1e58a6902ccd273ff8e856ec4\",\n+      \"shortSha\": \"0c7136e\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-19T05:38:21Z\",\n+      \"message\": \"chore(stream-status): update live/offline/maintenance channel badges\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/0c7136eee53385e1e58a6902ccd273ff8e856ec4\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 2148,\n+      \"totalDeletions\": 2148,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/stream-status.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 1074,\n+          \"deletions\": 1074,\n+          \"patch\": \"@@ -1,8 +1,8 @@\\n {\\n-  \\\"generatedAt\\\": \\\"2026-12-19T00:19:21.914Z\\\",\\n+  \\\"generatedAt\\\": \\\"2026-12-19T05:38:20.647Z\\\",\\n   \\\"summary\\\": {\\n     \\\"total\\\": 420,\\n-    \\\"live\\\": 236,\\n-    \\\"offline\\\": 184,\\n+    \\\"live\\\": 203,\\n+    \\\"offline\\\": 217,\\n     \\\"maintenance\\\": 0\\n   },\\n@@ -11,48 +11,54 @@\\n       \\\"status\\\": \\\"live\\\",\\n       \\\"code\\\": 403,\\n-      \\\"latencyMs\\\": 741,\\n-      \\\"checkedAt\\\": \\\"2026-12-19T00:19:02.294Z\\\"\\n+      \\\"latencyMs\\\": 1078,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:44.837Z\\\"\\n     },\\n     \\\"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\\\": {\\n       \\\"status\\\": \\\"live\\\",\\n       \\\"code\\\": 403,\\n-      \\\"latencyMs\\\": 746,\\n-      \\\"checkedAt\\\": \\\"2026-12-19T00:19:02.296Z\\\"\\n+      \\\"latencyMs\\\": 1083,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:44.836Z\\\"\\n+    },\\n+    \\\"https://multiregion-asia-cdn.tapmad.com/v1/01a1548c4faf15fc600b1e3e968408/01a1548c7fde1ea557841e1612cf76/main.m3u8\\\": {\\n+      \\\"status\\\": \\\"live\\\",\\n+      \\\"code\\\": 403,\\n+      \\\"latencyMs\\\": 1107,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:45.116Z\\\"\\n     },\\n     \\\"https://playztv.pages.dev/promo/master.m3u8\\\": {\\n       \\\"status\\\": \\\"live\\\",\\n       \\\"code\\\": 200,\\n-      \\\"latencyMs\\\": 539,\\n-      \\\"checkedAt\\\": \\\"2026-12-19T00:19:01.449Z\\\"\\n+      \\\"latencyMs\\\": 368,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:43.812Z\\\"\\n     },\\n... [3563 more lines]\"\n+        },\n+        {\n+          \"path\": \"public/data/stream-status.json\",\n+          \"status\": \"modified\",\n\n... [diff truncated]"
+          "patch": ""
         },
         {
           "path": "app/src/main/assets/web/data/status.json",
           "status": "modified",
           "additions": 83,
           "deletions": 83,
-          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-19T01:50:05.185Z\",\n+  \"generatedAt\": \"2026-12-19T07:17:44.507Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 218\n+      \"latencyMs\": 176\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 175\n+      \"latencyMs\": 119\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 173\n+      \"latencyMs\": 126\n     },\n     {\n@@ -34,5 +34,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 175\n+      \"latencyMs\": 130\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 291\n+      \"latencyMs\": 185\n     },\n     {\n@@ -50,5 +50,5 @@\n... [262 more lines]"
+          "patch": ""
         },
         {
           "path": "public/data/change-logs.json",
           "status": "modified",
           "additions": 199,
           "deletions": 191,
-          "patch": "@@ -1,8 +1,123 @@\n {\n-  \"generatedAt\": \"2026-12-19T01:50:11.615Z\",\n+  \"generatedAt\": \"2026-12-19T07:17:51.079Z\",\n   \"repo\": \"ADMsHUB/IPTV\",\n   \"branch\": \"AB\",\n   \"syncedBy\": \"@ABsUP\",\n   \"commits\": [\n+    {\n+      \"sha\": \"0c7136eee53385e1e58a6902ccd273ff8e856ec4\",\n+      \"shortSha\": \"0c7136e\",\n+      \"author\": \"ABsUP\",\n+      \"date\": \"2026-12-19T05:38:21Z\",\n+      \"message\": \"chore(stream-status): update live/offline/maintenance channel badges\",\n+      \"url\": \"https://github.com/ADMsHUB/IPTV/commit/0c7136eee53385e1e58a6902ccd273ff8e856ec4\",\n+      \"filesCount\": 2,\n+      \"totalAdditions\": 2148,\n+      \"totalDeletions\": 2148,\n+      \"files\": [\n+        {\n+          \"path\": \"app/src/main/assets/web/data/stream-status.json\",\n+          \"status\": \"modified\",\n+          \"additions\": 1074,\n+          \"deletions\": 1074,\n+          \"patch\": \"@@ -1,8 +1,8 @@\\n {\\n-  \\\"generatedAt\\\": \\\"2026-12-19T00:19:21.914Z\\\",\\n+  \\\"generatedAt\\\": \\\"2026-12-19T05:38:20.647Z\\\",\\n   \\\"summary\\\": {\\n     \\\"total\\\": 420,\\n-    \\\"live\\\": 236,\\n-    \\\"offline\\\": 184,\\n+    \\\"live\\\": 203,\\n+    \\\"offline\\\": 217,\\n     \\\"maintenance\\\": 0\\n   },\\n@@ -11,48 +11,54 @@\\n       \\\"status\\\": \\\"live\\\",\\n       \\\"code\\\": 403,\\n-      \\\"latencyMs\\\": 741,\\n-      \\\"checkedAt\\\": \\\"2026-12-19T00:19:02.294Z\\\"\\n+      \\\"latencyMs\\\": 1078,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:44.837Z\\\"\\n     },\\n     \\\"https://tencent-cdn.tapmad.com/v1/01a14ab8af8915fc600b1e3e9683f0/01a14ab953dd1ea540a81c2b41b75f/main.m3u8\\\": {\\n       \\\"status\\\": \\\"live\\\",\\n       \\\"code\\\": 403,\\n-      \\\"latencyMs\\\": 746,\\n-      \\\"checkedAt\\\": \\\"2026-12-19T00:19:02.296Z\\\"\\n+      \\\"latencyMs\\\": 1083,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:44.836Z\\\"\\n+    },\\n+    \\\"https://multiregion-asia-cdn.tapmad.com/v1/01a1548c4faf15fc600b1e3e968408/01a1548c7fde1ea557841e1612cf76/main.m3u8\\\": {\\n+      \\\"status\\\": \\\"live\\\",\\n+      \\\"code\\\": 403,\\n+      \\\"latencyMs\\\": 1107,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:45.116Z\\\"\\n     },\\n     \\\"https://playztv.pages.dev/promo/master.m3u8\\\": {\\n       \\\"status\\\": \\\"live\\\",\\n       \\\"code\\\": 200,\\n-      \\\"latencyMs\\\": 539,\\n-      \\\"checkedAt\\\": \\\"2026-12-19T00:19:01.449Z\\\"\\n+      \\\"latencyMs\\\": 368,\\n+      \\\"checkedAt\\\": \\\"2026-12-19T05:37:43.812Z\\\"\\n     },\\n... [3563 more lines]\"\n+        },\n+        {\n+          \"path\": \"public/data/stream-status.json\",\n+          \"status\": \"modified\",\n\n... [diff truncated]"
+          "patch": ""
         },
         {
           "path": "public/data/status.json",
           "status": "modified",
           "additions": 83,
           "deletions": 83,
-          "patch": "@@ -1,4 +1,4 @@\n {\n-  \"generatedAt\": \"2026-12-19T01:50:05.185Z\",\n+  \"generatedAt\": \"2026-12-19T07:17:44.507Z\",\n   \"overallStatus\": \"operational\",\n   \"uptimePercent\": 100,\n@@ -10,5 +10,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 218\n+      \"latencyMs\": 176\n     },\n     {\n@@ -18,5 +18,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 175\n+      \"latencyMs\": 119\n     },\n     {\n@@ -26,5 +26,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 173\n+      \"latencyMs\": 126\n     },\n     {\n@@ -34,5 +34,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 175\n+      \"latencyMs\": 130\n     },\n     {\n@@ -42,5 +42,5 @@\n       \"status\": \"up\",\n       \"httpCode\": 200,\n-      \"latencyMs\": 291\n+      \"latencyMs\": 185\n     },\n     {\n@@ -50,5 +50,5 @@\n... [262 more lines]"
+          "patch": ""
         }
       ]
     },
@@ -1149,104 +1244,51 @@
           "patch": ""
         }
       ]
-    },
-    {
-      "sha": "312161b1d636f0d78cd37eabc0159c2b6db0e98c",
-      "shortSha": "312161b",
-      "author": "ABsUP",
-      "date": "2026-12-17T23:49:47Z",
-      "message": "chore(stream-status): update live/offline/maintenance channel badges",
-      "url": "https://github.com/ADMsHUB/IPTV/commit/312161b1d636f0d78cd37eabc0159c2b6db0e98c",
-      "filesCount": 2,
-      "totalAdditions": 1728,
-      "totalDeletions": 1728,
-      "files": [
-        {
-          "path": "app/src/main/assets/web/data/stream-status.json",
-          "status": "modified",
-          "additions": 864,
-          "deletions": 864,
-          "patch": ""
-        },
-        {
-          "path": "public/data/stream-status.json",
-          "status": "modified",
-          "additions": 864,
-          "deletions": 864,
-          "patch": ""
-        }
-      ]
-    },
-    {
-      "sha": "859a44a00cb93d2389a818ddf0253e5c36cca4fc",
-      "shortSha": "859a44a",
-      "author": "ABsUP",
-      "date": "2026-12-17T21:36:55Z",
-      "message": "chore(ai-knowledge): sync global zero-credit AI search index",
-      "url": "https://github.com/ADMsHUB/IPTV/commit/859a44a00cb93d2389a818ddf0253e5c36cca4fc",
-      "filesCount": 2,
-      "totalAdditions": 712,
-      "totalDeletions": 660,
-      "files": [
-        {
-          "path": "app/src/main/assets/web/data/ai-knowledge.json",
-          "status": "modified",
-          "additions": 356,
-          "deletions": 330,
-          "patch": ""
-        },
-        {
-          "path": "public/data/ai-knowledge.json",
-          "status": "modified",
-          "additions": 356,
-          "deletions": 330,
-          "patch": ""
-        }
-      ]
-    },
-    {
-      "sha": "f23555a47857abe4b97b9e01cb36d7b73620e668",
-      "shortSha": "f23555a",
-      "author": "ABsUP",
-      "date": "2026-12-17T20:53:36Z",
-      "message": "chore(status): sync live traffic analytics, change logs & uptime (@ABsUP)",
-      "url": "https://github.com/ADMsHUB/IPTV/commit/f23555a47857abe4b97b9e01cb36d7b73620e668",
-      "filesCount": 4,
-      "totalAdditions": 372,
-      "totalDeletions": 276,
-      "files": [
-        {
-          "path": "app/src/main/assets/web/data/change-logs.json",
-          "status": "modified",
-          "additions": 122,
-          "deletions": 93,
-          "patch": ""
-        },
-        {
-          "path": "app/src/main/assets/web/data/status.json",
-          "status": "modified",
-          "additions": 64,
-          "deletions": 45,
-          "patch": ""
-        },
-        {
-          "path": "public/data/change-logs.json",
-          "status": "modified",
-          "additions": 122,
-          "deletions": 93,
-          "patch": ""
-        },
-        {
-          "path": "public/data/status.json",
-          "status": "modified",
-          "additions": 64,
-          "deletions": 45,
-          "patch": ""
-        }
-      ]
     }
   ],
   "workflowRuns": [
+    {
+      "id": 50641129102,
+      "name": "📺 ADMxTV STREAM PULSE • AB",
+      "displayTitle": "📺 ADMxTV STREAM PULSE • AB",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "branch": "AB",
+      "headSha": "df9ab18",
+      "actor": "ABsUP",
+      "createdAt": "2026-12-20T15:02:44Z",
+      "updatedAt": "2026-12-20T15:03:31Z",
+      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50641129102"
+    },
+    {
+      "id": 50634271195,
+      "name": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
+      "displayTitle": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "branch": "AB",
+      "headSha": "f01b9d1",
+      "actor": "ABsUP",
+      "createdAt": "2026-12-20T13:57:48Z",
+      "updatedAt": "2026-12-20T13:58:12Z",
+      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50634271195"
+    },
+    {
+      "id": 50621161078,
+      "name": "🧠 ADMxTV AI KNOWLEDGE • AB",
+      "displayTitle": "🧠 ADMxTV AI KNOWLEDGE • AB",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "branch": "AB",
+      "headSha": "7b7a242",
+      "actor": "ABsUP",
+      "createdAt": "2026-12-20T11:48:42Z",
+      "updatedAt": "2026-12-20T11:49:02Z",
+      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50621161078"
+    },
     {
       "id": 50603797222,
       "name": "🛸 ABxAG LIVE • @ABsUP • AB • axtv / ipxtv / ipstv",
@@ -1484,48 +1526,6 @@
       "createdAt": "2026-12-20T07:59:46Z",
       "updatedAt": "2026-12-20T07:59:46Z",
       "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50599264194"
-    },
-    {
-      "id": 50599263187,
-      "name": ".github/workflows/firebase-hosting-preview.yml",
-      "displayTitle": "chore(stream-status): update live/offline/maintenance channel badges",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "failure",
-      "branch": "AB",
-      "headSha": "5e04bba",
-      "actor": "ABsUP",
-      "createdAt": "2026-12-20T07:59:45Z",
-      "updatedAt": "2026-12-20T07:59:45Z",
-      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50599263187"
-    },
-    {
-      "id": 50596328985,
-      "name": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
-      "displayTitle": "📡 ABxAG TELEMETRY • AB • ENDPOINT PULSE",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "branch": "AB",
-      "headSha": "eadb220",
-      "actor": "ABsUP",
-      "createdAt": "2026-12-20T07:25:47Z",
-      "updatedAt": "2026-12-20T07:26:12Z",
-      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50596328985"
-    },
-    {
-      "id": 50581060130,
-      "name": "🧬 ABxAG AUTHOR • @ABsUP • IDENTITY SYNC",
-      "displayTitle": "🧬 ABxAG AUTHOR • @ABsUP • IDENTITY SYNC",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "branch": "AB",
-      "headSha": "b3561b2",
-      "actor": "ABsUP",
-      "createdAt": "2026-12-20T04:30:16Z",
-      "updatedAt": "2026-12-20T04:30:37Z",
-      "url": "https://github.com/ADMsHUB/IPTV/actions/runs/50581060130"
     }
   ],
   "probeTransitions": [
@@ -1808,55 +1808,63 @@
       "target": "Playlist Health Probe",
       "detail": "Live: 234 (was 242), Maintenance: 1, Offline: 185",
       "timestamp": "2026-12-20T08:38:52.771Z"
+    },
+    {
+      "id": "stream_sum_1797784620543",
+      "kind": "stream_health",
+      "severity": "info",
+      "target": "Playlist Health Probe",
+      "detail": "Live: 238 (was 234), Maintenance: 1, Offline: 181",
+      "timestamp": "2026-12-20T15:08:28.166Z"
     }
   ],
   "snapshotBaseline": {
     "endpoints": {
       "gh_home": {
         "status": "up",
-        "latencyMs": 198,
+        "latencyMs": 130,
         "httpCode": 200
       },
       "gh_web": {
         "status": "up",
-        "latencyMs": 156,
+        "latencyMs": 77,
         "httpCode": 200
       },
       "gh_apps": {
         "status": "up",
-        "latencyMs": 223,
+        "latencyMs": 94,
         "httpCode": 200
       },
       "gh_roadmap": {
         "status": "up",
-        "latencyMs": 258,
+        "latencyMs": 94,
         "httpCode": 200
       },
       "gh_status": {
         "status": "up",
-        "latencyMs": 249,
+        "latencyMs": 92,
         "httpCode": 200
       },
       "fb_home": {
         "status": "up",
-        "latencyMs": 438,
+        "latencyMs": 90,
         "httpCode": 200
       },
       "gh_api": {
         "status": "up",
-        "latencyMs": 218,
+        "latencyMs": 201,
         "httpCode": 200
       },
       "hls_proxy": {
         "status": "up",
-        "latencyMs": 101,
+        "latencyMs": 118,
         "httpCode": 400
       }
     },
     "streamSummary": {
       "total": 420,
-      "live": 234,
-      "offline": 185,
+      "live": 238,
+      "offline": 181,
       "maintenance": 1
     }
   },
